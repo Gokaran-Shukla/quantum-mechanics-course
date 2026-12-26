@@ -1,0 +1,24 @@
+{
+  "title": "Quantum Mechanics Mastery",
+  "upload_type": "lesson",
+  "description": "An interactive course in quantum mechanics, from first principles to atoms, solids and quantum information.",
+  "creators": [
+    {
+      "name": "Shukla, Gokaran",
+      "orcid": "0000-0001-9332-3332"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Gokaran-Shukla/quantum-mechanics-course",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://gokaran-shukla.github.io/quantum-mechanics-course/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "license": "cc-by-4.0"
+}

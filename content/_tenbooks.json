@@ -1,0 +1,1150 @@
+{
+"griffiths": [
+[
+"1",
+"The wave function"
+],
+[
+"2",
+"Time-independent Schrödinger equation"
+],
+[
+"3",
+"Formalism"
+],
+[
+"4",
+"Quantum mechanics in three dimensions"
+],
+[
+"5",
+"Identical particles"
+],
+[
+"6",
+"Symmetries and conservation laws"
+],
+[
+"7",
+"Time-independent perturbation theory"
+],
+[
+"8",
+"The variational principle"
+],
+[
+"9",
+"The WKB approximation"
+],
+[
+"10",
+"Scattering"
+],
+[
+"11",
+"Quantum dynamics"
+],
+[
+"12",
+"Afterword"
+]
+],
+"sakurai": [
+[
+"1",
+"Fundamental concepts"
+],
+[
+"2",
+"Quantum dynamics"
+],
+[
+"3",
+"Theory of angular momentum"
+],
+[
+"4",
+"Symmetry in quantum mechanics"
+],
+[
+"5",
+"Approximation methods"
+],
+[
+"6",
+"Scattering theory"
+],
+[
+"7",
+"Identical particles"
+],
+[
+"8",
+"Relativistic quantum mechanics"
+]
+],
+"mahan": [
+[
+"1",
+"Introduction"
+],
+[
+"2",
+"One dimension"
+],
+[
+"3",
+"Approximate methods"
+],
+[
+"4",
+"Spin and angular momentum"
+],
+[
+"5",
+"Two and three dimensions"
+],
+[
+"6",
+"Matrix methods and perturbation theory"
+],
+[
+"7",
+"Time-dependent perturbations"
+],
+[
+"8",
+"Electromagnetic radiation"
+],
+[
+"9",
+"Many-particle systems"
+],
+[
+"10",
+"Scattering theory"
+],
+[
+"11",
+"Relativistic quantum mechanics"
+]
+],
+"ashcroft": [
+[
+"1",
+"The Drude theory of metals"
+],
+[
+"2",
+"The Sommerfeld theory of metals"
+],
+[
+"3",
+"Failures of the free electron model"
+],
+[
+"4",
+"Crystal lattices"
+],
+[
+"5",
+"The reciprocal lattice"
+],
+[
+"6",
+"Determination of crystal structures by X-ray diffraction"
+],
+[
+"7",
+"Classification of Bravais lattices and crystal structures"
+],
+[
+"8",
+"Electron levels in a periodic potential: general properties"
+],
+[
+"9",
+"Electrons in a weak periodic potential"
+],
+[
+"10",
+"The tight-binding method"
+],
+[
+"11",
+"Other methods for calculating band structure"
+],
+[
+"12",
+"The semiclassical model of electron dynamics"
+],
+[
+"13",
+"The semiclassical theory of conduction in metals"
+],
+[
+"14",
+"Measuring the Fermi surface"
+],
+[
+"15",
+"Band structure of selected metals"
+],
+[
+"16",
+"Beyond the relaxation-time approximation"
+],
+[
+"17",
+"Beyond the independent electron approximation"
+],
+[
+"18",
+"Surface effects"
+],
+[
+"19",
+"Classification of solids"
+],
+[
+"20",
+"Cohesive energy"
+],
+[
+"21",
+"Failures of the static lattice model"
+],
+[
+"22",
+"Classical theory of the harmonic crystal"
+],
+[
+"23",
+"Quantum theory of the harmonic crystal"
+],
+[
+"24",
+"Measuring phonon dispersion relations"
+],
+[
+"25",
+"Anharmonic effects in crystals"
+],
+[
+"26",
+"Phonons in metals"
+],
+[
+"27",
+"Dielectric properties of insulators"
+],
+[
+"28",
+"Homogeneous semiconductors"
+],
+[
+"29",
+"Inhomogeneous semiconductors"
+],
+[
+"30",
+"Defects in crystals"
+],
+[
+"31",
+"Diamagnetism and paramagnetism"
+],
+[
+"32",
+"Electron interactions and magnetic structure"
+],
+[
+"33",
+"Magnetic ordering"
+],
+[
+"34",
+"Superconductivity"
+]
+],
+"shankar": [
+[
+"1",
+"Mathematical introduction"
+],
+[
+"2",
+"Review of classical mechanics"
+],
+[
+"3",
+"All is not well with classical mechanics"
+],
+[
+"4",
+"The postulates"
+],
+[
+"5",
+"Simple problems in one dimension"
+],
+[
+"6",
+"The classical limit"
+],
+[
+"7",
+"The harmonic oscillator"
+],
+[
+"8",
+"The path integral formulation"
+],
+[
+"9",
+"The Heisenberg uncertainty relations"
+],
+[
+"10",
+"Systems with N degrees of freedom"
+],
+[
+"11",
+"Symmetries and their consequences"
+],
+[
+"12",
+"Rotational invariance and angular momentum"
+],
+[
+"13",
+"The hydrogen atom"
+],
+[
+"14",
+"Spin"
+],
+[
+"15",
+"Addition of angular momenta"
+],
+[
+"16",
+"Variational and WKB methods"
+],
+[
+"17",
+"Time-independent perturbation theory"
+],
+[
+"18",
+"Time-dependent perturbation theory"
+],
+[
+"19",
+"Scattering theory"
+],
+[
+"20",
+"The Dirac equation"
+],
+[
+"21",
+"Path integrals II"
+]
+],
+"cohen": [
+[
+"1",
+"Waves and particles"
+],
+[
+"2",
+"The mathematical tools"
+],
+[
+"3",
+"The postulates"
+],
+[
+"4",
+"Spin ½ and two-level systems"
+],
+[
+"5",
+"The one-dimensional harmonic oscillator"
+],
+[
+"6",
+"General properties of angular momentum"
+],
+[
+"7",
+"Particle in a central potential, the hydrogen atom"
+],
+[
+"8",
+"Scattering by a potential"
+],
+[
+"9",
+"Electron spin"
+],
+[
+"10",
+"Addition of angular momenta"
+],
+[
+"11",
+"Stationary perturbation theory"
+],
+[
+"12",
+"Fine and hyperfine structure of hydrogen"
+],
+[
+"13",
+"Approximation methods for time-dependent problems"
+],
+[
+"14",
+"Systems of identical particles"
+],
+[
+"15",
+"Creation and annihilation operators"
+],
+[
+"16",
+"Field operator"
+],
+[
+"17",
+"Paired states of identical particles"
+],
+[
+"18",
+"Review of classical electrodynamics"
+],
+[
+"19",
+"Quantization of electromagnetic radiation"
+],
+[
+"20",
+"Absorption, emission and scattering of photons by atoms"
+],
+[
+"21",
+"Quantum entanglement, measurements, Bell's inequalities"
+]
+],
+"landau": [
+[
+"1",
+"The basic concepts"
+],
+[
+"2",
+"Energy and momentum"
+],
+[
+"3",
+"Schrödinger's equation"
+],
+[
+"4",
+"Angular momentum"
+],
+[
+"5",
+"Motion in a centrally symmetric field"
+],
+[
+"6",
+"Perturbation theory"
+],
+[
+"7",
+"The quasi-classical case"
+],
+[
+"8",
+"Spin"
+],
+[
+"9",
+"Identity of particles"
+],
+[
+"10",
+"The atom"
+],
+[
+"11",
+"The diatomic molecule"
+],
+[
+"12",
+"The theory of symmetry"
+],
+[
+"13",
+"Polyatomic molecules"
+],
+[
+"14",
+"Addition of angular momenta"
+],
+[
+"15",
+"Motion in a magnetic field"
+],
+[
+"16",
+"Nuclear structure"
+],
+[
+"17",
+"Elastic collisions"
+],
+[
+"18",
+"Inelastic collisions"
+]
+],
+"ballentine": [
+[
+"1",
+"Mathematical prerequisites"
+],
+[
+"2",
+"The formulation of quantum mechanics"
+],
+[
+"3",
+"Kinematics and dynamics"
+],
+[
+"4",
+"Coordinate representation and applications"
+],
+[
+"5",
+"Momentum representation and applications"
+],
+[
+"6",
+"The harmonic oscillator"
+],
+[
+"7",
+"Angular momentum"
+],
+[
+"8",
+"State preparation and determination"
+],
+[
+"9",
+"Measurement and the interpretation of states"
+],
+[
+"10",
+"Formation of bound states"
+],
+[
+"11",
+"Charged particle in a magnetic field"
+],
+[
+"12",
+"Time-dependent phenomena"
+],
+[
+"13",
+"Discrete symmetries"
+],
+[
+"14",
+"The classical limit"
+],
+[
+"15",
+"Quantum mechanics in phase space"
+],
+[
+"16",
+"Scattering"
+],
+[
+"17",
+"Identical particles"
+],
+[
+"18",
+"Many-fermion systems"
+],
+[
+"19",
+"Quantum mechanics of the electromagnetic field"
+],
+[
+"20",
+"Bell's theorem and its consequences"
+],
+[
+"21",
+"Quantum information"
+]
+],
+"weinberg": [
+[
+"1",
+"Historical introduction"
+],
+[
+"2",
+"Particle states in a central potential"
+],
+[
+"3",
+"General principles of quantum mechanics"
+],
+[
+"4",
+"Spin"
+],
+[
+"5",
+"Approximations for energy eigenstates"
+],
+[
+"6",
+"Approximations for time-dependent problems"
+],
+[
+"7",
+"Potential scattering"
+],
+[
+"8",
+"General scattering theory"
+],
+[
+"9",
+"The canonical formalism"
+],
+[
+"10",
+"Charged particles in electromagnetic fields"
+],
+[
+"11",
+"The quantum theory of radiation"
+],
+[
+"12",
+"Entanglement"
+]
+],
+"feynman": [
+[
+"1",
+"Quantum behavior"
+],
+[
+"2",
+"The relation of wave and particle viewpoints"
+],
+[
+"3",
+"Probability amplitudes"
+],
+[
+"4",
+"Identical particles"
+],
+[
+"5",
+"Spin one"
+],
+[
+"6",
+"Spin one-half"
+],
+[
+"7",
+"The dependence of amplitudes on time"
+],
+[
+"8",
+"The Hamiltonian matrix"
+],
+[
+"9",
+"The ammonia maser"
+],
+[
+"10",
+"Other two-state systems"
+],
+[
+"11",
+"More two-state systems"
+],
+[
+"12",
+"The hyperfine splitting in hydrogen"
+],
+[
+"13",
+"Propagation in a crystal lattice"
+],
+[
+"14",
+"Semiconductors"
+],
+[
+"15",
+"The independent particle approximation"
+],
+[
+"16",
+"The dependence of amplitudes on position"
+],
+[
+"17",
+"Symmetry and conservation laws"
+],
+[
+"18",
+"Angular momentum"
+],
+[
+"19",
+"The hydrogen atom and the periodic table"
+],
+[
+"20",
+"Operators"
+],
+[
+"21",
+"The Schrödinger equation in a classical context: a seminar on superconductivity"
+]
+],
+"dirac": [
+[
+"1",
+"The principle of superposition"
+],
+[
+"2",
+"Dynamical variables and observables"
+],
+[
+"3",
+"Representations"
+],
+[
+"4",
+"The quantum conditions"
+],
+[
+"5",
+"The equations of motion"
+],
+[
+"6",
+"Elementary applications"
+],
+[
+"7",
+"Perturbation theory"
+],
+[
+"8",
+"Collision problems"
+],
+[
+"9",
+"Systems containing several similar particles"
+],
+[
+"10",
+"Theory of radiation"
+],
+[
+"11",
+"Relativistic theory of the electron"
+],
+[
+"12",
+"Quantum electrodynamics"
+]
+],
+"messiah": [
+[
+"1",
+"The origins of the quantum theory"
+],
+[
+"2",
+"Matter waves and the Schrödinger equation"
+],
+[
+"3",
+"One-dimensional quantized systems"
+],
+[
+"4",
+"Statistical interpretation of the wave–corpuscle duality and the uncertainty relations"
+],
+[
+"5",
+"Development of the formalism of wave mechanics and its interpretation"
+],
+[
+"6",
+"Classical approximation and the WKB method"
+],
+[
+"7",
+"General formalism: the mathematical framework"
+],
+[
+"8",
+"General formalism: description of physical phenomena"
+],
+[
+"9",
+"Separation of variables, central potential"
+],
+[
+"10",
+"Scattering problems, central potential and phase-shift method"
+],
+[
+"11",
+"The Coulomb interaction"
+],
+[
+"12",
+"The harmonic oscillator"
+],
+[
+"13",
+"Angular momentum in quantum mechanics"
+],
+[
+"14",
+"Systems of identical particles, Pauli exclusion principle"
+],
+[
+"15",
+"Invariance and conservation theorems, time reversal"
+],
+[
+"16",
+"Stationary perturbations"
+],
+[
+"17",
+"Approximate solutions of the time-dependent Schrödinger equation"
+],
+[
+"18",
+"The variational method and associated problems"
+],
+[
+"19",
+"Collision theory"
+],
+[
+"20",
+"The Dirac equation"
+],
+[
+"21",
+"Field quantization, radiation theory"
+]
+],
+"merzbacher": [
+[
+"1",
+"Introduction to quantum mechanics"
+],
+[
+"2",
+"Wave packets, free particle motion, and the wave equation"
+],
+[
+"3",
+"The Schrödinger equation, the wave function, and operator algebra"
+],
+[
+"4",
+"The principles of wave mechanics"
+],
+[
+"5",
+"The linear harmonic oscillator"
+],
+[
+"6",
+"Sectionally constant potentials in one dimension"
+],
+[
+"7",
+"The WKB approximation"
+],
+[
+"8",
+"Variational methods and simple perturbation theory"
+],
+[
+"9",
+"Vector spaces in quantum mechanics"
+],
+[
+"10",
+"Eigenvalues and eigenvectors of operators, the uncertainty relations, and the harmonic oscillator"
+],
+[
+"11",
+"Angular momentum in quantum mechanics"
+],
+[
+"12",
+"Spherically symmetric potentials"
+],
+[
+"13",
+"Scattering"
+],
+[
+"14",
+"The principles of quantum dynamics"
+],
+[
+"15",
+"The quantum dynamics of a particle"
+],
+[
+"16",
+"The spin"
+],
+[
+"17",
+"Rotations and other symmetry operations"
+],
+[
+"18",
+"Bound-state perturbation theory"
+],
+[
+"19",
+"Time-dependent perturbation theory"
+],
+[
+"20",
+"The formal theory of scattering"
+],
+[
+"21",
+"Identical particles"
+],
+[
+"22",
+"Applications to many-body systems"
+],
+[
+"23",
+"Photons and the electromagnetic field"
+],
+[
+"24",
+"Relativistic electron theory"
+]
+],
+"zettili": [
+[
+"1",
+"Origins of quantum physics"
+],
+[
+"2",
+"Mathematical tools of quantum mechanics"
+],
+[
+"3",
+"Postulates of quantum mechanics"
+],
+[
+"4",
+"One-dimensional problems"
+],
+[
+"5",
+"Angular momentum"
+],
+[
+"6",
+"Three-dimensional problems"
+],
+[
+"7",
+"Rotations and addition of angular momenta"
+],
+[
+"8",
+"Identical particles"
+],
+[
+"9",
+"Approximation methods for stationary states"
+],
+[
+"10",
+"Time-dependent perturbation theory"
+],
+[
+"11",
+"Scattering theory"
+],
+[
+"12",
+"Relativistic quantum mechanics"
+],
+[
+"13",
+"Beyond relativistic quantum mechanics"
+]
+],
+"gottfried": [
+[
+"1",
+"Fundamental concepts"
+],
+[
+"2",
+"The formal framework"
+],
+[
+"3",
+"Basic tools"
+],
+[
+"4",
+"Low-dimensional systems"
+],
+[
+"5",
+"Hydrogenic atoms"
+],
+[
+"6",
+"Two-electron atoms"
+],
+[
+"7",
+"Symmetries"
+],
+[
+"8",
+"Elastic scattering"
+],
+[
+"9",
+"Inelastic collisions"
+],
+[
+"10",
+"Electrodynamics"
+],
+[
+"11",
+"Systems of identical particles"
+],
+[
+"12",
+"Interpretation"
+],
+[
+"13",
+"Relativistic quantum mechanics"
+]
+],
+"bransden": [
+[
+"1",
+"The origins of quantum theory"
+],
+[
+"2",
+"The wave function and the uncertainty principle"
+],
+[
+"3",
+"The Schrödinger equation"
+],
+[
+"4",
+"One-dimensional examples"
+],
+[
+"5",
+"The formalism of quantum mechanics"
+],
+[
+"6",
+"Angular momentum"
+],
+[
+"7",
+"The Schrödinger equation in three dimensions"
+],
+[
+"8",
+"Approximation methods for stationary problems"
+],
+[
+"9",
+"Approximation methods for time-dependent problems"
+],
+[
+"10",
+"Several- and many-particle systems"
+],
+[
+"11",
+"The interaction of quantum systems with radiation"
+],
+[
+"12",
+"The interaction of quantum systems with external electric and magnetic fields"
+],
+[
+"13",
+"Quantum collision theory"
+],
+[
+"14",
+"Quantum statistics"
+],
+[
+"15",
+"Relativistic quantum mechanics"
+],
+[
+"16",
+"Further applications of quantum mechanics"
+],
+[
+"17",
+"Measurement and interpretation"
+]
+]
+}

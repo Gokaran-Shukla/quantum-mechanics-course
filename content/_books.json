@@ -1,0 +1,121 @@
+{
+ "griffiths": {
+  "short": "Griffiths",
+  "title": "Introduction to Quantum Mechanics",
+  "by": "David J. Griffiths and Darrell F. Schroeter",
+  "ed": "3rd edition, 2018",
+  "best": "a first course. Friendly, clear, with excellent problems.",
+  "url": "https://www.cambridge.org/9781107189638"
+ },
+ "sakurai": {
+  "short": "Sakurai",
+  "title": "Modern Quantum Mechanics",
+  "by": "J. J. Sakurai and Jim Napolitano",
+  "ed": "3rd edition, 2020",
+  "best": "the second course. Starts from spin and symmetry, not from waves.",
+  "url": "https://www.cambridge.org/core/books/modern-quantum-mechanics/DF43277E8AEDF83CC12EA62887C277DC"
+ },
+ "mahan": {
+  "short": "Mahan",
+  "title": "Quantum Mechanics in a Nutshell",
+  "by": "Gerald D. Mahan",
+  "ed": "2009",
+  "best": "calculating. Many worked problems by a master of condensed matter theory.",
+  "url": "https://press.princeton.edu/node/51081"
+ },
+ "ashcroft": {
+  "short": "Ashcroft and Mermin",
+  "title": "Solid State Physics",
+  "by": "Neil W. Ashcroft and N. David Mermin",
+  "ed": "1976",
+  "best": "quantum mechanics of solids: metals, bands, phonons, magnets, superconductors."
+ },
+ "shankar": {
+  "short": "Shankar",
+  "title": "Principles of Quantum Mechanics",
+  "by": "R. Shankar",
+  "ed": "2nd edition, 1994",
+  "best": "learning the mathematics properly, and path integrals.",
+  "url": "https://link.springer.com/book/10.1007/978-1-4757-0576-8"
+ },
+ "cohen": {
+  "short": "Cohen-Tannoudji",
+  "title": "Quantum Mechanics, volumes 1 to 3",
+  "by": "Claude Cohen-Tannoudji, Bernard Diu and Franck Laloë",
+  "ed": "2nd edition, 2020",
+  "best": "looking things up. Nothing is left out, and the complements treat hundreds of applications."
+ },
+ "landau": {
+  "short": "Landau and Lifshitz",
+  "title": "Quantum Mechanics: Non-Relativistic Theory",
+  "by": "L. D. Landau and E. M. Lifshitz",
+  "ed": "3rd edition, 1977",
+  "best": "depth in few words: semiclassics, atoms, molecules, collisions."
+ },
+ "ballentine": {
+  "short": "Ballentine",
+  "title": "Quantum Mechanics: A Modern Development",
+  "by": "Leslie E. Ballentine",
+  "ed": "2nd edition, 2014",
+  "best": "foundations, states, phase space and Bell's theorem, with critical care."
+ },
+ "weinberg": {
+  "short": "Weinberg",
+  "title": "Lectures on Quantum Mechanics",
+  "by": "Steven Weinberg",
+  "ed": "2nd edition, 2015",
+  "best": "a great physicist's own logic, always asking why.",
+  "url": "https://www.cambridge.org/9781107111660"
+ },
+ "feynman": {
+  "short": "Feynman",
+  "title": "The Feynman Lectures on Physics, volume III",
+  "by": "Richard P. Feynman, Robert B. Leighton and Matthew Sands",
+  "ed": "1965, free online",
+  "best": "physical intuition. Two-state systems and amplitudes from the first page.",
+  "url": "https://www.feynmanlectures.caltech.edu/III_toc.html",
+  "free": true
+ },
+ "dirac": {
+  "short": "Dirac",
+  "title": "The Principles of Quantum Mechanics",
+  "by": "P. A. M. Dirac",
+  "ed": "4th edition, 1958",
+  "best": "the original source: bras, kets, pictures, radiation and the electron, in the words of the man who found them."
+ },
+ "messiah": {
+  "short": "Messiah",
+  "title": "Quantum Mechanics",
+  "by": "Albert Messiah",
+  "ed": "two volumes, Dover edition",
+  "best": "the complete graduate treatise, careful in every proof."
+ },
+ "merzbacher": {
+  "short": "Merzbacher",
+  "title": "Quantum Mechanics",
+  "by": "Eugen Merzbacher",
+  "ed": "3rd edition, 1998",
+  "best": "a balanced graduate text, strong on wave packets, matrix methods and identical particles."
+ },
+ "zettili": {
+  "short": "Zettili",
+  "title": "Quantum Mechanics: Concepts and Applications",
+  "by": "Nouredine Zettili",
+  "ed": "3rd edition, 2022",
+  "best": "practice: hundreds of problems solved step by step."
+ },
+ "gottfried": {
+  "short": "Gottfried and Yan",
+  "title": "Quantum Mechanics: Fundamentals",
+  "by": "Kurt Gottfried and Tung-Mow Yan",
+  "ed": "2nd edition, 2003",
+  "best": "graduate students who want physics beyond the formalism: optics, interpretation, precision atoms."
+ },
+ "bransden": {
+  "short": "Bransden and Joachain",
+  "title": "Quantum Mechanics",
+  "by": "B. H. Bransden and C. J. Joachain",
+  "ed": "2nd edition, 2000",
+  "best": "a thorough undergraduate course with atoms, collisions and fields."
+ }
+}
