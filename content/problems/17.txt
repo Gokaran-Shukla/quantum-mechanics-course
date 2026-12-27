@@ -1,0 +1,47 @@
+@ Fine structure of n = 2 | 2 | griffiths 7, landau 17, bransden 8, cohen 12, zettili 9
+The fine structure shifts the levels of hydrogen by $\Delta E = \dfrac{\alpha^4mc^2}{2n^4}\left(\dfrac34-\dfrac n{j+\frac12}\right)$. Calculate the shifts for $n = 1$ and 2, and the frequency between $2p_{3/2}$ and $2p_{1/2}$. How many lines does Lyman α have?
+? $\alpha^4mc^2 = 1.449$ meV.
+= 10.95 | frequency in GHz | 0.01
+> $n = 1$, $j = \frac12$: $\dfrac{\alpha^4mc^2}2\left(\frac34-1\right) = -0.181$ meV :: ground state.
+> $n = 2$, $j = \frac12$: $\dfrac{\alpha^4mc^2}{32}\left(\frac34-2\right) = -56.6\ \mu\mathrm{eV}$ :: for $2s_{1/2}$ and $2p_{1/2}$: the same!
+> $j = \frac32$: $\dfrac{\alpha^4mc^2}{32}\left(\frac34-1\right) = -11.3\ \mu\mathrm{eV}$ :: higher.
+> Difference $\dfrac{\alpha^4mc^2}{32} = 45.3\ \mu\mathrm{eV}$ $= 10.95$ GHz :: divide by $h$.
+> Two lines, 11 GHz apart ($0.0005$ nm) :: $2p_{3/2}$ and $2p_{1/2}\to1s_{1/2}$. The degeneracy of $2s_{1/2}$ and $2p_{1/2}$ is lifted only by the Lamb shift (1.06 GHz).
+~ near(alpha**4*me*c**2/32/h/1e9,10.95,2e-3); near(alpha**4*me*c**2/e*1e3,1.449,1e-3)
+@ The three parts add up to j | 3 | griffiths 7, landau 17, bransden 8, merzbacher 18, messiah 20
+Show for $l>0$ that relativistic correction $-p^4/8m^3c^2$ and spin–orbit energy together depend only on $j$.
+? $p^4 = 4m^2(E-V)^2$, and use ⟨1/r⟩, ⟨1/r²⟩, ⟨1/r³⟩ = 1/(l(l+½)(l+1)n³a³).
+> $E_r = -\dfrac1{2mc^2}\left(E_n^2-2E_n\langle V\rangle+\langle V^2\rangle\right) = -\dfrac{E_n^2}{2mc^2}\left(\dfrac{4n}{l+\frac12}-3\right)$ :: with the averages from Module 13.
+> $E_{so} = \dfrac{e^2}{8\pi\epsilon_0m^2c^2}\left\langle\dfrac{\vec L\cdot\vec S}{r^3}\right\rangle = \dfrac{E_n^2}{mc^2}\,\dfrac{n\left[j(j+1)-l(l+1)-\frac34\right]}{l(l+\frac12)(l+1)}$ :: with $\langle1/r^3\rangle$; the factor ½ of Thomas is included.
+> $j = l+\frac12$: sum $= \dfrac{E_n^2}{2mc^2}\left(3-\dfrac{4n}{l+\frac12}+\dfrac{2n}{(l+\frac12)(l+1)}\right) = \dfrac{E_n^2}{2mc^2}\left(3-\dfrac{4n}{l+1}\right)$ :: combine the fractions.
+> $l+1 = j+\frac12$ :: so the sum is $\dfrac{E_n^2}{2mc^2}\left(3-\dfrac{4n}{j+\frac12}\right)$. For $j = l-\frac12$ the same result follows.
+> :: An "accident" with a reason: Dirac's equation has only $j$ in its energies.
+~ f=lambda l,j,n:-.5*(4*n/(l+.5)-3)+n*(j*(j+1)-l*(l+1)-.75)/(l*(l+.5)*(l+1)); near([f(1,1.5,2),f(1,.5,2),f(2,1.5,3)],[.5*(3-4*n/(j+.5)) for j,n in ((1.5,2),(.5,2),(1.5,3))])
+@ The 21 cm line | 1 | griffiths 7, sakurai 5, feynman 12, bransden 8, cohen 12
+The hyperfine energy of hydrogen's ground state is $A\,\vec S_p\cdot\vec S_e/\hbar^2$ with $A = \dfrac{\mu_0g_p\mu_N g_e\mu_B}{4\pi}\cdot\dfrac{8\pi}3|\psi(0)|^2$. Calculate the splitting, the wavelength, and the ratio of the populations at 3 K. ($g_p = 5.586$)
+? The energies are A/4 and −3A/4.
+= 0.211 | wavelength in metres | 0.01
+> $|\psi(0)|^2 = \dfrac1{\pi a^3} = 2.15\times10^{30}\ \mathrm m^{-3}$ :: the density at the nucleus.
+> $A = \frac23\mu_0g_pg_e\mu_N\mu_B|\psi(0)|^2 = 9.4\times10^{-25}$ J $= 5.9\ \mu\mathrm{eV}$ :: insert.
+> Triplet minus singlet $= A$ :: from $\vec S\cdot\vec S = \frac14,-\frac34$.
+> $\nu = A/h = 1420$ MHz, $\ \lambda = 21.1$ cm :: the best known frequency in astronomy.
+> $\dfrac{N_1}{N_0} = 3e^{-A/k_BT} = 3\times0.977$ :: even at 3 K the upper level has nearly three quarters of the atoms. A lifetime of 11 million years, but there's a lot of hydrogen.
+~ muN=5.0507837e-27; A=2/3*4e-7*np.pi*5.5857*2.0023*muN*muB/np.pi/a0**3; near(c/(A/h),.211,.003); near(np.exp(-A/kB/3),.977,.002)
+@ Zeeman, weak and strong | 2 | griffiths 7, landau 15, sakurai 5, bransden 12, cohen 12
+For the level $2p$: calculate all the energies in a weak field, and in a strong one (Paschen–Back). At which field do the two regimes meet?
+? Weak: $g_J\mu_BBm_j$. Strong: $\mu_BB(m_l+2m_s)$.
+> $2p_{3/2}$: $g = \frac43$: $\pm2\mu_BB$, $\pm\frac23\mu_BB$ :: four levels.
+> $2p_{1/2}$: $g = \frac23$: $\pm\frac13\mu_BB$ :: two levels.
+> Strong: $\mu_BB\times(2,1,0,0,-1,-2)$ :: from $m_l+2m_s$; the spin–orbit energy adds $A\,m_lm_s$.
+> $\mu_BB\approx45\ \mu\mathrm{eV}$ $\Rightarrow B\approx0.8$ T :: where the Zeeman energy equals the fine structure of $n = 2$. For sodium it would be about 40 T.
+> :: $m_j$ is conserved at all fields: levels with the same $m_j$ avoid each other, others cross.
+~ near(45.28e-6*e/muB,.782,.005)
+@ The size of the nucleus | 2 | griffiths 7, landau 16, bransden 8, weinberg 5
+Treat the proton as a homogeneously charged ball with radius $R$ and calculate the shift of an $s$ level. Compare electronic and muonic hydrogen for $R = 1.08$ fm (charge radius 0.84 fm), for 2s.
+? Only the difference to −e²/r inside the ball counts, and ψ is constant there.
+> $\delta V = \dfrac{e^2}{4\pi\epsilon_0}\left[\dfrac1r-\dfrac{3R^2-r^2}{2R^3}\right]$ for $r<R$ :: the inner potential of a ball.
+> $\Delta E = |\psi(0)|^2\int\delta V\,d^3r = |\psi(0)|^2\dfrac{e^2}{4\pi\epsilon_0}\cdot\dfrac{2\pi R^2}5$ :: elementary integral.
+> $|\psi_{ns}(0)|^2 = \dfrac1{\pi n^3a^3}$: $\ \Delta E = \dfrac{2e^2}{4\pi\epsilon_0}\dfrac{R^2}{5n^3a^3}$ :: insert.
+> Electron, $2s$: $5.7\times10^{-10}$ eV; muon: $\times185.8^3 = 6.4\times10^6$: $3.7$ meV :: $a$ shrinks by the factor 186.
+> :: Muonic hydrogen measures the proton's radius ten times more precisely. In 2010 it gave 0.84 instead of 0.88 fm and started the "proton radius puzzle".
+~ R=1.084e-15; E=2*e*e/4/np.pi/eps0*R*R/5/8/a0**3/e; near([E,E*185.8**3*1e3],[5.7e-10,3.66],.05)

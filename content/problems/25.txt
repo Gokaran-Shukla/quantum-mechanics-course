@@ -1,0 +1,47 @@
+@ Two speeds | 1 | landau 11, bransden 10, merzbacher 18, weinberg 5, griffiths 11
+Estimate the ratios of electronic, vibrational and rotational energies in a molecule with the electron mass m and nuclear mass M.
+? Electrons: $\hbar^2/ma^2$. The spring constant is about $E_{el}/a^2$.
+> $E_{el}\sim\dfrac{\hbar^2}{ma^2}$ :: a few eV.
+> $k\sim E_{el}/a^2$, $\ E_{vib} = \hbar\sqrt{k/M}\sim\sqrt{\dfrac mM}E_{el}$ :: 0.1 eV: infrared.
+> $E_{rot}\sim\dfrac{\hbar^2}{Ma^2} = \dfrac mME_{el}$ :: 1 meV and less: microwaves.
+> $1:\sqrt{m/M}:m/M\approx1:10^{-2}:10^{-4}$ :: hence bands within bands in a spectrum.
+> Amplitude of vibration $\sim a(m/M)^{1/4}$ :: about a tenth of the bond length: molecules do have a shape.
+@ H₂⁺ with two atomic functions | 2 | griffiths 8, landau 11, bransden 10, zettili 9, cohen 11
+Use $\psi_\pm = N(\phi_A\pm\phi_B)$ for the ion H₂⁺. With the overlap $S = e^{-R}(1+R+R^2/3)$, $J = \frac1R-(1+\frac1R)e^{-2R}$, $K = (1+R)e^{-R}$ (atomic units) find the energy curve, the distance and the binding energy.
+? $E_\pm = -\frac12-\frac{J\pm K}{1\pm S}+\frac1R$.
+= 2.49 | distance in Bohr radii | 0.01
+> $N^2 = \dfrac1{2(1\pm S)}$ :: the functions overlap.
+> $H\phi_A = \left(-\frac12-\dfrac1{r_B}\right)\phi_A$ :: $\phi_A$ solves the problem of nucleus A.
+> $E_\pm = -\frac12-\dfrac{J\pm K}{1\pm S}+\dfrac1R$ :: collect. $J$: attraction by the other nucleus; $K$: exchange.
+> Minimum of $E_+$ at $R = 2.49$, $D = 0.0648$ hartree $= 1.76$ eV :: numerically. Exact: 2.00 and 2.79 eV.
+> $E_-$ has no minimum :: the electron has a node in the middle, and doesn't bind. $e^{-Zr}$ with $Z = 1.24$ improves $D$ to 2.35 eV.
+~ f=lambda R:(lambda S,J,K:-(J+K)/(1+S)+1/R)(np.exp(-R)*(1+R+R*R/3),1/R-(1+1/R)*np.exp(-2*R),(1+R)*np.exp(-R)); m=minimize_scalar(f,bounds=(1,5),method='bounded'); near(m.x,2.493,2e-3); near(-m.fun*2*Ry,1.763,3e-3)
+@ Morse's potential | 2 | landau 11, bransden 10, zettili 4, gottfried 4
+$V = D(1-e^{-\alpha x})^2$ has the levels $E = \hbar\omega(n+\frac12)-\dfrac{[\hbar\omega(n+\frac12)]^2}{4D}$. How many are there? For H₂, $\hbar\omega = 0.546$ eV and $D = 4.75$ eV. Calculate the first vibration, and the number of levels. Compare with D₂.
+? The levels end where $dE/dn = 0$.
+= 0.515 | first vibrational energy in eV | 0.01
+> $E_1-E_0 = \hbar\omega\left(1-\dfrac{\hbar\omega}{2D}\right) = 0.515$ eV :: measured 0.516.
+> $\dfrac{dE}{dn} = 0$: $n+\frac12 = \dfrac{2D}{\hbar\omega} = 17.4$ :: so $n = 0\dots16$: 17 levels (in truth 15).
+> $D_0 = D-E_0 = 4.75-0.273+0.004 = 4.48$ eV :: the real energy of dissociation.
+> D₂: $\hbar\omega/\sqrt2$: $D_0 = 4.56$ eV :: heavier isotopes are bound more strongly, since their zero-point energy is smaller. Chemistry notices.
+~ w,D=.546,4.75; near(w*(1-w/2/D),.5146,1e-3); near(D-w/2+w*w/16/D,4.481,1e-3); near(D-w/2/2**.5+w*w/32/D,4.559,1e-3)
+@ Rings of electrons | 1 | landau 13, bransden 10, feynman 15, cohen 11
+Use Hückel's model for benzene: six atoms in a ring, one electron each, hopping β < 0. Calculate levels and the energy gained compared with three separate double bonds. Which ring sizes are especially stable?
+? $E_k = \alpha+2\beta\cos(2\pi k/6)$.
+= 2 | gain in units of |β| | 0.001
+> $E = \alpha+2\beta,\ \alpha+\beta\ (2\times),\ \alpha-\beta\ (2\times),\ \alpha-2\beta$ :: waves on a ring.
+> Six electrons fill the lowest three: $E = 6\alpha+8\beta$ :: $2\cdot2+4\cdot1$.
+> Three double bonds: $6\alpha+6\beta$ :: each one $2(\alpha+\beta)$.
+> Gain: $2|\beta|$ :: delocalisation makes benzene stable.
+> Closed shells for $4n+2$ electrons :: since all the levels except the lowest come in pairs. Hückel's rule: 6, 10, 14 …; four (cyclobutadiene) isn't stable.
+~ H=-np.array([[1.*(abs(i-j) in (1,5)) for j in range(6)] for i in range(6)]); near(2*np.linalg.eigvalsh(H)[:3].sum(),-8)
+@ Ortho and para | 2 | landau 11, griffiths 5, sakurai 7, bransden 10, feynman 4
+The protons in H₂ are fermions. Which rotational states belong to nuclear spin 1 and 0? What's the ratio of ortho and para at room temperature and at 20 K, and why is this important for storing liquid hydrogen? (rotational constant 7.36 meV)
+? Exchange of the nuclei multiplies the rotation function by $(-1)^J$.
+= 14.7 | energy of J = 1 in meV | 0.01
+> $(-1)^J\times$ (nuclear spin symmetry) $= -1$ :: Pauli for protons; electrons and vibration don't change sign.
+> $I = 1$ (3 states, symmetric): $J$ odd: ortho; $I = 0$: $J$ even: para :: combine.
+> Warm: 3 : 1 :: from the number of spin states.
+> $E(J = 1) = 2B = 14.7$ meV $= k_B\cdot171$ K :: at 20 K in equilibrium: $9e^{-171/20} = 0.2\%$ ortho.
+> :: The conversion needs a flip of the nuclear spins, which takes days, and sets free 1.06 kJ/mol for the 75 % ortho: more than the heat of evaporation (0.9 kJ/mol). Tanks would boil dry; so a catalyst converts hydrogen first.
+~ near(14.72e-3*e/kB,170.8,.003); near(9*np.exp(-170.8/20),.00176,.02); near(.75*14.72e-3*e*6.022e23/1e3,1.065,.01)

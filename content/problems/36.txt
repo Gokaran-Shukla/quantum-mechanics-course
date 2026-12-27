@@ -1,0 +1,35 @@
+@ Bell's inequality | 2 | griffiths 12, sakurai 3, ballentine 20, cohen 21, weinberg 12, bransden 17, gottfried 12
+For two spins in the singlet, calculate the correlation $E(\vec a,\vec b) = \langle\vec\sigma_1\cdot\vec a\;\vec\sigma_2\cdot\vec b\rangle$. Show that every local theory with predetermined results obeys $|S| = |E(a,b)-E(a,b')+E(a',b)+E(a',b')|\leq2$, and find angles for which quantum mechanics violates this.
+? $\vec\sigma_1\ket s = -\vec\sigma_2\ket s$. For the inequality: the results A, A′, B, B′ are ±1.
+= 2.828 | largest |S| | 0.002
+> $\vec\sigma_2\cdot\vec b\ket s = -\vec\sigma_1\cdot\vec b\ket s$ :: total spin 0.
+> $E = -\langle(\vec\sigma_1\cdot\vec a)(\vec\sigma_1\cdot\vec b)\rangle = -\vec a\cdot\vec b = -\cos\theta_{ab}$ :: the cross product averages to zero.
+> $AB-AB'+A'B+A'B' = A(B-B')+A'(B+B')$ :: one bracket is 0, the other ±2.
+> So each single pair gives ±2, and the average $|S|\leq2$ :: only locality and definite values were used.
+> $a = 0°,\ a' = 90°,\ b = 45°,\ b' = 135°$: $S = -\frac1{\sqrt2}-\frac1{\sqrt2}-\frac1{\sqrt2}-\frac1{\sqrt2}$ :: insert.
+> $|S| = 2\sqrt2$ :: measured many times, without loopholes since 2015. Nature isn't both local and predetermined.
+~ t=np.radians([0,90,45,135]); E=lambda x,y:-np.cos(x-y); near(abs(E(t[0],t[2])-E(t[0],t[3])+E(t[1],t[2])+E(t[1],t[3])),8**.5)
+@ No faster than light | 1 | griffiths 12, ballentine 20, weinberg 12, cohen 21, gottfried 12
+Alice and Bob share a singlet. Alice measures along any axis she likes. Show that Bob's probabilities don't change. And why can't Bob copy his particle many times to find out Alice's axis?
+? Calculate Bob's density matrix after Alice's measurement without knowing her result.
+> Before: $\rho_B = \frac12\cdot1$ :: half of a maximally entangled pair.
+> After Alice along $\vec a$: $\frac12\ket{-a}\bra{-a}+\frac12\ket{+a}\bra{+a} = \frac12\cdot1$ :: the same for every $\vec a$: no signal.
+> Copying: $U\ket\psi\ket0 = \ket\psi\ket\psi$ and $U\ket\phi\ket0 = \ket\phi\ket\phi$ :: suppose it worked.
+> $\braket\psi\phi = \braket\psi\phi^2$ :: take the scalar product; U is unitary.
+> $\braket\psi\phi = 0$ or 1 :: unknown states can't be copied. Relativity is safe, and quantum cryptography lives on it.
+@ Teleportation | 2 | cohen 21, ballentine 21, griffiths 12, weinberg 12, gottfried 12
+Alice has an unknown qubit $a\ket0+b\ket1$ and shares $\frac1{\sqrt2}(\ket{00}+\ket{11})$ with Bob. She measures her two qubits in the Bell basis. What does Bob have, and what must he do?
+? Rewrite the state of the first two qubits in the Bell basis.
+> $\frac1{\sqrt2}(a\ket{000}+a\ket{011}+b\ket{100}+b\ket{111})$ :: the three qubits.
+> $\ket{00} = \frac1{\sqrt2}(\Phi^++\Phi^-)$, $\ket{11} = \frac1{\sqrt2}(\Phi^+-\Phi^-)$, $\ket{01},\ket{10} = \frac1{\sqrt2}(\Psi^+\pm\Psi^-)$ :: replace the first two.
+> $\frac12\left[\Phi^+(a\ket0+b\ket1)+\Phi^-(a\ket0-b\ket1)+\Psi^+(a\ket1+b\ket0)+\Psi^-(a\ket1-b\ket0)\right]$ :: sort.
+> Each result has the probability ¼, independent of a and b :: Alice learns nothing about the state.
+> Bob applies $1,\ \sigma_z,\ \sigma_x,\ \sigma_z\sigma_x$ :: after Alice has told him two classical bits. The original is destroyed: no copy.
+@ How entangled is the ground state? | 2 | cohen 21, landau 9, ballentine 8, mahan 9
+Two spins ½ have $H = J\vec\sigma_1\cdot\vec\sigma_2-h(\sigma_{1z}+\sigma_{2z})$ with J > 0. Find the ground state as a function of h, and its entanglement. What happens in the middle?
+? The Zeeman term commutes with the exchange.
+= 2 | critical field in units of J | 0.001
+> Singlet: $-3J$; triplet: $J-2h,\ J,\ J+2h$ :: both terms are diagonal in S and $S_z$.
+> $J-2h = -3J\Rightarrow h_c = 2J$ :: crossing.
+> $h<2J$: singlet, entropy $\ln2$; $h>2J$: $\ket{\uparrow\uparrow}$, entropy 0 :: a jump at zero temperature.
+> :: The smallest example of a quantum phase transition: the ground state changes its nature because a parameter changes, not because of heat.

@@ -1,0 +1,43 @@
+@ Translations and momentum | 1 | griffiths 6, sakurai 1, shankar 11, dirac 4, landau 2
+Show that $T(a) = e^{-ipa/\hbar}$ shifts a wave function by $a$. Show that translation invariance of $H$ means conservation of momentum. What remains if $V$ is only periodic?
+? $e^{-a\,d/dx}$ is Taylor's series.
+> $T(a)\psi(x) = \sum_n\dfrac{(-a)^n}{n!}\psi^{(n)}(x) = \psi(x-a)$ :: since $-ipa/\hbar = -a\,d/dx$.
+> $T^\dagger HT = H$ for all $a$ $\Rightarrow[H,p] = 0$ :: differentiate at $a = 0$.
+> $\dfrac{d\langle p\rangle}{dt} = \dfrac i\hbar\langle[H,p]\rangle = 0$ :: a symmetry gives a conserved quantity.
+> Periodic $V$: only $[H,T(a_0)] = 0$ :: eigenvalues $e^{-ika_0}$ of $T(a_0)$ label the states. $\hbar k$ is conserved up to multiples of $2\pi\hbar/a_0$: the crystal momentum.
+@ Selection rules by parity | 1 | griffiths 6, sakurai 4, landau 4, shankar 11
+$\Pi$ reverses all the coordinates. Which matrix elements vanish: $\bra{2s}z\ket{1s}$, $\bra{2p}z\ket{1s}$, $\bra{2p}p_z\ket{2p'}$, $\bra{2p}L_z\ket{2p'}$, $\bra{3d}x^2\ket{1s}$? Why have atoms in stationary states (almost) never an electric dipole moment?
+? $\Pi Y_{lm} = (-1)^lY_{lm}$. Vectors like r and p are odd, L is even.
+> $\bra aO\ket b = \bra a\Pi^\dagger\Pi O\Pi^\dagger\Pi\ket b = \pi_a\pi_b\pi_O\bra aO\ket b$ :: insert $\Pi^\dagger\Pi = 1$.
+> $\pi_a\pi_b\pi_O = -1\Rightarrow$ the element vanishes :: the rule.
+> $\bra{2s}z\ket{1s}$: $(+)(+)(-)$: 0 :: forbidden.
+> $\bra{2p}z\ket{1s}$: $(-)(+)(-) = +$: allowed :: Lyman α.
+> $\bra{2p}p_z\ket{2p'} = 0$; $\ \bra{2p}L_z\ket{2p'}$ allowed; $\ \bra{3d}x^2\ket{1s}$ allowed :: $x^2$ is even.
+> $\bra\psi e\vec r\ket\psi = 0$ for a state with definite parity :: a permanent dipole would need two degenerate states of opposite parity. Hydrogen's $2s$ and $2p$ are the famous near-exception.
+@ Time reversal and Kramers | 2 | sakurai 4, messiah 15, landau 8, ballentine 13
+For spin ½ the time reversal is $\Theta = -i\sigma_yK$ ($K$: complex conjugation). Show $\Theta^2 = -1$ and $\Theta\vec\sigma\Theta^{-1} = -\vec\sigma$. Conclude that every level of a system with an odd number of electrons is at least doubly degenerate without a magnetic field.
+? If $\Theta\ket\psi = c\ket\psi$, apply Θ again.
+> $\Theta^2 = (-i\sigma_y)(-i\sigma_y)^* = (-i\sigma_y)^2 = -1$ :: the matrix $-i\sigma_y$ is real.
+> $\Theta\sigma_x\Theta^{-1} = \sigma_y\sigma_x\sigma_y = -\sigma_x$; $\sigma_z$ likewise; $\Theta\sigma_y\Theta^{-1} = \sigma_y\sigma_y^*\sigma_y = -\sigma_y$ :: a spin turns round if time runs backwards.
+> $N$ electrons: $\Theta^2 = (-1)^N$ :: one factor for each.
+> Suppose $\Theta\ket\psi = c\ket\psi$: $\Theta^2\ket\psi = c^*\Theta\ket\psi = |c|^2\ket\psi$ :: $\Theta$ conjugates numbers.
+> $|c|^2 = -1$ is impossible for odd $N$ :: so $\ket\psi$ and $\Theta\ket\psi$ are different states with the same energy. No electric field, however irregular, can split them.
+~ sy=np.array([[0,-1j],[1j,0]]); U=-1j*sy; near(U@U.conj(),-np.eye(2)); sx=np.array([[0,1],[1,0]]); near(U@sx.conj()@np.linalg.inv(U),-sx); near(U@sy.conj()@np.linalg.inv(U),-sy); rng=np.random.default_rng(0); A=rng.normal(size=(3,3))+1j*rng.normal(size=(3,3)); A=A+A.conj().T; B=rng.normal(size=(3,3))+1j*rng.normal(size=(3,3)); B=B-B.T; w=np.linalg.eigvalsh(np.block([[A,B],[B.conj().T,A.conj()]])); near(w[::2],w[1::2],1e-9)
+@ Degeneracy from a hidden operator | 2 | griffiths 6, sakurai 4, cohen 3, messiah 15
+If $[H,A] = [H,B] = 0$ but $[A,B]\neq0$, then $H$ has degenerate levels. Prove it. Use it for the free particle in one dimension and for the isotropic oscillator in two dimensions (find an operator that isn't just $L_z$).
+? If all levels were nondegenerate, A and B would be diagonal in the same basis.
+> Suppose no level is degenerate: $A\ket n = a_n\ket n$ and $B\ket n = b_n\ket n$ :: since $A\ket n$ has the same energy as $\ket n$.
+> Then $[A,B]\ket n = 0$ for all $n$ :: a contradiction.
+> Free particle: $p$ and $\Pi$ commute with $H$, but $\Pi p = -p\Pi$ :: $\pm p$ have the same energy.
+> 2D oscillator: $a_x^\dagger a_y$ commutes with $H = \hbar\omega(a_x^\dagger a_x+a_y^\dagger a_y+1)$ :: it moves a quantum from $y$ to $x$.
+> $S_z = \frac12(a_x^\dagger a_x-a_y^\dagger a_y)$, $S_+ = a_x^\dagger a_y$ :: together with $S_-$ an angular momentum algebra (Schwinger): level $N$ has the "spin" $N/2$, hence $N+1$ states.
+@ A particle on a triangle | 2 | landau 12, sakurai 4, feynman 15, dirac 9
+An electron hops between three equal atoms at the corners of a triangle with the amplitude $-t$. Use the rotation by 120° to find states and energies. Which level is degenerate, and what does a magnetic flux $\Phi$ through the triangle change?
+? Eigenvalues of the rotation: $1, e^{\pm2\pi i/3}$.
+= -2 | ground state energy in units of t | 0.001
+> $R\ket j = \ket{j+1}$, $R^3 = 1$ :: eigenvalues $e^{-ik}$, $k = 0,\pm2\pi/3$.
+> $\ket k = \frac1{\sqrt3}\sum_je^{ikj}\ket j$ :: symmetry gives the states without any calculation.
+> $E_k = -2t\cos k$: $-2t$, $+t$, $+t$ :: insert. Two currents running round in opposite directions have the same energy.
+> Flux: $k\to k+\dfrac{2\pi}3\dfrac\Phi{\Phi_0}$ :: the hopping gets the phase $2\pi\Phi/3\Phi_0$ ($\Phi_0 = h/e$).
+> :: The flux breaks time reversal and splits the pair. The energies are periodic with $\Phi_0$.
+~ f=.3; p=np.exp(2j*np.pi*f/3); H=-np.array([[0,p,np.conj(p)],[np.conj(p),0,p],[p,np.conj(p),0]]); near(np.linalg.eigvalsh(H),np.sort([-2*np.cos(2*np.pi*(n+f)/3) for n in range(3)]))

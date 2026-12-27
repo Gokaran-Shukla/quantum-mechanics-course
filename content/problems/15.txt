@@ -1,0 +1,56 @@
+@ Singlet and triplet | 1 | griffiths 4, sakurai 3, landau 9, cohen 10, shankar 15
+Two spins ½ have $H = J\,\vec S_1\cdot\vec S_2/\hbar^2$. Find all states and energies. What does a measurement of $S_{1z}$ and $S_{2x}$ in the singlet give?
+? $\vec S_1\cdot\vec S_2 = \frac12(S^2-S_1^2-S_2^2)$.
+= -0.75 | ground state energy in units of J (J > 0) | 0.001
+> $\vec S_1\cdot\vec S_2 = \dfrac{\hbar^2}2\left[S(S+1)-\frac32\right]$ :: square the sum.
+> $S = 1$: $E = \frac J4$ (three states); $\ S = 0$: $E = -\frac{3J}4$ :: the splitting is $J$.
+> Triplet: $\ket{\uparrow\uparrow}$, $\frac1{\sqrt2}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})$, $\ket{\downarrow\downarrow}$; singlet $\frac1{\sqrt2}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})$ :: symmetric and antisymmetric.
+> $S_{1z}$: ±, each ½; then $S_{2x}$: ±, each ½, uncorrelated :: after the first measurement spin 2 points along $\mp z$, which says nothing about $x$.
+> :: Along the *same* axis the results would always be opposite.
+~ s=[np.array([[0,1],[1,0]])/2,np.array([[0,-1j],[1j,0]])/2,np.diag([.5,-.5])]; near(np.linalg.eigvalsh(sum(np.kron(a,a) for a in s)),[-.75,.25,.25,.25])
+@ Build Clebsch–Gordan coefficients | 2 | griffiths 4, sakurai 3, landau 14, zettili 7, merzbacher 17
+Combine $l = 1$ and $s = \frac12$ to $\ket{\frac32,\frac12}$ and $\ket{\frac12,\frac12}$. An electron is in the second state: what's the probability of spin up?
+? Start with the highest state and apply $J_- = L_-+S_-$.
+= 0.3333 | P(spin up) in |1/2,1/2⟩ | 0.001
+> $\ket{\frac32,\frac32} = \ket{1}\ket\uparrow$ :: only one way.
+> $J_-\ket{\frac32,\frac32} = \sqrt3\,\hbar\ket{\frac32,\frac12} = \sqrt2\hbar\ket0\ket\uparrow+\hbar\ket1\ket\downarrow$ :: apply both sides.
+> $\ket{\frac32,\frac12} = \sqrt{\frac23}\ket0\ket\uparrow+\sqrt{\frac13}\ket1\ket\downarrow$ :: divide.
+> $\ket{\frac12,\frac12} = \sqrt{\frac23}\ket1\ket\downarrow-\sqrt{\frac13}\ket0\ket\uparrow$ :: orthogonal; the sign is a convention.
+> $P(\uparrow) = \frac13$ :: the square.
+~ Lp=np.zeros((3,3)); Lp[0,1]=Lp[1,2]=2**.5; Sp=np.array([[0,1],[0,0]]); LS=np.kron(np.diag([1,0,-1]),np.diag([.5,-.5]))+(np.kron(Lp,Sp.T)+np.kron(Lp.T,Sp))/2; v=np.array([0,2**.5,-1,0,0,0])/3**.5; near(LS@v,-1*v)
+@ Spin–orbit doublets | 1 | griffiths 7, landau 10, bransden 8, cohen 12
+Calculate $\langle\vec L\cdot\vec S\rangle$ for $j = l\pm\frac12$. Sodium's yellow line consists of 588.995 and 589.592 nm. Find the splitting of the 3p level and the constant $A$ in $A\,\vec L\cdot\vec S/\hbar^2$.
+? $\vec L\cdot\vec S = \frac12(J^2-L^2-S^2)$.
+= 2.13 | splitting in meV | 0.01
+> $j = l+\frac12$: $\frac{\hbar^2}2l$; $\ j = l-\frac12$: $-\frac{\hbar^2}2(l+1)$ :: insert.
+> $\Delta E = \dfrac A2(2l+1) = \dfrac32A$ for $l = 1$ :: difference.
+> $\Delta E = hc\left(\dfrac1{588.995}-\dfrac1{589.592}\right) = 2.13$ meV :: from the two lines.
+> $A = 1.42$ meV :: the shorter wavelength belongs to $j = \frac32$, which lies higher.
+> $\sum_j(2j+1)\langle\vec L\cdot\vec S\rangle = 0$ :: the centre of gravity doesn't move.
+~ near(h*c/e*(1/588.995e-9-1/589.592e-9)*1e3,2.13,.005)
+@ Wigner and Eckart at work | 2 | sakurai 3, landau 14, messiah 13, shankar 15, cohen 10
+An atom goes from $j = 1$ to $j = 0$ and emits dipole radiation. Compare the rates from $m = 1, 0, -1$. Then find the ratio of the intensities of $^2P_{3/2}\to{}^2S_{1/2}$ and $^2P_{1/2}\to{}^2S_{1/2}$ if all the upper states are equally populated.
+? The rate of a single upper state doesn't depend on m, and here not on j either.
+= 2 | intensity ratio | 0.001
+> $\bra{00}r_q\ket{1m} = \braket{1m;1q}{00}\,R$ :: the geometry is in the Clebsch–Gordan coefficient, the physics in one number $R$.
+> $|\braket{1m;1,-m}{00}|^2 = \frac13$ for all $m$ :: all three states live equally long. It must be so: space has no preferred direction.
+> $m = 0$ emits light polarised along $z$, $m = \pm1$ circular light :: from $q$.
+> $P_{3/2}$, $P_{1/2}$: the same radial integral, and the spin doesn't take part :: each upper state decays at the same rate.
+> Intensities $\propto2j+1$: $4:2 = 2$ :: this is why the sodium line at 588.995 nm is twice as bright.
+@ Landé's factor | 1 | griffiths 7, landau 15, sakurai 5, zettili 9, bransden 12
+Derive $g_J = 1+\dfrac{j(j+1)-l(l+1)+s(s+1)}{2j(j+1)}$ for $\vec\mu = -\mu_B(\vec L+2\vec S)/\hbar$. Calculate it for $^2S_{1/2}$, $^2P_{1/2}$, $^2P_{3/2}$. How many lines has $^2P_{3/2}\to{}^2S_{1/2}$ in a weak field?
+? Only the component of $\vec S$ along $\vec J$ survives.
+> $\langle\vec S\rangle = \dfrac{\langle\vec S\cdot\vec J\rangle}{\hbar^2j(j+1)}\vec J$ :: projection theorem.
+> $\vec S\cdot\vec J = \frac12(J^2+S^2-L^2)$ :: from $\vec L = \vec J-\vec S$.
+> $g_J = 1+\dfrac{\langle\vec S\cdot\vec J\rangle}{\hbar^2j(j+1)}$ :: since $\vec L+2\vec S = \vec J+\vec S$.
+> $2,\ \frac23,\ \frac43$ :: insert.
+> $\Delta E = \mu_BB(\frac43m-2m')$, $m-m' = 0,\pm1$: $\pm\frac13,\pm1,\pm\frac53$ :: six lines: the "anomalous" Zeeman effect.
+@ Three spins | 2 | sakurai 3, griffiths 4, cohen 10, feynman 12
+Three spins ½ sit on a triangle: $H = J(\vec S_1\cdot\vec S_2+\vec S_2\cdot\vec S_3+\vec S_3\cdot\vec S_1)/\hbar^2$ with $J>0$. Find energies and degeneracies. What's special about the ground state?
+? Write H with the square of the total spin.
+= -0.75 | ground state energy in units of J | 0.001
+> $H = \dfrac J{2\hbar^2}\left(S^2-\frac94\hbar^2\right)$ :: square the sum.
+> $\frac12\otimes\frac12\otimes\frac12 = \frac32\oplus\frac12\oplus\frac12$ :: $8 = 4+2+2$.
+> $S = \frac32$: $E = \frac34J$ (4 states); $\ S = \frac12$: $E = -\frac34J$ (4 states) :: insert.
+> :: Each bond has the energy $-\frac14J$; a single pair could reach $-\frac34J$. The three bonds can't all be satisfied: frustration. The fourfold ground state is the smallest seed of a spin liquid.
+~ s=[np.array([[0,1],[1,0]])/2,np.array([[0,-1j],[1j,0]])/2,np.diag([.5,-.5])]; I=np.eye(2); K=lambda *m:np.kron(np.kron(m[0],m[1]),m[2]); near(np.linalg.eigvalsh(sum(K(a,a,I)+K(I,a,a)+K(a,I,a) for a in s)),[-.75]*4+[.75]*4)

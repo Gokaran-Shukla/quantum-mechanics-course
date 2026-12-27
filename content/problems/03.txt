@@ -1,0 +1,67 @@
+@ Three energies | 1 | griffiths 3, cohen 3, zettili 3, landau 1
+A system has the energies $E$, $2E$ and $3E$ with the states $\ket1,\ket2,\ket3$. It's prepared in $\ket\psi = N(\ket1+2i\ket2-2\ket3)$. Find $N$, the probabilities of the energies, the mean energy, and its spread. What's the state after measuring $2E$?
+? Probabilities are squared moduli. The phases don't matter for the energy.
+= 2.3333 | mean energy in units of E | 0.001
+> $1 = |N|^2(1+4+4)\Rightarrow N = \frac13$ :: normalise.
+> $P_1 = \frac19,\ P_2 = \frac49,\ P_3 = \frac49$ :: Born's rule.
+> $\langle H\rangle = \frac{1+8+12}9E = \frac73E$ :: weighted average.
+> $\langle H^2\rangle = \frac{1+16+36}9E^2 = \frac{53}9E^2$ :: weighted average of the squares.
+> $\Delta E = E\sqrt{\frac{53}9-\frac{49}9} = \frac23E$ :: spread.
+> $\ket2$ :: after the measurement (up to a phase that has no meaning). A second measurement gives $2E$ again.
+~ p=np.array([1,4,4])/9; E=np.arange(1,4); near(p@E,7/3); near(np.sqrt(p@E**2-(p@E)**2),2/3)
+@ Order matters | 2 | griffiths 3, sakurai 1, feynman 5, ballentine 9
+$A$ has the eigenstates $\ket{a_1},\ket{a_2}$, and $B$ has $\ket{b_1} = (3\ket{a_1}+4\ket{a_2})/5$, $\ket{b_2} = (4\ket{a_1}-3\ket{a_2})/5$. A measurement of $A$ has given $a_1$. Then $B$ is measured, and then $A$ again. How probable is it to get $a_1$ again, (a) if the result of $B$ was written down, or (b) if $B$ wasn't measured at all?
+? In (a) add probabilities over the results of B.
+= 0.5392 | probability in (a) | 0.001
+> $P(b_1) = \frac9{25},\ P(b_2) = \frac{16}{25}$ :: from $\ket{a_1}$: $\braket{b_1}{a_1} = \frac35$, $\braket{b_2}{a_1} = \frac45$.
+> $P(a_1|b_1) = \frac9{25},\ P(a_1|b_2) = \frac{16}{25}$ :: the same overlaps backwards.
+> (a) $P = \left(\frac9{25}\right)^2+\left(\frac{16}{25}\right)^2 = \frac{337}{625} = 0.539$ :: independent ways: add the probabilities.
+> (b) $P = 1$ :: nothing has happened to $\ket{a_1}$.
+> $\left|\frac9{25}+\frac{16}{25}\right|^2 = 1$ :: the same with amplitudes. Without a measurement of $B$ the ways interfere. It doesn't matter whether anybody *reads* the result of $B$, only that it exists.
+~ near((81+256)/625,0.5392,1e-4)
+@ The uncertainty relation derived | 2 | griffiths 3, sakurai 1, landau 2, weinberg 3, shankar 9
+Prove $\Delta A\,\Delta B\geq\frac12|\langle[A,B]\rangle|$. For which states does $\Delta x\Delta p$ reach the minimum?
+? Apply Schwarz's inequality to $(A-\langle A\rangle)\ket\psi$ and $(B-\langle B\rangle)\ket\psi$.
+> $\ket f = (A-\langle A\rangle)\ket\psi$, $\ket g = (B-\langle B\rangle)\ket\psi$ :: so $\Delta A^2 = \braket ff$ and $\Delta B^2 = \braket gg$.
+> $\Delta A^2\Delta B^2\geq|\braket fg|^2\geq(\mathrm{Im}\braket fg)^2$ :: Schwarz; a modulus is at least as large as the imaginary part.
+> $\mathrm{Im}\braket fg = \frac1{2i}(\braket fg-\braket gf) = \frac1{2i}\langle[A,B]\rangle$ :: the averages cancel in the commutator.
+> $\Delta A\Delta B\geq\frac12|\langle[A,B]\rangle|$ :: take the root. For $x$ and $p$: $\hbar/2$.
+> Equality: $\ket g = ic\ket f$ with real $c$ :: parallel vectors, and no real part.
+> $\left(-i\hbar\dfrac{d}{dx}-p_0\right)\psi = ic(x-x_0)\psi\Rightarrow\psi\propto e^{-c(x-x_0)^2/2\hbar+ip_0x/\hbar}$ :: a first-order equation. Only Gaussians reach the minimum.
+@ Conserved, and how quickly not | 2 | griffiths 3, sakurai 2, messiah 5, ballentine 3
+Show $\dfrac{d\langle A\rangle}{dt} = \dfrac i\hbar\langle[H,A]\rangle$ for an operator without explicit time dependence. Apply it to $A = xp$ in $H = p^2/2m+V(x)$ and derive the virial theorem for stationary states. What follows for $V = kx^n$?
+? In a stationary state no average changes.
+> $\dfrac{d}{dt}\bra\psi A\ket\psi = \dfrac i\hbar\bra\psi HA\ket\psi-\dfrac i\hbar\bra\psi AH\ket\psi$ :: Schrödinger's equation for ket and bra.
+> $[H,xp] = [H,x]p+x[H,p]$ :: the product rule.
+> $[H,x] = -i\hbar p/m$, $\ [H,p] = i\hbar V'$ :: from the rules for functions.
+> $\dfrac{d\langle xp\rangle}{dt} = 2\langle T\rangle-\langle xV'\rangle$ :: collect.
+> $2\langle T\rangle = \langle xV'\rangle$ :: in a stationary state the left side is zero.
+> $V = kx^n$: $2\langle T\rangle = n\langle V\rangle$ :: oscillator ($n = 2$): both equal. Hydrogen in three dimensions ($n = -1$): $\langle T\rangle = -\langle V\rangle/2 = -E$.
+~ x=np.linspace(-6,6,1500); d=x[1]-x[0]; H=np.diag(1/d**2+x**4)-np.diag(np.full(1499,.5/d**2),1)-np.diag(np.full(1499,.5/d**2),-1); w,v=np.linalg.eigh(H); V=v[:,2]**2@x**4; near(2*(w[2]-V),4*V,1e-3)
+@ Energy and time | 2 | griffiths 3, landau 5, bransden 2
+Define for an observable $Q$ the time $\Delta t = \Delta Q/|d\langle Q\rangle/dt|$. Show $\Delta E\,\Delta t\geq\hbar/2$. The $\Delta$ particle lives about $5.6\times10^{-24}$ s. What's the width of its mass?
+? Use the uncertainty relation for H and Q together with Ehrenfest's formula.
+= 117 | ħ/τ in MeV | 0.02
+> $\Delta E\,\Delta Q\geq\frac12|\langle[H,Q]\rangle|$ :: the general relation.
+> $= \dfrac\hbar2\left|\dfrac{d\langle Q\rangle}{dt}\right|$ :: Ehrenfest.
+> $\Delta E\,\Delta t\geq\dfrac\hbar2$ :: divide. $\Delta t$ is the time in which $\langle Q\rangle$ moves by one standard deviation. It isn't an uncertainty of the clock.
+> $\Gamma = \hbar/\tau = \dfrac{6.58\times10^{-22}\ \mathrm{MeV\,s}}{5.6\times10^{-24}\ \mathrm s}\approx117$ MeV :: the width of the resonance curve, a tenth of the mass of 1232 MeV.
+~ near(hbar/e/1e6/5.6e-24,117.5,0.01)
+@ The Zeno effect | 2 | griffiths 12, ballentine 12, landau 1
+A two-level system starts in $\ket1$ and would be in $\ket2$ with the probability $\sin^2(\Omega t/2)$. During the time $T = \pi/\Omega$ one asks $n$ times, at equal intervals, whether it's still in $\ket1$. How probable are $n$ times "yes"? Evaluate $n = 1, 2, 10, 100$ and the limit.
+? Each "yes" puts the system back to the beginning.
+= 0.7806 | probability for n = 10 | 0.001
+> $P(\text{yes, once}) = \cos^2\dfrac{\Omega T}{2n} = \cos^2\dfrac\pi{2n}$ :: after one interval $T/n$.
+> $P_n = \cos^{2n}\dfrac\pi{2n}$ :: the state is $\ket1$ again after each yes, so the probabilities multiply.
+> $P_1 = 0,\ P_2 = 0.25,\ P_{10} = 0.781,\ P_{100} = 0.976$ :: numbers.
+> $P_n\approx1-\dfrac{\pi^2}{4n}\to1$ :: a system that's watched continuously doesn't move. The reason: at short times the change is proportional to $t^2$, not to $t$.
+~ near([np.cos(np.pi/2/n)**(2*n) for n in (1,2,10,100)],[0,.25,.7806,.9756],1e-3)
+@ What can be known at the same time? | 1 | griffiths 3, cohen 3, landau 1, messiah 8
+$H = \hbar\omega\,\mathrm{diag}(1,2,2)$ and $B = b\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}$. Do they commute? Find their common eigenstates. Is $\{H\}$, or $\{B\}$, or $\{H,B\}$ a complete set of commuting observables?
+? In the degenerate subspace of H you may choose the basis freely: choose eigenvectors of B.
+> $HB-BH = 0$ :: $B$ mixes only the states 2 and 3, and there $H$ is a multiple of 1.
+> $\ket1$: $(\hbar\omega,b)$ :: common eigenvector.
+> $\frac1{\sqrt2}(\ket2+\ket3)$: $(2\hbar\omega,b)$; $\ \frac1{\sqrt2}(\ket2-\ket3)$: $(2\hbar\omega,-b)$ :: diagonalise $B$ inside the block.
+> $H$ alone: $2\hbar\omega$ occurs twice; $B$ alone: $b$ occurs twice :: neither is complete.
+> $\{H,B\}$: all three pairs are different :: complete. The two numbers label each state uniquely.
+~ B=np.array([[1,0,0],[0,0,1],[0,1,0]]); H=np.diag([1,2,2]); near(H@B,B@H); near(np.sort(np.linalg.eigvalsh(H+10*B)),[-8,11,12])

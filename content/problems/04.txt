@@ -1,0 +1,57 @@
+@ Any two-by-two Hamiltonian | 1 | griffiths 3, sakurai 1, feynman 8, landau 8
+Find the energies of $H = \begin{pmatrix}\epsilon_1&V\\V^*&\epsilon_2\end{pmatrix}$ by writing it with Pauli matrices. What's the smallest distance of the levels when $\epsilon_1-\epsilon_2$ is varied?
+? $(\vec n\cdot\vec\sigma)^2 = 1$ for a unit vector.
+> $H = \bar\epsilon+\frac\Delta2\sigma_z+\mathrm{Re}V\,\sigma_x-\mathrm{Im}V\,\sigma_y$ :: with $\bar\epsilon = \frac{\epsilon_1+\epsilon_2}2$, $\Delta = \epsilon_1-\epsilon_2$.
+> $H = \bar\epsilon+R\,\vec n\cdot\vec\sigma$, $\ R = \sqrt{\Delta^2/4+|V|^2}$ :: length times unit vector.
+> $E_\pm = \bar\epsilon\pm\sqrt{\Delta^2/4+|V|^2}$ :: since $\vec n\cdot\vec\sigma$ has the eigenvalues $\pm1$.
+> $E_+-E_-\geq2|V|$ :: reached at $\Delta = 0$. Two coupled levels never cross; that's the avoided crossing.
+~ V=.3+.4j; near(np.linalg.eigvalsh([[1,V],[np.conj(V),2]]),[1.5-np.sqrt(.25+.25),1.5+np.sqrt(.5)])
+@ Rotating a spin | 1 | sakurai 3, griffiths 4, shankar 14, merzbacher 16
+Show $e^{-i\phi\,\vec n\cdot\vec\sigma/2} = \cos\frac\phi2-i\,\vec n\cdot\vec\sigma\sin\frac\phi2$. What happens after a rotation by 360°? Find the state that points in the direction $(\theta,\varphi)$.
+? Separate even and odd powers.
+> $(\vec n\cdot\vec\sigma)^{2k} = 1$, $(\vec n\cdot\vec\sigma)^{2k+1} = \vec n\cdot\vec\sigma$ :: because the square is 1.
+> $\sum_{\text{even}} = \cos\frac\phi2$, $\ \sum_{\text{odd}} = -i\,\vec n\cdot\vec\sigma\sin\frac\phi2$ :: the two series.
+> $\phi = 2\pi$: $-1$ :: a spin ½ changes its sign. Only after 720° is everything as before; neutron interferometers have measured this.
+> $\ket{\theta,\varphi} = e^{-i\varphi\sigma_z/2}e^{-i\theta\sigma_y/2}\ket\uparrow = e^{-i\varphi/2}\left(\cos\frac\theta2\ket\uparrow+e^{i\varphi}\sin\frac\theta2\ket\downarrow\right)$ :: first tilt about $y$, then turn about $z$.
+~ sy=np.array([[0,-1j],[1j,0]]); near(expm(-1j*np.pi*sy),-np.eye(2)); t=1.1; near(expm(-.5j*t*sy)[:,0],[np.cos(t/2),np.sin(t/2)])
+@ Probabilities on the Bloch sphere | 1 | griffiths 4, sakurai 1, feynman 6, zettili 5
+A spin points along $(\theta,\varphi) = (60°,0)$. What are the probabilities of "up" along $z$, $x$ and $y$?
+? For the angle γ between spin and axis, $P = \cos^2(\gamma/2) = (1+\cos\gamma)/2$.
+= 0.75 | P(up along z) | 0.001
+> $\ket\psi = \cos30°\ket\uparrow+\sin30°\ket\downarrow$ :: from the last problem.
+> $P(z) = \cos^230° = 0.75$ :: also $(1+\cos60°)/2$.
+> $P(x) = \frac12(1+\sin60°) = 0.933$ :: the angle to the $x$ axis is 30°.
+> $P(y) = \frac12$ :: perpendicular.
+> $\langle\vec\sigma\rangle = (0.866,\,0,\,0.5)$ :: a unit vector: the three averages contain the whole state.
+~ v=np.array([np.cos(np.pi/6),np.sin(np.pi/6)]); near([v[0]**2,(v.sum())**2/2],[.75,.933],1e-3)
+@ The neutrino that changes its name | 2 | griffiths 3, sakurai 2, feynman 11
+Electron and muon neutrinos are mixtures of two states with definite masses: $\ket{\nu_e} = \cos\theta\ket1+\sin\theta\ket2$, $\ket{\nu_\mu} = -\sin\theta\ket1+\cos\theta\ket2$. A $\nu_\mu$ flies the distance $L$ with $E\gg mc^2$. How probable is a detection as $\nu_e$? At which distance is the first maximum for $\Delta m^2 = 2.5\times10^{-3}\ \mathrm{eV}^2$ and 1 GeV?
+? Expand $E_i = \sqrt{p^2c^2+m_i^2c^4}$ for small masses.
+= 495 | L in km | 0.02
+> $\ket{\psi(t)} = -\sin\theta e^{-iE_1t/\hbar}\ket1+\cos\theta e^{-iE_2t/\hbar}\ket2$ :: each mass state gets its own phase.
+> $\braket{\nu_e}{\psi} = \sin\theta\cos\theta\left(e^{-iE_2t/\hbar}-e^{-iE_1t/\hbar}\right)$ :: the overlap.
+> $P = \sin^22\theta\,\sin^2\dfrac{(E_2-E_1)t}{2\hbar}$ :: with $|e^{ia}-e^{ib}|^2 = 4\sin^2\frac{a-b}2$.
+> $E_2-E_1\approx\dfrac{\Delta m^2c^4}{2E}$, $\ t = L/c$ :: expansion for high energies.
+> $P = \sin^22\theta\,\sin^2\dfrac{\Delta m^2c^4L}{4\hbar cE}$ :: neutrinos can only oscillate if their masses differ.
+> $L = \dfrac{2\pi\hbar cE}{\Delta m^2c^4} = \dfrac{2\pi\cdot1.97\times10^{-7}\,\mathrm{eV\,m}\cdot10^9\,\mathrm{eV}}{2.5\times10^{-3}\,\mathrm{eV}^2} = 495$ km :: phase $= \pi/2$. This is why accelerators send neutrinos through the Earth to detectors in other countries.
+~ near(2*np.pi*hbar*c/e*1e9/2.5e-3/1e3,496,0.01)
+@ Rabi's formula | 2 | griffiths 11, sakurai 5, landau 6, cohen 4, bransden 9
+$H = \frac\hbar2\begin{pmatrix}-\delta&\Omega\\\Omega&\delta\end{pmatrix}$ (in the rotating frame). The system starts in $\ket1$. Calculate the probability of $\ket2$. How long is a π pulse on resonance, and what maximum remains at a detuning $\delta = \Omega$?
+? Write $H = \frac\hbar2W\,\vec n\cdot\vec\sigma$ and use the rotation formula.
+= 0.5 | maximum at δ = Ω | 0.001
+> $W = \sqrt{\Omega^2+\delta^2}$, $\ \vec n = (\Omega,0,-\delta)/W$ :: length and direction.
+> $U = \cos\frac{Wt}2-i\,\vec n\cdot\vec\sigma\sin\frac{Wt}2$ :: a rotation by the angle $Wt$ about $\vec n$.
+> $\bra2U\ket1 = -i\dfrac\Omega W\sin\dfrac{Wt}2$ :: only $\sigma_x$ connects the states.
+> $P_2 = \dfrac{\Omega^2}{\Omega^2+\delta^2}\sin^2\dfrac{\sqrt{\Omega^2+\delta^2}\,t}2$ :: Rabi's formula.
+> $\delta = 0$: $t_\pi = \pi/\Omega$ :: complete transfer.
+> $\delta = \Omega$: maximum $\frac12$ :: faster oscillation, smaller amplitude.
+~ O,d,t=1.3,.7,2.1; U=expm(-.5j*t*np.array([[-d,O],[O,d]])); W=np.hypot(O,d); near(abs(U[1,0])**2,O**2/W**2*np.sin(W*t/2)**2)
+@ Landau and Zener | 3 | landau 11, sakurai 5, ballentine 12
+Two levels approach with $\epsilon_1-\epsilon_2 = \alpha t$ and are coupled by $V$. Which dimensionless number decides whether the system stays on its level? Compare the formula $P_{\text{jump}} = e^{-2\pi V^2/\hbar\alpha}$ with perturbation theory for small $V$.
+? In first order, the amplitude for a change of the state is an integral over a phase that grows with t².
+> $V^2/\hbar\alpha$ :: energy² divided by ($\hbar\,\times$ energy/time): the only number without units.
+> $c_2 = -\dfrac i\hbar\int V\exp\left(-\dfrac i\hbar\int_0^t\alpha t'dt'\right)dt = -\dfrac{iV}\hbar\int_{-\infty}^\infty e^{-i\alpha t^2/2\hbar}dt$ :: first order.
+> $|c_2|^2 = \dfrac{V^2}{\hbar^2}\cdot\dfrac{2\pi\hbar}\alpha = \dfrac{2\pi V^2}{\hbar\alpha}$ :: Fresnel's integral has the modulus $\sqrt{2\pi\hbar/\alpha}$.
+> $1-e^{-2\pi V^2/\hbar\alpha}\approx\dfrac{2\pi V^2}{\hbar\alpha}$ :: the exact formula agrees for a fast passage.
+> :: Slow ($\hbar\alpha\ll V^2$): the system follows the lower curve and changes its character. Fast: it jumps across the gap and keeps its character.
+~ V,a=.35,1.; f=lambda t,y:-1j*np.array([a*t/2*y[0]+V*y[1],V*y[0]-a*t/2*y[1]]); s=solve_ivp(f,(-150,150),[1+0j,0],rtol=1e-8,atol=1e-10); near(abs(s.y[0,-1])**2,np.exp(-2*np.pi*V**2/a),0.02)

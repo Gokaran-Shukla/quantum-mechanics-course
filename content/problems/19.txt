@@ -1,0 +1,56 @@
+@ A pulse on an oscillator | 1 | griffiths 11, sakurai 5, landau 6, zettili 10, bransden 9
+A charged oscillator in its ground state feels the field $E(t) = E_0e^{-t^2/\tau^2}$. Calculate the probability of the first excited state in first order. When is it largest?
+? $c_1 = -\frac i\hbar\int\bra1W\ket0e^{i\omega t}dt$.
+> $\bra1W\ket0 = -qE(t)\sqrt{\dfrac\hbar{2m\omega}}$ :: matrix element.
+> $\int_{-\infty}^\infty e^{-t^2/\tau^2+i\omega t}dt = \sqrt\pi\tau e^{-\omega^2\tau^2/4}$ :: Gaussian.
+> $P_{0\to1} = \dfrac{\pi q^2E_0^2\tau^2}{2m\hbar\omega}e^{-\omega^2\tau^2/2}$ :: squared.
+> $\dfrac{d}{d\tau}(\tau^2e^{-\omega^2\tau^2/2}) = 0\Rightarrow\tau = \sqrt2/\omega$ :: the largest effect.
+> $\tau\gg1/\omega$: exponentially small :: a slow disturbance doesn't excite: adiabatic. Levels $n\geq2$ need higher orders.
+~ W=lambda t,q:q*np.exp(-t*t/2); N=12; a=np.diag(np.sqrt(np.arange(1,N)),1); X=(a+a.T)/2**.5; H0=np.diag(np.arange(N)+0j); f=lambda t,y:-1j*(H0@y-W(t,.05)*(X@y)); y0=np.zeros(N,complex);y0[0]=1; s=solve_ivp(f,(-9,9),y0,rtol=1e-9,atol=1e-12); near(abs(s.y[1,-1])**2,np.pi*.05**2*2/2*np.exp(-1),.01)
+@ The golden rule | 2 | griffiths 11, sakurai 5, landau 6, dirac 7, merzbacher 19, cohen 13, weinberg 6
+Derive Fermi's golden rule from first-order theory with a constant disturbance that's switched on at $t = 0$. For which times is it valid?
+? $\sin^2(xt)/x^2\to\pi t\,\delta(x)$.
+> $c_f = -\dfrac i\hbar V_{fi}\int_0^te^{i\omega_{fi}t'}dt'$ :: first order.
+> $|c_f|^2 = \dfrac{4|V_{fi}|^2}{\hbar^2}\dfrac{\sin^2(\omega_{fi}t/2)}{\omega_{fi}^2}$ :: a peak with the height $\propto t^2$ and the width $\propto1/t$.
+> $\sum_f\to\int\rho(E_f)dE_f$, and $\dfrac{\sin^2(\omega t/2)}{\omega^2}\to\dfrac{\pi t}2\delta(\omega)$ :: the area grows with $t$.
+> $\Gamma = \dfrac{dP}{dt} = \dfrac{2\pi}\hbar|V_{fi}|^2\rho(E_f)|_{E_f = E_i}$ :: a constant rate.
+> $\dfrac{2\pi\hbar}{\Delta E}\ll t\ll\dfrac1\Gamma$ :: long enough that the peak is narrower than the changes of $\rho$ ($\Delta E$), and short enough that the initial state isn't exhausted. Then the exponential $e^{-\Gamma t}$ follows.
+~ N=1601; E=np.linspace(-20,20,N); d=E[1]-E[0]; g=.2*np.sqrt(d); H=np.diag(np.r_[0,E]); H[0,1:]=H[1:,0]=g; w,v=np.linalg.eigh(H); t=6.; near(abs((v[0]**2*np.exp(-1j*w*t)).sum())**2,np.exp(-2*np.pi*.04*t),.02)
+@ How long does the 2p state live? | 2 | griffiths 11, sakurai 5, bransden 9, landau 6, cohen 20, weinberg 11
+The rate for the emission of dipole light is $\Gamma = \dfrac{\omega^3e^2|\vec r_{fi}|^2}{3\pi\epsilon_0\hbar c^3}$. Calculate it for $2p\to1s$ in hydrogen. How wide is the line?
+? $|\vec r_{fi}|^2 = \frac{2^{15}}{3^{10}}a^2$ for each m.
+= 1.596e-9 | lifetime in seconds | 0.01
+> $\bra{100}z\ket{210} = \dfrac{2^{15/2}}{3^5}a = 0.745a$ :: radial integral 1.290 a times the angular factor $1/\sqrt3$.
+> $\hbar\omega = \frac34\cdot13.6$ eV $= 10.2$ eV, $\omega = 1.55\times10^{16}\ \mathrm s^{-1}$ :: the energy.
+> $\Gamma = 6.27\times10^8\ \mathrm s^{-1}$ :: insert.
+> $\tau = 1.60$ ns :: measured: 1.60 ns.
+> $\Delta\nu = \Gamma/2\pi = 100$ MHz :: natural width: a relative width of $4\times10^{-8}$; the atom oscillates about ten million times before it's dark.
+~ w=.75*Ry*e/hbar; G=w**3*e*e*2**15/3**10*a0**2/3/np.pi/eps0/hbar/c**3; near(1/G,1.596e-9,.003)
+@ Selection rules | 1 | griffiths 11, sakurai 5, landau 4, zettili 10, bransden 9
+Derive $\Delta m = 0,\pm1$ and $\Delta l = \pm1$ for electric dipole transitions. What does the $2s$ state of hydrogen do?
+? Commutators of $L_z$ with z and x ± iy; parity.
+> $[L_z,z] = 0\Rightarrow(m'-m)\bra{m'}z\ket m = 0$ :: $z$: $\Delta m = 0$.
+> $[L_z,x\pm iy] = \pm\hbar(x\pm iy)\Rightarrow(m'-m\mp1)\bra{m'}x\pm iy\ket m = 0$ :: $\Delta m = \pm1$.
+> $\vec r$ is a vector ($k = 1$): $|\Delta l|\leq1$ :: addition of angular momenta.
+> $\vec r$ is odd: $(-1)^{l'+l} = -1$ :: excludes $\Delta l = 0$.
+> $2s\to1s$: $\Delta l = 0$: forbidden :: it decays by two photons at once, in 0.12 s: a hundred million times slower than $2p$.
+@ Slow and sudden | 1 | griffiths 11, sakurai 5, landau 6, messiah 17
+The spring constant of an oscillator in its ground state is changed from $k$ to $4k$ (a) at once, (b) very slowly. What's the probability of the new ground state, and how much work is done?
+? (a) overlap of two Gaussians; (b) n stays the same.
+= 0.9428 | probability in (a) | 0.001
+> $\omega' = 2\omega$ :: new frequency.
+> (a) $\braket{0'}0 = \left(\dfrac{2\sqrt{\omega\omega'}}{\omega+\omega'}\right)^{1/2}$ :: Gaussian integral.
+> $P = \dfrac{2\sqrt2}3 = 0.943$ :: squared.
+> Work: $\langle H'\rangle-\frac12\hbar\omega = \frac14\hbar\omega+4\cdot\frac14\hbar\omega-\frac12\hbar\omega = \frac34\hbar\omega$ :: potential energy times 4, kinetic energy unchanged.
+> (b) $P = 1$; work $\frac12\hbar(\omega'-\omega) = \frac12\hbar\omega$ :: the minimum. The excess in (a), $\frac14\hbar\omega$, is excitation.
+> :: Slow means: slower than $1/\omega$. $E/\omega$ is the adiabatic invariant.
+~ near(2*2**.5/3,.9428,1e-3); f=lambda w:lambda x:(w/np.pi)**.25*np.exp(-w*x*x/2); near(quad(lambda x:f(1)(x)*f(2)(x),-9,9)[0]**2,2*2**.5/3)
+@ Berry's phase of a spin | 2 | griffiths 11, sakurai 5, shankar 21, ballentine 12, weinberg 6
+A spin ½ follows a field whose direction moves slowly round a cone with the angle θ. Calculate the geometric phase of the state "up along the field". What if θ = 90°?
+? $\gamma = i\oint\bra\psi\partial_\varphi\ket\psi d\varphi$ with a single-valued state.
+> $\ket\psi = \begin{pmatrix}\cos\frac\theta2\\e^{i\varphi}\sin\frac\theta2\end{pmatrix}$ :: up along $(\theta,\varphi)$, the same at 0 and 2π.
+> $\bra\psi\partial_\varphi\ket\psi = i\sin^2\frac\theta2$ :: only the second component depends on $\varphi$.
+> $\gamma = i\cdot i\sin^2\frac\theta2\cdot2\pi = -\pi(1-\cos\theta)$ :: once round.
+> $= -\frac12\Omega$, $\ \Omega = 2\pi(1-\cos\theta)$ :: half the solid angle of the cone. Neither speed nor strength of the field matters.
+> $\theta = 90°$: $\gamma = -\pi$ :: a sign change, as for a rotation by 360°. Electrons in graphene have this phase.
+~ t=.9; n=4000; p=np.linspace(0,2*np.pi,n+1); v=np.array([np.full(n+1,np.cos(t/2))+0j,np.exp(1j*p)*np.sin(t/2)]); near(-np.angle(np.prod((v[:,:-1].conj()*v[:,1:]).sum(0)))%(2*np.pi),(-np.pi*(1-np.cos(t)))%(2*np.pi),1e-4)

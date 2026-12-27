@@ -1,0 +1,55 @@
+@ Normalise and average | 1 | griffiths 1, zettili 3, bransden 2, cohen 1
+$\psi(x) = Ae^{-\lambda|x|}$ with $\lambda>0$. Find $A$, $\langle x\rangle$, $\Delta x$, and the probability of finding the particle further from the centre than $\Delta x$.
+? Use the symmetry, and $\int_0^\infty x^ne^{-ax}dx = n!/a^{n+1}$.
+= 0.243 | probability outside | 0.005
+> $1 = 2|A|^2\int_0^\infty e^{-2\lambda x}dx = |A|^2/\lambda\Rightarrow A = \sqrt\lambda$ :: normalisation.
+> $\langle x\rangle = 0$ :: odd integrand.
+> $\langle x^2\rangle = 2\lambda\cdot\dfrac{2}{(2\lambda)^3} = \dfrac1{2\lambda^2}$ :: with $n = 2$, $a = 2\lambda$.
+> $\Delta x = \dfrac1{\sqrt2\lambda}$ :: spread.
+> $P = 2\lambda\int_{\Delta x}^\infty e^{-2\lambda x}dx = e^{-2\lambda\Delta x} = e^{-\sqrt2} = 0.243$ :: independent of $\lambda$. For a Gaussian it would be 0.317.
+~ near(np.exp(-2**.5),.243,1e-3); near(quad(lambda x:2*x*x*np.exp(-2*x),0,50)[0],.5)
+@ Probability flows | 1 | griffiths 1, landau 3, sakurai 2, messiah 4, merzbacher 3
+Derive the continuity equation with $j = \frac\hbar m\mathrm{Im}(\psi^*\psi')$. Calculate $j$ for $Ae^{ikx}+Be^{-ikx}$ and for $e^{-\kappa x}$. Which potentials would destroy probability?
+? Calculate ∂|ψ|²/∂t with Schrödinger's equation.
+> $\partial_t|\psi|^2 = \psi^*\dot\psi+\dot\psi^*\psi$ :: product rule.
+> $= \dfrac{i\hbar}{2m}(\psi^*\psi''-\psi''^*\psi)$ :: a real $V$ cancels.
+> $= -\partial_x\left[\dfrac{\hbar}{2mi}(\psi^*\psi'-\psi'^*\psi)\right] = -\partial_xj$ :: a total derivative.
+> $j = \dfrac{\hbar k}m(|A|^2-|B|^2)$ :: the mixed terms cancel: right-going minus left-going.
+> $e^{-\kappa x}$: $j = 0$ :: a real wave function carries no current.
+> $V\to V-i\Gamma/2$: $\partial_t\rho = -\partial_xj-\Gamma\rho/\hbar$ :: only a complex potential removes probability. One uses this for particles that decay.
+@ How a wave packet spreads | 2 | griffiths 2, sakurai 2, shankar 5, cohen 1, merzbacher 2, landau 2
+A free Gaussian packet has the width $\sigma_0 = \Delta x$ at $t = 0$, with the minimum uncertainty. Show $\Delta x(t) = \sigma_0\sqrt{1+(\hbar t/2m\sigma_0^2)^2}$ without solving the Schrödinger equation. After what time has the width of an electron with $\sigma_0 = 0.1$ nm doubled? And a grain of dust ($10^{-15}$ kg, 1 µm)?
+? In the Heisenberg picture $x(t) = x+pt/m$.
+= 2.99e-16 | time for the electron in seconds | 0.02
+> $x(t) = x_0+p_0t/m$ :: no force.
+> $\Delta x(t)^2 = \Delta x_0^2+\dfrac{t^2}{m^2}\Delta p_0^2+\dfrac tm\left(\langle x_0p_0+p_0x_0\rangle-2\langle x_0\rangle\langle p_0\rangle\right)$ :: square and average.
+> The last term is zero :: for a real Gaussian (times $e^{ikx}$) $x$ and $p$ aren't correlated.
+> $\Delta p_0 = \hbar/2\sigma_0\Rightarrow\Delta x(t)^2 = \sigma_0^2+\left(\dfrac{\hbar t}{2m\sigma_0}\right)^2$ :: minimum uncertainty.
+> $\Delta x = 2\sigma_0$ at $t = \sqrt3\cdot2m\sigma_0^2/\hbar = 3.0\times10^{-16}$ s :: for the electron, quicker than one vibration of light.
+> Dust: $3.3\times10^{7}$ s, about a year :: and that only in perfect isolation.
+~ near(3**.5*2*me*1e-20/hbar,2.99e-16,.01); near(3**.5*2*1e-15*1e-12/hbar,3.28e7,.01)
+@ From position to momentum | 2 | griffiths 3, cohen 2, zettili 3, bransden 4
+Calculate the momentum distribution of the ground state in a box of width $a$. Where is it largest? Why isn't it simply two lines at $\pm\pi\hbar/a$?
+? Write the sine as two exponentials.
+> $\phi(p) = \dfrac1{\sqrt{2\pi\hbar}}\sqrt{\dfrac2a}\int_0^ae^{-ikx}\sin\dfrac{\pi x}adx$, $k = p/\hbar$ :: Fourier transform.
+> $\int_0^ae^{-ikx}\sin qx\,dx = \dfrac{q(1+e^{-ika})}{q^2-k^2}$, $q = \pi/a$ :: with $e^{\pm iqa} = -1$.
+> $|\phi|^2 = \dfrac{1}{\pi\hbar a}\cdot\dfrac{4q^2\cos^2(ka/2)}{(q^2-k^2)^2}$ :: since $|1+e^{-ika}|^2 = 4\cos^2(ka/2)$.
+> Maximum at $p = 0$ :: a single broad hill; at $k = q$ numerator and denominator vanish together, and nothing special happens.
+> $\Delta p = \pi\hbar/a$ :: from $\langle p^2\rangle = 2mE_1$.
+> :: Two sharp lines would need a sine that never ends. Cutting it at the walls spreads each line over $\hbar/a$, as much as their distance.
+~ f=lambda k:4*np.pi**2*np.cos(k/2)**2/(np.pi**2-k*k)**2/np.pi; near(quad(f,-400,400,limit=2000,points=[-np.pi,np.pi])[0],1,1e-4)
+@ Ehrenfest and his limits | 2 | griffiths 1, landau 3, shankar 6, messiah 6, sakurai 2
+Show $m\,d^2\langle x\rangle/dt^2 = -\langle V'(x)\rangle$. For which potentials does the mean follow Newton exactly? Estimate for $V = \lambda x^4$ when it doesn't.
+? Compare $\langle V'(x)\rangle$ with $V'(\langle x\rangle)$ by a Taylor expansion.
+> $\dfrac{d\langle x\rangle}{dt} = \dfrac{\langle p\rangle}m$, $\ \dfrac{d\langle p\rangle}{dt} = -\langle V'\rangle$ :: from the commutators with $H$.
+> $\langle V'(x)\rangle = V'(\langle x\rangle)+\frac12V'''(\langle x\rangle)\Delta x^2+\dots$ :: expand about the mean.
+> $V''' = 0$ :: for a constant force and for the oscillator Newton's law holds exactly for every state.
+> $V = \lambda x^4$: correction/main term $= \dfrac{12\lambda\langle x\rangle\Delta x^2}{4\lambda\langle x\rangle^3} = 3\left(\dfrac{\Delta x}{\langle x\rangle}\right)^2$ :: classical as long as the packet is narrow compared with the orbit.
+@ The phase knows the velocity | 1 | landau 3, sakurai 2, dirac 6, messiah 6
+Write $\psi = \sqrt\rho\,e^{iS/\hbar}$. Show that $j = \rho\,\nabla S/m$, and find the equation for $S$. What remains for $\hbar\to0$?
+? Insert into Schrödinger's equation, and separate real and imaginary parts.
+> $\psi^*\nabla\psi = \sqrt\rho\nabla\sqrt\rho+\dfrac i\hbar\rho\nabla S$ :: only the second term is imaginary.
+> $j = \dfrac\hbar m\mathrm{Im}(\psi^*\nabla\psi) = \rho\dfrac{\nabla S}m$ :: density times velocity.
+> Imaginary part: $\partial_t\rho+\nabla\cdot(\rho\nabla S/m) = 0$ :: the continuity equation.
+> Real part: $\partial_tS+\dfrac{(\nabla S)^2}{2m}+V-\dfrac{\hbar^2}{2m}\dfrac{\nabla^2\sqrt\rho}{\sqrt\rho} = 0$ :: Hamilton and Jacobi's equation with one additional term.
+> $\hbar\to0$ :: the last term disappears, and $S$ becomes the classical action. Classical orbits are the rays of the wave.

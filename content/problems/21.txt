@@ -1,0 +1,34 @@
+@ From the Schrödinger equation to an integral | 2 | griffiths 10, sakurai 6, merzbacher 13, weinberg 7, landau 17, messiah 19
+Show that $G(\vec r) = -\dfrac{e^{ikr}}{4\pi r}$ solves $(\nabla^2+k^2)G = \delta^3(\vec r)$. Write the scattering problem as an integral equation, and read off the exact amplitude.
+? For r ≠ 0 use $\nabla^2f = \frac1r(rf)''$. At r = 0 integrate over a small ball.
+> $r\neq0$: $\nabla^2\dfrac{e^{ikr}}r = \dfrac1r\dfrac{d^2}{dr^2}e^{ikr} = -k^2\dfrac{e^{ikr}}r$ :: the equation holds.
+> Small ball: $\oint\nabla G\cdot d\vec S = 4\pi r^2\cdot\dfrac1{4\pi r^2} = 1$ :: the delta function.
+> $\psi = e^{i\vec k\cdot\vec r}-\dfrac m{2\pi\hbar^2}\int\dfrac{e^{ik|\vec r-\vec r'|}}{|\vec r-\vec r'|}V(\vec r')\psi(\vec r')d^3r'$ :: Lippmann and Schwinger; the sign in the exponent means outgoing waves.
+> $|\vec r-\vec r'|\approx r-\hat r\cdot\vec r'$ :: far away.
+> $f = -\dfrac m{2\pi\hbar^2}\int e^{-i\vec k'\cdot\vec r'}V\psi\,d^3r'$ :: exact. With $\psi\to e^{i\vec k\cdot\vec r}$ it becomes Born's approximation.
+@ The S matrix in one dimension | 2 | griffiths 2, merzbacher 6, messiah 3, gottfried 4, weinberg 8
+Define S by (outgoing) = S (incoming) for a localised potential. Show that conservation of the current makes it unitary, and that $V(-x) = V(x)$ gives $S = \begin{pmatrix}r&t\\t&r\end{pmatrix}$. What follows for the phases of r and t? Where are the bound states?
+? Even and odd waves don't mix.
+> $|A|^2+|G|^2 = |B|^2+|F|^2$ :: current in = current out, for all amplitudes $\Rightarrow S^\dagger S = 1$.
+> $|r|^2+|t|^2 = 1$, $\ r^*t+rt^* = 0$ :: written out.
+> $r/t$ is purely imaginary :: reflected and transmitted wave are 90° apart, as at every symmetric beam splitter.
+> $r\pm t = e^{2i\delta_\pm}$ :: even and odd waves get only phases.
+> Poles of S at $k = i\kappa$ :: only outgoing waves $e^{ik|x|} = e^{-\kappa|x|}$ without incoming ones: bound states. For the delta: $t = \dfrac1{1-i\beta/k}$ has the pole $k = i\beta$.
+~ k,b=.7,.9; t=1/(1-1j*b/k); r=t-1; assert abs((r/t).real)<1e-12; near(abs(r)**2+abs(t)**2,1); near(abs(r-t),1)
+@ Absorbing targets | 2 | landau 18, sakurai 6, weinberg 8, gottfried 9, merzbacher 20, bransden 13
+Some particles disappear into other channels: $S_l = \eta_le^{2i\delta_l}$ with $\eta_l<1$. Find elastic, inelastic and total cross section. A black disk absorbs everything with $l<ka$: what are the results?
+? $\sigma_{el}\propto|1-S_l|^2$, $\sigma_{in}\propto1-|S_l|^2$.
+> $\sigma_{el} = \dfrac\pi{k^2}\sum(2l+1)|1-S_l|^2$ :: scattered.
+> $\sigma_{in} = \dfrac\pi{k^2}\sum(2l+1)(1-|S_l|^2)$ :: missing.
+> $\sigma_{tot} = \dfrac{2\pi}{k^2}\sum(2l+1)(1-\mathrm{Re}S_l) = \dfrac{4\pi}k\mathrm{Im}f(0)$ :: the optical theorem holds with the *total* cross section.
+> Black: $S_l = 0$ for $l<ka$, $\sum(2l+1)\approx(ka)^2$ :: so
+> $\sigma_{in} = \pi a^2$, $\ \sigma_{el} = \pi a^2$ :: nothing can absorb without scattering just as much: the shadow is a diffraction pattern.
+@ Fano's line | 3 | sakurai 6, gottfried 9, merzbacher 20, landau 18
+A wave can pass directly (amplitude nearly constant) or through a discrete level with energy $E_r$ and width Γ. Show that the intensity is $\propto\dfrac{(\epsilon+q)^2}{\epsilon^2+1}$ with $\epsilon = \dfrac{E-E_r}{\Gamma/2}$, and discuss q = 0, 1 and ∞.
+? With a phase shift $\delta = \delta_{bg}+\delta_{res}$, $\cot\delta_{res} = -\epsilon$, calculate sin²δ.
+> $\sigma\propto\sin^2(\delta_{bg}+\delta_{res})$ :: one channel, the phases add.
+> $= \sin^2\delta_{res}\sin^2\delta_{bg}\left(\cot\delta_{res}+\cot\delta_{bg}\right)^2$ :: addition theorem.
+> $\sin^2\delta_{res} = \dfrac1{1+\epsilon^2}$, $\ q = -\cot\delta_{bg}$ :: define $q$.
+> $\sigma\propto\sin^2\delta_{bg}\dfrac{(\epsilon+q)^2}{1+\epsilon^2}$ :: Fano, 1961.
+> $q\to\infty$: Lorentz peak; $q = 0$: a hole; $q = 1$: a peak next to a zero :: at $\epsilon = -q$ the two ways cancel completely. Measured in helium, in quantum dots and in cold atoms.
+~ e_,db=.8,.6; dr=np.arctan2(1,-e_); near(np.sin(db+dr)**2,np.sin(db)**2*(e_-1/np.tan(db))**2/(1+e_**2))

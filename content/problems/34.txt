@@ -1,0 +1,45 @@
+@ Dirac matrices | 1 | sakurai 8, dirac 11, shankar 20, merzbacher 24, bransden 15, zettili 12, messiah 20
+Dirac looked for $H = c\,\vec\alpha\cdot\vec p+\beta mc^2$ with $H^2 = p^2c^2+m^2c^4$. Which conditions follow? Why must the matrices have at least four dimensions? Show that $\vec L$ isn't conserved, but $\vec L+\frac\hbar2\vec\Sigma$ is.
+? Square H. For the dimension use trace and determinant.
+> $\{\alpha_i,\alpha_j\} = 2\delta_{ij}$, $\{\alpha_i,\beta\} = 0$, $\beta^2 = 1$ :: compare.
+> $\Tr\alpha_i = \Tr(\beta\beta\alpha_i) = -\Tr(\beta\alpha_i\beta) = -\Tr\alpha_i = 0$ :: eigenvalues ±1 in equal numbers: the dimension is even.
+> In two dimensions there are only three anticommuting matrices ($\vec\sigma$); we need four :: so $4\times4$: $\alpha_i = \begin{pmatrix}0&\sigma_i\\\sigma_i&0\end{pmatrix}$, $\beta = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+> $[H,\vec L] = -i\hbar c\,\vec\alpha\times\vec p$, $\ [H,\frac\hbar2\vec\Sigma] = +i\hbar c\,\vec\alpha\times\vec p$ :: calculate.
+> $[H,\vec L+\frac\hbar2\vec\Sigma] = 0$ :: spin ½ wasn't put in: it comes out.
+~ s=[np.array([[0,1],[1,0]]),np.array([[0,-1j],[1j,0]]),np.diag([1,-1])]; A=[np.kron(s[0],x) for x in s]; B=np.kron(s[2],np.eye(2)); p=[.3,-.5,.7]; H=sum(q*a for q,a in zip(p,A))+B; near(H@H,(1+.83)*np.eye(4))
+@ Energies and spinors | 2 | sakurai 8, landau 17, dirac 11, bransden 15, merzbacher 24, zettili 12
+Solve Dirac's equation for a free particle moving along z. How large are the "small components"? What do the solutions with negative energy mean?
+? Write $u = (\phi,\chi)$ with two-component parts.
+> $(E-mc^2)\phi = cp\sigma_z\chi$, $\ (E+mc^2)\chi = cp\sigma_z\phi$ :: two coupled equations.
+> $E = \pm\sqrt{p^2c^2+m^2c^4}$ :: insert one into the other.
+> $E>0$: $\chi = \dfrac{cp\,\sigma_z}{E+mc^2}\phi$ :: for slow particles $\chi\approx\frac v{2c}\phi$: small.
+> Each energy has two spin states :: helicity $\vec\Sigma\cdot\hat p = \pm1$.
+> $E<0$: a hole in the filled sea of negative states :: a particle with positive energy and opposite charge: the positron, found in 1932. In field theory the sea isn't necessary.
+~ near(np.hypot(3.,4.),5)
+@ The electron's magnetic moment | 2 | sakurai 8, dirac 11, landau 8, bransden 15, shankar 20, merzbacher 24, messiah 20
+Show from Dirac's equation in the nonrelativistic limit that g = 2.
+? $\chi\approx\frac{\vec\sigma\cdot\vec\pi}{2mc}\phi$ with $\vec\pi = \vec p-q\vec A$.
+> $E\phi = c\,\vec\sigma\cdot\vec\pi\chi+(mc^2+q\Phi)\phi$, $\ \chi\approx\dfrac{\vec\sigma\cdot\vec\pi}{2mc}\phi$ :: eliminate the small part.
+> $(E-mc^2)\phi = \left[\dfrac{(\vec\sigma\cdot\vec\pi)^2}{2m}+q\Phi\right]\phi$ :: Pauli's equation.
+> $(\vec\sigma\cdot\vec\pi)^2 = \pi^2+i\vec\sigma\cdot(\vec\pi\times\vec\pi)$ :: Pauli matrices.
+> $\vec\pi\times\vec\pi = i\hbar q\vec B$ :: the components don't commute.
+> $H = \dfrac{\pi^2}{2m}+q\Phi-\dfrac{q\hbar}{2m}\vec\sigma\cdot\vec B$ :: with $\vec S = \frac\hbar2\vec\sigma$: $-g\dfrac q{2m}\vec S\cdot\vec B$, $g = 2$.
+> :: Measured: 2.00231930436… The difference comes from the quantised field: $\frac\alpha\pi$ in lowest order.
+~ near(2*(1+alpha/2/np.pi),2.00232,1e-5)
+@ Exact energies of hydrogen | 2 | sakurai 8, landau 17, dirac 11, bransden 15, merzbacher 24, gottfried 13
+Dirac's result is $E = mc^2\left[1+\left(\dfrac{Z\alpha}{n-(j+\frac12)+\sqrt{(j+\frac12)^2-Z^2\alpha^2}}\right)^2\right]^{-1/2}$. Expand it to α⁴. How large is the binding energy of 1s in uranium, and what happens at Z = 137?
+? Let $\delta = j+\frac12-\sqrt{(j+\frac12)^2-Z^2\alpha^2}\approx\frac{Z^2\alpha^2}{2j+1}$.
+= 132.3 | binding energy in uranium in keV | 0.01
+> $E\approx mc^2\left[1-\dfrac{Z^2\alpha^2}{2(n-\delta)^2}+\dfrac{3Z^4\alpha^4}{8n^4}\right]$ :: expand the root.
+> $\dfrac1{(n-\delta)^2}\approx\dfrac1{n^2}+\dfrac{2\delta}{n^3}$ :: expand δ.
+> $E = mc^2-\dfrac{Z^2\,\mathrm{Ry}}{n^2}\left[1+\dfrac{Z^2\alpha^2}{n^2}\left(\dfrac n{j+\frac12}-\frac34\right)\right]$ :: exactly the fine structure of Module 17.
+> 1s: $E = mc^2\sqrt{1-Z^2\alpha^2}$, $Z = 92$: binding energy 132 keV :: Schrödinger would give 115 keV.
+> $Z\alpha>1$: imaginary :: for a point nucleus. With a real, extended one the level falls smoothly and reaches $-mc^2$ at $Z\approx170$: the vacuum would emit positrons.
+~ near(510.999*(1-np.sqrt(1-(92*alpha)**2)),132.3,.002); near(92**2*13.6057/1e3,115.2,.002)
+@ Klein's paradox | 2 | sakurai 8, landau 3, bransden 15, gottfried 13
+A massless Dirac particle in one dimension, $H = c\sigma_xp+V(x)$, meets a step of any height at a right angle. What's the reflection? Compare with Schrödinger's particle.
+? For the massless case σx is conserved.
+> $[H,\sigma_x] = 0$ :: also with $V(x)$.
+> Eigenstate $\sigma_x = +1$: $E-V = cp$ :: it always moves to the right with the speed c.
+> Reflection would need $\sigma_x = -1$ :: impossible: $R = 0$, $T = 1$ for every V.
+> :: Schrödinger's particle would be reflected almost completely by a high step. In graphene this has been seen: electric barriers can't stop electrons that arrive perpendicularly. Behind a high step the particle runs as a hole.

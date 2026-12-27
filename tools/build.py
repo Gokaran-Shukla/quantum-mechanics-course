@@ -30,6 +30,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from problems import load as load_problems  # noqa: E402
+
 import markdown
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
@@ -627,6 +630,7 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
     <div id="search-results" class="search-results" hidden></div>
   </div>
   <nav class="top-links">
+    <a href="{depth}problems.html">Problems</a>
     <a href="{depth}atlas.html">Quantum Atlas</a>
     <a href="{depth}book-map.html">Book Map</a>
     <a href="{depth}glossary.html">Glossary</a>
@@ -646,8 +650,52 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
 <script src="{depth}assets/search-index.js?v={v}" defer></script>
 <script src="{depth}assets/widgets.js?v={v}" defer></script>
 <script src="{depth}assets/app.js?v={v}" defer></script>
+<script src="{depth}assets/problems.js?v={v}" defer></script>
 </body>
 </html>"""
+
+
+def lesson_tabs(mid: str, n: int, on_problems: bool) -> str:
+    if not n:
+        return ""
+    a, b = (f'<a href="../modules/{mid}.html">Lesson</a>', f'<span aria-current="page">Problems ({n})</span>') if on_problems else (
+        '<span aria-current="page">Lesson</span>', f'<a href="../problems/{mid}.html">Problems ({n})</a>')
+    return f'<nav class="lesson-tabs" aria-label="Lesson or problems">{a}{b}</nav>'
+
+
+# --------------------------------------------------------------------------- problems with hidden solutions
+STARS = {1: "★", 2: "★★", 3: "★★★"}
+LEVEL = {1: "warm-up", 2: "standard", 3: "hard"}
+
+
+def problem_cards(probs: list[dict]) -> str:
+    """One card per problem: statement, answer check, and the tabs Problem / Hint / Solution."""
+    md = Renderer("problems").render
+    out = []
+    for p in probs:
+        chips = "".join(f'<a class="chip" href="../problems.html#{k}-{c}">{esc(SHORT[k])} {c}</a>' for k, c in p["books"])
+        check = ""
+        if p["num"]:
+            v, lab, tol = p["num"]
+            check = (f'<form class="pr-check" data-v="{v!r}" data-tol="{max(tol, 0.005)}"><label>Check your number: <b>{esc(lab)}</b> '
+                     f'<input type="text" inputmode="text" autocomplete="off" placeholder="for example 1.6e-9" aria-label="Your answer"></label>'
+                     f'<button class="btn ghost">Check</button><span class="pr-res" aria-live="polite"></span></form>')
+        steps = []
+        for i, (eq, why) in enumerate(p["steps"], 1):
+            eqh = f'<div class="st-eq">{md(eq)}</div>' if eq else ""
+            whh = f'<div class="st-why">{md(why)}</div>' if why else ""
+            steps.append(f'<li class="st" data-i="{i}"><span class="st-n">{i}</span><div>{eqh}{whh}</div></li>')
+        hint = f'<button type="button" role="tab" data-t="hint" aria-selected="false">Hint</button>' if p["hint"] else ""
+        out.append(f"""<section class="prob" id="{p['id']}" data-level="{p['level']}">
+<div class="pr-head"><span class="pr-no">{p['no']}</span><h2>{esc(p['title'])}</h2><span class="pill" title="{LEVEL[p['level']]}">{STARS[p['level']]}</span></div>
+<div class="pr-tabs" role="tablist"><button type="button" role="tab" data-t="text" aria-selected="true">Problem</button>{hint}<button type="button" role="tab" data-t="sol" aria-selected="false">Solution</button></div>
+<div class="pr-pane" data-t="text">{md(chr(10).join(p['text']))}{check}</div>
+{f'<div class="pr-pane" data-t="hint" hidden>{md(p["hint"])}</div>' if p["hint"] else ""}
+<div class="pr-pane" data-t="sol" hidden><p class="pr-guard">Try it yourself first. Then uncover one line at a time, and stop as soon as you can go on alone.</p>
+<ol class="steps">{"".join(steps)}</ol><div class="pr-btns"><button type="button" class="btn" data-a="next">Next line</button><button type="button" class="btn ghost" data-a="all">Show all {len(steps)} lines</button></div></div>
+<div class="pr-foot"><label><input type="checkbox" class="pr-done"> I solved it</label><span class="chips" title="Book chapters with the same physics">{chips}</span></div>
+</section>""")
+    return "".join(out)
 
 
 def sidebar(modules: list[dict], active: str, depth: str) -> str:
@@ -661,7 +709,7 @@ def sidebar(modules: list[dict], active: str, depth: str) -> str:
                      f'<span class="mnum">{m["num"]}</span><span class="mtitle">{esc(m["title"])}</span>'
                      f'<span class="mprog" data-mod="{m["id"]}"></span></a></li>')
     return (f'<div class="side-head">Course modules</div><ol class="modlist">{"".join(items)}</ol>'
-            f'<div class="side-foot"><a href="{depth}index.html#plan">Study plan</a> · '
+            f'<div class="side-foot"><a href="{depth}problems.html">Problems</a> · <a href="{depth}index.html#plan">Study plan</a> · '
             f'<a href="{depth}cheatsheet.html">Cheat sheet</a> · <a href="{depth}lab.html">Lab</a> · '
             f'<a href="{depth}glossary.html">Glossary</a> · <a href="{depth}bookshelf.html">Bookshelf</a> · <a href="{depth}book-map.html">Book map</a> · <a href="{depth}atlas.html">Quantum atlas</a></div>')
 
@@ -790,6 +838,8 @@ def build() -> None:
     plan_html = plan_r.render(plan.read_text()) if plan.exists() else ""
     cs = CONTENT / "_cheatsheet.md"
     cs_html = Renderer("cheatsheet").render(cs.read_text()) if cs.exists() else ""
+    problems = load_problems(CONTENT / "problems")
+    prob_html = {m["id"]: problem_cards(problems.get(m["num"], [])) for m in modules}
     table = MATH.render_all()
 
     search_docs, quizbank, manifest = [], [], []
@@ -857,6 +907,7 @@ def build() -> None:
     <h1>{esc(m['title'])}</h1>
     {lede}
     <div class="mod-score" data-mod="{m['id']}"></div>
+    {lesson_tabs(m["id"], len(problems.get(m["num"], [])), False)}
   </div>
   <details class="toc"><summary>In this module: {len(toc)} sections</summary>{pathbar}<ul class="toclist">{toc_html}</ul></details>
   {content_html}
@@ -883,10 +934,11 @@ def build() -> None:
     index_body = f"""
 <section class="hero">
   <h1>Quantum Mechanics Mastery</h1>
-  <p class="lede">{SITE_TAGLINE}. {len(modules)} modules, {total_quiz} quizzes, {n_ex} auto-graded Python exercises,
+  <p class="lede">{SITE_TAGLINE}. {len(modules)} modules, {total_quiz} quizzes, {n_ex} auto-graded Python exercises, {sum(map(len, problems.values()))} problems with hidden solutions,
   {total_w} interactive simulations, and a project with a complete line-by-line solution after every module.</p>
   <div class="hero-cta">
     <a class="btn big" id="continue-btn" href="modules/{modules[0]['id'] if modules else ''}.html">Start the course →</a>
+    <a class="btn ghost big" href="problems.html">Solve problems</a>
     <a class="btn ghost big" href="atlas.html">Open the Quantum Atlas</a>
   </div>
   <div class="hero-stats" id="hero-stats"></div>
@@ -981,6 +1033,40 @@ Wrong answers go into your <b>review deck</b>.</p>
     (OUT / "atlas.html").write_text(page("Quantum Atlas", f'<article class="module"><h1>The Quantum Atlas</h1>{fill_math(at_html, MATH.render_all())}</article>', nav, "", page_id="atlas"))
     shelf_md = Renderer("bookshelf").render((CONTENT / "_bookshelf.md").read_text())
     (OUT / "bookshelf.html").write_text(page("Bookshelf", f'<h1>Bookshelf</h1>{shelf_md}<h2>The books</h2>{"".join(shelf)}', nav, "", page_id="bookshelf"))
+    (OUT / "problems").mkdir()
+    for i, m in enumerate(modules):
+        ps = problems.get(m["num"], [])
+        nx = modules[i + 1] if i + 1 < len(modules) else None
+        pv = modules[i - 1] if i else None
+        body = (f'<div class="module-hero"><div class="kicker">Problems for module {m["num"]:02d}</div><h1>{esc(m["title"])}</h1>'
+                f'<p class="lede">{len(ps)} problems. Solve them on paper, check your number, and open the solution only afterwards.</p>'
+                f'{lesson_tabs(m["id"], len(ps), True)}</div>{fill_math(prob_html[m["id"]], table)}'
+                '<nav class="prevnext">' + (f'<a class="prev" href="{pv["id"]}.html">← {pv["num"]:02d}. {esc(pv["title"])}</a>' if pv else "<span></span>")
+                + (f'<a class="next" href="{nx["id"]}.html">{nx["num"]:02d}. {esc(nx["title"])} →</a>' if nx else '<a class="next" href="../problems.html">All problems →</a>') + "</nav>")
+        (OUT / "problems" / f"{m['id']}.html").write_text(page(f"Problems: {m['title']}", body, sidebar(modules, m["id"], "../"), "../", page_id="problems"))
+    allp = [(m, p) for m in modules for p in problems.get(m["num"], [])]
+    link = lambda m, p: (f'<a class="pr-link" data-p="{p["id"]}" data-level="{p["level"]}" href="problems/{m["id"]}.html#{p["id"]}"><b>{p["no"]}</b> {esc(p["title"])} '
+                         f'<span class="muted">{STARS[p["level"]]}</span></a>')
+    by_topic = "".join(f'<h3>{m["num"]:02d}. {esc(m["title"])}</h3><div class="pr-list">{"".join(link(mm, p) for mm, p in allp if mm is m)}</div>' for m in modules if problems.get(m["num"]))
+    by_book = []
+    for key, chs in TEN.items():
+        rows = []
+        for n, title, _ in chs:
+            hit = [(m, p) for m, p in allp if (key, n) in p["books"]]
+            if hit:
+                rows.append(f'<h4 id="{key}-{n}">Chapter {n}: {esc(title)}</h4><div class="pr-list">{"".join(link(m, p) for m, p in hit)}</div>')
+        cnt = sum(1 for m, p in allp if any(k == key for k, _ in p["books"]))
+        by_book.append(f'<details class="pr-book" id="pb-{key}"><summary><b>{esc(BOOKS[key]["title"])}</b> <span class="muted">{esc(BOOKS[key]["by"])} · {cnt} problems</span></summary>{"".join(rows)}</details>')
+    pbody = f"""<h1>Problems</h1>
+<p class="lede">{len(allp)} problems with full solutions, line by line. The solution stays hidden in its own tab until you open it, and you can uncover it one line at a time.</p>
+<p>Every problem is written for this course, and marked with the chapters of the standard books that treat the same physics. So you can prepare for the problems in Griffiths, Sakurai or Landau, or use these instead. The texts of the books' own problems aren't reproduced here.</p>
+<div class="pr-status" id="pr-status"></div>
+<nav class="lesson-tabs" id="pr-view" role="tablist"><button type="button" data-v="topic" aria-selected="true">By topic</button><button type="button" data-v="book" aria-selected="false">By book</button></nav>
+<div class="pr-filter"><label>Level <select id="pr-level"><option value="">all</option><option value="1">★ warm-up</option><option value="2">★★ standard</option><option value="3">★★★ hard</option></select></label>
+<label><input type="checkbox" id="pr-open"> only unsolved</label> <button type="button" class="btn ghost" id="pr-random">Give me one at random</button></div>
+<div id="pr-topic">{by_topic}</div><div id="pr-book" hidden>{"".join(by_book)}</div>"""
+    (OUT / "problems.html").write_text(page("Problems", pbody, nav, "", page_id="problem-index"))
+
     st = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>Self-test</title><meta name="robots" content="noindex"></head>
 <body data-root="" data-page="selftest"><h1>Exercise self-test</h1><p>Grades every exercise's solution (must pass) and starter (must fail) in the browser's Python. ?only=01 restricts to a module.</p>
 <pre id="out"></pre><script src="assets/app.js?v=""" + ASSET_VER + """"></script><script>

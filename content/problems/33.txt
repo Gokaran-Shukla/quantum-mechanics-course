@@ -1,0 +1,38 @@
+@ Einstein's coefficients | 1 | griffiths 11, feynman 4, bransden 9, zettili 10, weinberg 1, dirac 10
+Atoms with two levels are in equilibrium with black-body radiation. Derive the ratio of spontaneous to stimulated emission. When are they equal? Compare 21 cm waves and visible light at 300 K.
+? In equilibrium as many atoms go up as down, and $n_2/n_1 = e^{-\hbar\omega/k_BT}$.
+> $n_1B_{12}\rho = n_2(A+B_{21}\rho)$ :: balance.
+> $\rho = \dfrac{A}{B_{12}e^{\hbar\omega/k_BT}-B_{21}}$ :: solve.
+> Planck: $\rho = \dfrac{\hbar\omega^3}{\pi^2c^3}\dfrac1{e^{\hbar\omega/k_BT}-1}$ $\Rightarrow B_{12} = B_{21}$, $A = \dfrac{\hbar\omega^3}{\pi^2c^3}B$ :: must hold for all T.
+> $\dfrac{B\rho}A = \dfrac1{e^{\hbar\omega/k_BT}-1} = \bar n$ :: stimulated emission is $\bar n$ times stronger: the number of photons per mode.
+> Equal: $\hbar\omega = k_BT\ln2$ :: 300 K: 4.3 THz.
+> 21 cm: $\bar n = 4400$; 500 nm: $\bar n = 10^{-42}$ :: radio waves are classical, a candle emits spontaneously. A laser needs $n_2>n_1$.
+~ near(1/(np.exp(h*1.42e9/kB/300)-1),4402,.01); near(kB*300*np.log(2)/h/1e12,4.33,.01)
+@ One photon and the vacuum | 2 | cohen 19, dirac 10, merzbacher 23, ballentine 19, gottfried 10, weinberg 11, sakurai 7
+For one mode $E = i\mathcal E(a-a^\dagger)$. Calculate $\langle E\rangle$ and $\Delta E$ in the vacuum, in $\ket n$ and in a coherent state $\ket\alpha$.
+? $a\ket\alpha = \alpha\ket\alpha$.
+> $\bra nE\ket n = 0$ for all n :: a state with a definite number of photons has no phase.
+> $\bra nE^2\ket n = \mathcal E^2(2n+1)$ :: from $aa^\dagger+a^\dagger a$.
+> Vacuum: $\Delta E = \mathcal E$ :: the empty field fluctuates.
+> $\bra\alpha E\ket\alpha = -2\mathcal E\,\mathrm{Im}\,\alpha = 2\mathcal E|\alpha|\sin(\omega t-\varphi)$ :: with $\alpha(t) = |\alpha|e^{-i\omega t+i\varphi}$: a classical wave.
+> $\Delta E = \mathcal E$ in every coherent state :: the same noise as in the vacuum: laser light is a classical wave plus the vacuum's fluctuations.
+~ N=60; a=np.diag(np.sqrt(np.arange(1,N)),1); E=1j*(a-a.T); al=1.2+.5j; v=expm(al*a.T-np.conj(al)*a)[:,0]; m=(v.conj()@E@v).real; near(m,-2*.5,1e-6); near((v.conj()@E@E@v).real-m*m,1,1e-6)
+@ The force between two mirrors | 2 | griffiths 11, cohen 19, weinberg 11, merzbacher 23, dirac 10
+Two ideal mirrors at the distance d change the zero-point energy. Calculate the energy per area with $\zeta(-3) = 1/120$ and the pressure at 100 nm.
+? $E/A = \frac{\hbar c}{2}\cdot2\sum_n\int\frac{d^2k}{(2\pi)^2}\sqrt{k^2+(n\pi/d)^2}$, regularised.
+= 13.0 | pressure in pascal | 0.02
+> $\int\dfrac{d^2k}{(2\pi)^2}(k^2+m^2)^{1/2-s}\to-\dfrac{m^3}{6\pi}$ :: for $s\to0$ after leaving out the part that doesn't depend on d.
+> $\dfrac EA = -\dfrac{\hbar c}{6\pi}\left(\dfrac\pi d\right)^3\sum_nn^3$ :: insert $m = n\pi/d$.
+> $\sum n^3\to\zeta(-3) = \frac1{120}$: $\ \dfrac EA = -\dfrac{\pi^2\hbar c}{720d^3}$ :: any reasonable regularisation gives the same.
+> $P = -\dfrac{\partial}{\partial d}\dfrac EA = -\dfrac{\pi^2\hbar c}{240d^4}$ :: attraction.
+> 100 nm: 13 Pa; 10 nm: 1.3 bar :: measured since 1997. For machines on the micrometre scale it's a nuisance: small parts stick.
+~ near(np.pi**2*hbar*c/240/1e-28,13.0,.01)
+@ One atom, one mode | 2 | cohen 20, ballentine 19, bransden 16, gottfried 10, sakurai 7
+$H = \hbar\omega a^\dagger a+\frac{\hbar\omega}2\sigma_z+\hbar g(a\sigma_++a^\dagger\sigma_-)$. Find the energies. An excited atom enters a cavity with n photons: calculate the probability that it's still excited. What's surprising at n = 0?
+? H conserves the number of excitations, so only 2×2 blocks appear.
+> $\{\ket{e,n},\ket{g,n+1}\}$: $\begin{pmatrix}E&\hbar g\sqrt{n+1}\\\hbar g\sqrt{n+1}&E\end{pmatrix}$ :: block.
+> $E_\pm = \hbar\omega(n+\frac12)\pm\hbar g\sqrt{n+1}$ :: "dressed" states.
+> $P_e = \cos^2(g\sqrt{n+1}\,t)$ :: Rabi oscillation with a frequency that depends on n.
+> $n = 0$: $P_e = \cos^2gt$ :: in an *empty* cavity the atom emits its photon and takes it back. Spontaneous emission is reversible if the photon can't escape.
+> Coherent field: many frequencies $\sqrt{n+1}$: the oscillation dies and comes back :: the revival proves that the field is grainy.
+~ N=8; a=np.diag(np.sqrt(np.arange(1,N)),1); sp=np.array([[0,1],[0,0]]); H=.3*(np.kron(a,sp)+np.kron(a.T,sp.T)); U=expm(-2j*H); i=2*2; near(abs(U[i,i])**2,np.cos(.6*3**.5)**2)

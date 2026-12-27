@@ -1,0 +1,43 @@
+@ Gauge transformation | 1 | griffiths 4, sakurai 2, landau 15, cohen 3, shankar 18, ballentine 11
+Show: if $\vec A\to\vec A+\nabla\chi$, $\phi\to\phi-\partial_t\chi$, then $\psi\to e^{iq\chi/\hbar}\psi$ solves the new equation. Which quantities can be measured: $\vec p$, $m\vec v = \vec p-q\vec A$, the phase of ψ, the energy?
+? Show $(\vec p-q\vec A')e^{iq\chi/\hbar}\psi = e^{iq\chi/\hbar}(\vec p-q\vec A)\psi$.
+> $-i\hbar\nabla(e^{iq\chi/\hbar}\psi) = e^{iq\chi/\hbar}(-i\hbar\nabla+q\nabla\chi)\psi$ :: product rule.
+> $(\vec p-q\vec A-q\nabla\chi)e^{iq\chi/\hbar}\psi = e^{iq\chi/\hbar}(\vec p-q\vec A)\psi$ :: $\nabla\chi$ cancels.
+> The time derivative does the same with $\phi$ :: so the equation keeps its form.
+> $|\psi|^2$, $m\vec v$, $\vec j$: unchanged; $\langle\vec p\rangle$ and the phase: changed :: only gauge-invariant quantities are physical.
+> $[mv_x,mv_y] = i\hbar qB_z$ :: in a magnetic field two components of the velocity can't be known together: this makes the Landau levels.
+@ Landau levels | 2 | griffiths 4, landau 15, sakurai 2, ballentine 11, gottfried 4, merzbacher 15
+Solve $H = (\vec p-q\vec A)^2/2m$ in a homogeneous field. How large is the degeneracy per area? Calculate spacing and degeneracy for GaAs ($m^* = 0.067\,m_e$) at 10 T, and the density at which exactly one level is full.
+? $\Pi_x = mv_x$ and $\Pi_y = mv_y$ are like x and p of an oscillator.
+= 2.418e15 | states per m² and spin | 0.002
+> $[\Pi_x,\Pi_y] = i\hbar qB$ :: last problem.
+> $H = \dfrac{\Pi_x^2+\Pi_y^2}{2m} = \hbar\omega_c(n+\frac12)$, $\ \omega_c = \dfrac{qB}m$ :: the algebra of an oscillator.
+> Landau gauge $\vec A = (0,Bx,0)$: $\psi = e^{ik_yy}\phi_n(x-x_0)$, $x_0 = \hbar k_y/qB$ :: the centre depends on $k_y$.
+> $0<x_0<L_x$ with $k_y = 2\pi j/L_y$: $\ N = \dfrac{L_xL_yqB}h$ :: one state per flux quantum $h/e$.
+> $\hbar\omega_c = 17.3$ meV, $\ N/A = 2.42\times10^{15}\ \mathrm m^{-2}$ :: at 10 T. With this density the filling factor is 1: a quantum Hall plateau.
+~ near(e*10/h,2.418e15,1e-3); near(hbar*e*10/.067/me/e*1e3,17.28,2e-3)
+@ Flux without a field | 2 | griffiths 4, sakurai 2, landau 15, feynman 21, ballentine 11, weinberg 10
+A particle moves on a ring with the radius $R$ around a solenoid with the flux Φ. The field on the ring is zero. Find energies and the current. Why is $\Phi_0 = h/e$ special?
+? $A_\varphi = \Phi/2\pi R$ on the ring.
+> $H = \dfrac{\hbar^2}{2mR^2}\left(-i\partial_\varphi-\dfrac\Phi{\Phi_0}\right)^2$, $\Phi_0 = h/q$ :: insert $A$.
+> $\psi = e^{in\varphi}$: $E_n = \dfrac{\hbar^2}{2mR^2}\left(n-\dfrac\Phi{\Phi_0}\right)^2$ :: single-valued.
+> $I_n = -\dfrac{\partial E_n}{\partial\Phi} = \dfrac{q\hbar}{2\pi mR^2}\left(n-\dfrac\Phi{\Phi_0}\right)$ :: a current without resistance in equilibrium.
+> $\Phi\to\Phi+\Phi_0$: $n\to n+1$ :: the spectrum is the same: whole quanta are invisible.
+> $\Phi = \frac12\Phi_0$: $E_0 = E_1$ :: a crossing. The particle feels a field through which it never flies. What counts is $\oint\vec A\cdot d\vec l$.
+@ Diamagnetism | 1 | griffiths 4, landau 15, bransden 12, sakurai 5, ashcroft 31
+Expand $(\vec p+e\vec A)^2/2m$ for $\vec A = \frac12\vec B\times\vec r$. Compare the linear and the quadratic term for hydrogen at 10 T. Which atoms are diamagnetic?
+? $\vec p\cdot\vec A+\vec A\cdot\vec p = \vec B\cdot\vec L$.
+> $H = \dfrac{p^2}{2m}+\dfrac e{2m}\vec B\cdot\vec L+\dfrac{e^2B^2}{8m}(x^2+y^2)$ :: expand.
+> Linear: $\mu_BB = 0.58$ meV :: for $L_z = \hbar$.
+> Quadratic: $\dfrac{e^2B^2}{8m}\cdot2a^2 = 1.2\times10^{-8}$ eV :: with $\langle x^2+y^2\rangle = 2a^2$ in the ground state.
+> A factor of $2\times10^{-5}$ below the linear term :: for ordinary fields diamagnetism is tiny.
+> $\chi = -\mu_0n\dfrac{e^2}{6m}\sum\langle r^2\rangle$ :: all atoms have it. It's visible only where the paramagnetism is zero: closed shells, such as noble gases, water and most organic matter.
+~ near(e*e*100/8/me*2*a0**2/e,1.23e-8,.01); near(muB*10/e*1e3,.579,.01)
+@ Dirac's monopole | 3 | sakurai 2, griffiths 4, shankar 21, weinberg 10, messiah 15
+Show that a magnetic charge $g$ with $\vec B = \dfrac{\mu_0g}{4\pi r^2}\hat r$ is compatible with quantum mechanics only for certain values of the product $qg$. Derive the condition.
+? Two gauges: one for the northern, one for the southern hemisphere.
+> $A^N_\varphi = \dfrac{\mu_0g}{4\pi r}\dfrac{1-\cos\theta}{\sin\theta}$, $\ A^S_\varphi = -\dfrac{\mu_0g}{4\pi r}\dfrac{1+\cos\theta}{\sin\theta}$ :: each one is regular on its side.
+> $A^N-A^S = \dfrac{\mu_0g}{2\pi r\sin\theta} = \nabla\chi$, $\ \chi = \dfrac{\mu_0g}{2\pi}\varphi$ :: a gauge transformation on the equator.
+> $\psi^N = e^{iq\chi/\hbar}\psi^S$ :: both must be single-valued.
+> $\dfrac{q\mu_0g}{2\pi\hbar}\cdot2\pi = 2\pi n\Rightarrow\mu_0qg = nh$ :: Dirac, 1931.
+> :: A single monopole anywhere in the universe would explain why all electric charges are multiples of $e$. Nobody has found one.

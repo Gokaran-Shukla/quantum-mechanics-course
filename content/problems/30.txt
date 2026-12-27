@@ -1,0 +1,35 @@
+@ Hall's effect | 1 | ashcroft 1, ashcroft 12, mahan 9, feynman 14
+Derive $R_H = -1/ne$. In aluminium one finds $R_H = +1/(n_ie)$ with the density of *atoms* at high fields. What does this mean?
+? In equilibrium the electric force balances Lorentz's.
+> $eE_y = ev_xB$ :: no transverse current.
+> $j_x = -nev_x\Rightarrow R_H = \dfrac{E_y}{j_xB} = -\dfrac1{ne}$ :: neither τ nor m appears.
+> $R_H>0$ :: the carriers are holes.
+> Al: 3 electrons per atom = one full band (2) + 1 :: the second band holds one electron, so it lacks one: *one hole per atom*, and at high fields the few in the third band cancel in the count: $n_h-n_e = n_i$.
+@ Carriers in silicon | 1 | ashcroft 28, feynman 14, mahan 9
+Calculate the intrinsic density at 300 K: gap 1.12 eV, $m_c^* = 1.09\,m$, $m_v^* = 1.15\,m$ (density-of-states masses). How does it change with 10 °C more? Compare with a doping of one phosphorus atom per million.
+? $n_i = \sqrt{N_cN_v}e^{-E_g/2k_BT}$, $N = 2(2\pi m^*k_BT/h^2)^{3/2}$.
+= 1.16e16 | density in m⁻³ | 0.05
+> $N_c = 2.86\times10^{25}$, $\ N_v = 3.10\times10^{25}\ \mathrm m^{-3}$ :: effective densities.
+> $n_i = 2.98\times10^{25}\cdot e^{-21.66} = 1.16\times10^{16}\ \mathrm m^{-3}$ :: one electron per $4\times10^{12}$ atoms.
+> $\dfrac{d\ln n_i}{dT}\approx\dfrac{E_g}{2k_BT^2} = 7\%$ per K :: 10 K: twice as many. Hence electronics hates heat.
+> Doping $10^{-6}$: $5\times10^{22}\ \mathrm m^{-3}$ :: a million times more than $n_i$: impurities rule.
+~ N=lambda m:2*(2*np.pi*m*me*kB*300/h**2)**1.5; near(np.sqrt(N(1.09)*N(1.15))*np.exp(-1.12*e/2/kB/300),1.16e16,.03)
+@ A donor is a big hydrogen atom | 1 | ashcroft 28, feynman 14, mahan 9, bransden 8, landau 12
+Estimate the binding energy and the radius of an electron at a donor in GaAs ($m^* = 0.067$, ε = 12.9) and in silicon ($m^*\approx0.26$, ε = 11.7). At what density do the orbits begin to overlap?
+? Scale hydrogen: $m^*/\epsilon^2$ and $\epsilon/m^*$.
+= 5.48 | energy for GaAs in meV | 0.01
+> GaAs: $13.6\cdot\dfrac{0.067}{166} = 5.5$ meV; $\ a^* = 0.0529\cdot\dfrac{12.9}{0.067} = 10.2$ nm :: 100 000 atoms inside.
+> Si: 26 meV, 2.4 nm (measured: P 45 meV) :: in silicon the core matters.
+> $n^{1/3}a^*\approx0.25$ :: Mott's criterion.
+> GaAs: $n_c\approx1.5\times10^{22}\ \mathrm m^{-3}$ :: above this the doped semiconductor stays a conductor down to 0 K.
+~ near(Ry*.067/12.9**2*1e3,5.478,.002); near((.25/10.19e-9)**3,1.48e22,.02)
+@ Oscillations that see the Fermi surface | 2 | ashcroft 14, landau 15, mahan 9
+Why does the magnetisation oscillate with $1/B$, and how does one get the cross section of the Fermi surface from the period? For copper the frequency is 58 300 T. Compare with a free-electron sphere.
+? Quantise the area of the orbit in k space: $A_k = \frac{2\pi eB}\hbar(n+\gamma)$.
+= 5.56e20 | area in m⁻² | 0.01
+> $\oint\vec p\cdot d\vec r = h(n+\gamma)$, orbits in real and k space are similar, with the factor $\hbar/eB$ :: from $\hbar\dot{\vec k} = -e\vec v\times\vec B$.
+> $A_k = \dfrac{2\pi eB}\hbar(n+\gamma)$ :: Onsager.
+> A level passes $E_F$ whenever $A_F = \dfrac{2\pi eB}\hbar(n+\gamma)$ $\Rightarrow\Delta\left(\dfrac1B\right) = \dfrac{2\pi e}{\hbar A_F}$ :: periodic in $1/B$.
+> $F = \dfrac{\hbar A_F}{2\pi e}\Rightarrow A_F = 5.56\times10^{20}\ \mathrm m^{-2}$ :: from 58 300 T.
+> Sphere: $\pi k_F^2 = 5.81\times10^{20}$ :: 4 % more: copper's Fermi surface is nearly a sphere, with necks towards the hexagonal faces.
+~ near(2*np.pi*e*58300/hbar,5.565e20,.002); near(np.pi*(3*np.pi**2*8.47e28)**(2/3),5.81e20,.003)

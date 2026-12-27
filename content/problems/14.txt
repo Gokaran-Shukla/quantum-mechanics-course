@@ -1,0 +1,46 @@
+@ The spinning electron can't be a ball | 1 | griffiths 4, bransden 6, cohen 9
+Imagine the electron as a ball with the classical radius $r_c = e^2/4\pi\epsilon_0mc^2$ and spin $\hbar/2$. How fast does its equator move?
+? For a solid ball $L = \frac25mr^2\omega$.
+= 171 | speed in units of c | 0.02
+> $\frac25mr_cv = \frac\hbar2$ :: with $v = \omega r_c$.
+> $v = \dfrac{5\hbar}{4mr_c}$ :: solve.
+> $r_c = \alpha\hbar/mc\Rightarrow v = \dfrac{5c}{4\alpha} = 171c$ :: insert.
+> :: Impossible. And modern experiments limit the electron's size to less than $10^{-18}$ m, which makes it worse. Spin isn't rotation of a body.
+~ near(5/4/alpha,171.3,1e-3)
+@ Precession | 1 | griffiths 4, sakurai 2, feynman 7, cohen 4
+A spin ½ points in the direction $x$ at $t = 0$, in the field $B\hat z$. Calculate $\langle\vec S\rangle(t)$, and the probability of $S_x = -\hbar/2$. What's the frequency for a proton in 1.5 T ($\gamma = 2.675\times10^8$ /sT)?
+? Each component gets its phase.
+= 63.9 | frequency in MHz | 0.005
+> $H = -\gamma BS_z = -\frac{\hbar\omega}2\sigma_z$, $\omega = \gamma B$ :: energy of a moment.
+> $\ket\psi = \frac1{\sqrt2}\left(e^{i\omega t/2}\ket\uparrow+e^{-i\omega t/2}\ket\downarrow\right)$ :: evolution.
+> $\langle S_x\rangle = \frac\hbar2\cos\omega t$, $\ \langle S_y\rangle = -\frac\hbar2\sin\omega t$, $\ \langle S_z\rangle = 0$ :: a clockwise turn about the field.
+> $P(S_x = -\frac\hbar2) = \sin^2\frac{\omega t}2$ :: half the angle.
+> $\nu = \gamma B/2\pi = 63.9$ MHz :: the radio frequency of a common hospital scanner.
+~ near(2.6752e8*1.5/2/np.pi/1e6,63.87,1e-3)
+@ Three magnets in a row | 1 | sakurai 1, feynman 5, griffiths 4, zettili 5
+Atoms with $S_z = +\hbar/2$ pass a second apparatus that accepts only "+" along $\hat n$ (angle β to $z$), and a third one that accepts only $S_z = -\hbar/2$. What fraction comes through? Which β is best? What if the second is removed? What if it stays, but both beams are recombined?
+? Multiply probabilities where a selection happens, add amplitudes where none happens.
+= 0.25 | largest fraction | 0.001
+> $P_1 = \cos^2\frac\beta2$ :: from $z$ to $n$.
+> $P_2 = \sin^2\frac\beta2$ :: from $n$ to $-z$.
+> $P = \frac14\sin^2\beta$, largest at $\beta = 90°$: 25 % :: multiply.
+> Without the second: 0 :: an obstacle lets *more* atoms pass!
+> Recombined without looking: $\braket{-}{n+}\braket{n+}{+}+\braket{-}{n-}\braket{n-}{+} = \braket{-}{+} = 0$ :: the sum over a complete set. The interference restores the darkness.
+@ A resonance in the lab | 2 | griffiths 4, sakurai 5, landau 15, cohen 4, bransden 12
+$H = -\gamma[B_0S_z+B_1(S_x\cos\omega t-S_y\sin\omega t)]$. Go into the frame that rotates with ω. Find the effective field, and the probability of a spin flip.
+? $\ket{\psi} = e^{i\omega tS_z/\hbar}\ket{\psi'}$.
+> $S_x\cos\omega t-S_y\sin\omega t = e^{i\omega tS_z/\hbar}S_xe^{-i\omega tS_z/\hbar}$ :: a rotation about $z$.
+> $i\hbar\partial_t\ket{\psi'} = \left[-\gamma B_0S_z+\omega S_z-\gamma B_1S_x\right]\ket{\psi'}$ :: the derivative of the rotation adds $\omega S_z$.
+> $\vec B_{\text{eff}} = \left(B_1,0,B_0-\omega/\gamma\right)$ :: constant in time! The rotation acts like a field, as the Coriolis force does in mechanics.
+> $P = \dfrac{\omega_1^2}{\omega_1^2+(\omega_0-\omega)^2}\sin^2\dfrac{\sqrt{\omega_1^2+(\omega_0-\omega)^2}\,t}2$ :: precession about $\vec B_{\text{eff}}$, with $\omega_1 = \gamma B_1$.
+> $\omega = \omega_0$: complete flips even for a tiny $B_1$ :: the width of the resonance is $B_1$. This is the basis of NMR.
+~ w0,w,w1=2.,1.6,.5; sx=np.array([[0,1],[1,0]]);sy=np.array([[0,-1j],[1j,0]]);sz=np.diag([1,-1]); f=lambda t,y:1j/2*(w0*sz+w1*(sx*np.cos(w*t)-sy*np.sin(w*t)))@y; s=solve_ivp(f,(0,5),[1+0j,0],rtol=1e-9,atol=1e-11); W=np.hypot(w1,w0-w); near(abs(s.y[1,-1])**2,w1**2/W**2*np.sin(W*5/2)**2,1e-6)
+@ The echo | 2 | sakurai 5, feynman 7, cohen 4, ballentine 12
+In a sample each spin sees a slightly different field, and the signal after a 90° pulse dies. Show that a 180° pulse at time $\tau$ brings it back at $2\tau$. What doesn't come back?
+? Look at the phase of one spin with the additional frequency δ.
+> After the 90° pulse: phase $\delta\tau$ at the time $\tau$ :: spins with different δ fan out.
+> $\left\langle e^{i\delta t}\right\rangle\to0$ :: the sum over many spins vanishes, although each is still in a pure state.
+> 180° about $x$: phase $\to-\delta\tau$ :: the plane is turned over: the fastest is now last.
+> $-\delta\tau+\delta\tau = 0$ at $2\tau$, for every δ :: the runners meet again on the starting line.
+> Fluctuations in time: $\int_0^\tau\delta\,dt-\int_\tau^{2\tau}\delta\,dt\neq0$ :: these losses ($T_2$) are irreversible. The echo separates disorder from true decoherence.
+~ rng=np.random.default_rng(0); d=rng.normal(size=20000)*3; assert abs(np.exp(1j*d*4).mean())<.02; near(abs(np.exp(1j*(-d*4+d*4)).mean()),1)

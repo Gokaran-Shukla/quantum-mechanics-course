@@ -1,0 +1,82 @@
+@ A suddenly wider box | 2 | griffiths 2, sakurai 5, zettili 10, landau 6
+A particle is in the ground state of a box of width $a$. The right wall jumps to $2a$. What are the probabilities of finding the new ground state, and the old energy? What's the mean energy?
+? The wave function has no time to change. Expand it in the new states.
+= 0.3603 | P(new ground state) | 0.002
+> $\psi = \sqrt{2/a}\sin(\pi x/a)$ on $(0,a)$, $\ \phi_n = \sqrt{1/a}\sin(n\pi x/2a)$ :: old state and new basis.
+> $c_n = \dfrac{\sqrt2}a\int_0^a\sin\dfrac{n\pi x}{2a}\sin\dfrac{\pi x}a\,dx$ :: overlap.
+> $n = 2$: $c_2 = \dfrac{\sqrt2}a\cdot\dfrac a2 = \dfrac1{\sqrt2}$ :: the same sine.
+> $n$ odd: $c_n = \pm\dfrac{4\sqrt2}{\pi(n^2-4)}$; other even $n$: 0 :: by the formula for products of sines.
+> $P_1 = \dfrac{32}{9\pi^2} = 0.360$ :: new ground state.
+> $P_2 = \frac12$ :: energy $E = \dfrac{(2\pi)^2\hbar^2}{2m(2a)^2}$, exactly the old one. It's the most probable result.
+> $\langle H\rangle = \dfrac{\pi^2\hbar^2}{2ma^2}$ :: unchanged: a wall that runs away does no work.
+~ f=lambda n:quad(lambda x:2**.5*np.sin(n*np.pi*x/2)*np.sin(np.pi*x),0,1)[0]**2; near([f(1),f(2)],[32/9/np.pi**2,.5]); near(f(3),32/np.pi**2/25); near(sum(32/np.pi**2/(n*n-4.)**2*n*n/4 for n in range(1,9999,2))+.5,1,1e-3)
+@ The attractive delta | 1 | griffiths 2, sakurai 2, cohen 1, merzbacher 6
+$V = -\alpha\,\delta(x)$ with $\alpha>0$. Find the bound state and its energy. Show that there's only one. What are reflection and transmission for $E>0$?
+? Integrate the Schrödinger equation over a tiny interval around 0 to get the jump of ψ′.
+> $\psi'(0^+)-\psi'(0^-) = -\dfrac{2m\alpha}{\hbar^2}\psi(0)$ :: the jump condition.
+> $\psi = \sqrt\kappa e^{-\kappa|x|}$: $-2\kappa = -2m\alpha/\hbar^2$ :: only this $\kappa$ fits, so there's one bound state. (An odd one would vanish at 0 and not feel the delta.)
+> $E = -\dfrac{\hbar^2\kappa^2}{2m} = -\dfrac{m\alpha^2}{2\hbar^2}$ :: with $\kappa = m\alpha/\hbar^2$.
+> $1+r = t$, $\ ik(t-1+r) = -2\kappa t$ :: continuity and jump for a wave from the left.
+> $t = \dfrac1{1-i\kappa/k}$, $\ T = \dfrac1{1+\kappa^2/k^2} = \dfrac1{1+m\alpha^2/2\hbar^2E}$ :: solve.
+> :: The sign of $\alpha$ drops out of $T$: a wall and a well of the same strength let the same amount through. And $t$ has its pole at $k = i\kappa$, the bound state.
+~ k,q=.8,.5; A=np.array([[1,-1],[1j*k,1j*k+2*q]]); r,t=np.linalg.solve(A,[-1,1j*k]); near(abs(t)**2,1/(1+q*q/k/k)); near(abs(r)**2+abs(t)**2,1)
+@ Two deltas make a molecule | 2 | griffiths 2, zettili 4, sakurai 2, gottfried 4
+$V = -\alpha[\delta(x+a)+\delta(x-a)]$. Find the equations for the even and the odd bound states. When does the odd one exist? What does the splitting have to do with the chemical bond?
+? Solve for x > 0 only, and use the symmetry at x = 0.
+> Even: $\psi = \cosh\kappa x$ inside, $e^{-\kappa x}$ outside :: symmetric.
+> Jump at $a$: $\kappa(1+\tanh\kappa a) = 2\beta$, $\ \beta = m\alpha/\hbar^2$ :: from the condition of the last problem.
+> $\Rightarrow\kappa = \beta(1+e^{-2\kappa a})$ :: since $1+\tanh z = 2/(1+e^{-2z})$. Always one solution.
+> Odd: $\kappa = \beta(1-e^{-2\kappa a})$ :: with $\sinh$. For small $\kappa$ the right side is $2\beta a\kappa$: a solution exists only if $2\beta a>1$.
+> $\kappa_{\text{even}}>\beta>\kappa_{\text{odd}}$ :: the even state lies below the single well, the odd one above.
+> $a\to0$: $\kappa_{\text{even}}\to2\beta$ :: the electron pulls the wells together, since its energy falls. That's the bond with one electron, as in H₂⁺.
+~ b,a=1.,.8; ke=brentq(lambda k:k-b*(1+np.exp(-2*k*a)),.1,5); ko=brentq(lambda k:k-b*(1-np.exp(-2*k*a)),.05,5); x=np.linspace(-14,14,2801); d=x[1]-x[0]; V=np.zeros(2801); V[[np.argmin(abs(x-a)),np.argmin(abs(x+a))]]=-b/d; w=eigh_tridiagonal(1/d**2+V,np.full(2800,-.5/d**2),select='i',select_range=(0,1))[0]; near(w,[-ke**2/2,-ko**2/2],1e-2)
+@ The finite well | 2 | griffiths 2, landau 3, messiah 3, bransden 4, mahan 2
+A well has the depth $V_0$ and the width $2a$. Derive the conditions for the bound states. How many are there? Calculate the ground state for $z_0 = a\sqrt{2mV_0}/\hbar = 2$.
+? Put $z = ka$ inside and use $z^2+(\kappa a)^2 = z_0^2$.
+= 0.2650 | E − bottom in units of V₀ | 0.005
+> Inside $\cos kx$ or $\sin kx$, outside $e^{-\kappa|x|}$ :: even or odd.
+> Even: $k\tan ka = \kappa$; odd: $-k\cot ka = \kappa$ :: continuity of $\psi'/\psi$ at $a$.
+> $z\tan z = \sqrt{z_0^2-z^2}$, $\ -z\cot z = \sqrt{z_0^2-z^2}$ :: a circle intersects curves.
+> Number: $1+\lfloor2z_0/\pi\rfloor$ :: a new curve begins every $\pi/2$. There's always at least one.
+> $z_0 = 2$: $z = 1.030$ :: solve numerically.
+> $E/V_0 = (z/z_0)^2 = 0.265$ :: measured from the bottom. The infinite box would give $(\pi/4)^2 = 0.617$: soft walls lower the energy a lot.
+~ z=brentq(lambda z:z*np.tan(z)-np.sqrt(4-z*z),.1,1.5); near(z,1.0299,1e-3); near((z/2)**2,.2652,2e-3)
+@ Through the wall | 2 | griffiths 2, landau 3, cohen 1, merzbacher 6, feynman 3
+A barrier with height $V_0$ and width $d$ is hit with $E<V_0$. Derive $T$, and its approximation for a thick wall. An electron with 1 eV meets 2 eV: calculate $T$ for $d = 0.5$ nm and 1 nm.
+? Match both sides, or get $1/T$ from the known formula for $E>V_0$ with $k'\to i\kappa$.
+= 0.0238 | T for 0.5 nm | 0.03
+> $T^{-1} = 1+\dfrac{V_0^2}{4E(V_0-E)}\sinh^2\kappa d$, $\ \kappa = \sqrt{2m(V_0-E)}/\hbar$ :: from the four matching conditions.
+> $\kappa d\gg1$: $T\approx16\dfrac E{V_0}\left(1-\dfrac E{V_0}\right)e^{-2\kappa d}$ :: $\sinh^2\to e^{2\kappa d}/4$.
+> $\kappa = 5.12\ \mathrm{nm}^{-1}$ :: for 1 eV below the top.
+> $E = V_0/2$: $T = 1/\cosh^2\kappa d$ :: the formula becomes very simple.
+> $T(0.5) = 0.0236$, $\ T(1) = 1.42\times10^{-4}$ :: half a nanometre more costs a factor of 170. This sensitivity makes the tunnelling microscope possible.
+~ k=np.sqrt(2*me*e)/hbar; near(k,5.123e9,1e-3); near(1/np.cosh(k*.5e-9)**2,.0236,.01); near(1/np.cosh(k*1e-9)**2,1.42e-4,.01)
+@ The noble gas that lets electrons pass | 1 | griffiths 2, bransden 4, landau 3
+A particle with energy $E$ flies over a well of depth $V_0$ and width $d$. For which energies is the transmission 1? Interpret the condition. Which depth would make 0.7 eV electrons pass freely through a well of 0.2 nm width?
+? Look for the zeros of the reflection: the inside wave must fit.
+= 8.70 | V₀ in eV for the lowest resonance | 0.02
+> $T^{-1} = 1+\dfrac{V_0^2}{4E(E+V_0)}\sin^2k'd$, $\ k' = \sqrt{2m(E+V_0)}/\hbar$ :: matching as for the wall.
+> $k'd = n\pi\Rightarrow T = 1$ :: a whole number of half waves fits in: reflections from both edges cancel, as in an antireflection coating.
+> $E_n+V_0 = \dfrac{n^2\pi^2\hbar^2}{2md^2}$ :: the levels of an infinite box, measured from the bottom.
+> $\dfrac{\pi^2\hbar^2}{2md^2} = 9.40$ eV :: for 0.2 nm and $n = 1$.
+> $V_0 = 9.40-0.7 = 8.7$ eV :: argon and xenon show such a minimum near 0.7 eV: the Ramsauer–Townsend effect.
+~ near((np.pi*hbar/2e-10)**2/2/me/e-.7,8.70,.005)
+@ A wall on one side | 2 | griffiths 2, landau 3, zettili 4
+$V = \infty$ for $x<0$, $-V_0$ for $0<x<a$, 0 beyond. What's the smallest depth for which a bound state exists? Use this for the deuteron: which depth belongs to a range of 2.0 fm (reduced mass 469.5 MeV/c²) if the state is just bound, and which if the binding energy is 2.22 MeV?
+? The states are the odd ones of the symmetric well.
+= 36.7 | depth in MeV for 2.22 MeV | 0.03
+> $\psi(0) = 0$: $\psi = \sin kx$ inside :: the wall forces a node.
+> $-k\cot ka = \kappa$ :: matching at $a$.
+> Threshold $\kappa = 0$: $ka = \pi/2\Rightarrow V_0a^2 = \dfrac{\pi^2\hbar^2}{8\mu}$ :: with less, nothing is bound. A symmetric well in one dimension always binds; this one, like a sphere in three dimensions, doesn't.
+> $V_0 = \dfrac{\pi^2(197.3)^2}{8\cdot469.5\cdot4} = 25.6$ MeV :: just bound.
+> $\kappa = \sqrt{2\mu B}/\hbar = 0.2314\ \mathrm{fm}^{-1}$, solve $k\cot ka = -\kappa$: $k = 0.911\ \mathrm{fm}^{-1}$ :: with the real binding energy.
+> $V_0 = \hbar^2k^2/2\mu+B = 34.4+2.2 = 36.6$ MeV :: the deuteron is bound only just. Most of the time neutron and proton are outside the range of the force.
+~ mu=469.5; hc=197.327; ka=np.sqrt(2*mu*2.2246)/hc; k=brentq(lambda k:k/np.tan(2*k)+ka,.8,1.5); near(k,.911,2e-3); near((hc*k)**2/2/mu+2.2246,36.6,5e-3); near((np.pi*hc)**2/8/mu/4,25.6,5e-3)
+@ No bound state below the bottom | 1 | griffiths 2, landau 3, messiah 3, shankar 5
+Prove for one dimension: (a) every energy is larger than the minimum of $V$; (b) bound levels aren't degenerate; (c) bound wave functions can be chosen real; (d) for an even potential they are even or odd.
+? For (b) take two solutions and look at $\psi_1\psi_2'-\psi_2\psi_1'$.
+> (a) $\langle H\rangle = \dfrac{\hbar^2}{2m}\int|\psi'|^2dx+\int V|\psi|^2dx>V_{\min}$ :: the kinetic energy can't be zero for a normalisable function.
+> (b) $(\psi_1\psi_2'-\psi_2\psi_1')' = \psi_1\psi_2''-\psi_2\psi_1'' = 0$ :: both have the same $E$.
+> The expression is constant, and zero at infinity $\Rightarrow\psi_1'/\psi_1 = \psi_2'/\psi_2$ :: so $\psi_1\propto\psi_2$.
+> (c) $\psi^*$ solves the same equation :: by (b) $\psi^* = c\psi$; choose the phase so that $c = 1$.
+> (d) $\psi(-x)$ solves the same equation, so $\psi(-x) = c\psi(x)$ with $c^2 = 1$ :: apply twice. In three dimensions (b) fails, and with it (d).

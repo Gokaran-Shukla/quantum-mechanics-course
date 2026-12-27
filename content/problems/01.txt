@@ -1,0 +1,50 @@
+@ How many photons enter your eye? | 1 | griffiths 1, zettili 1, bransden 1
+A 5 W green lamp ($\lambda = 550$ nm) radiates equally in all directions. Your pupil has a diameter of 6 mm. From what distance $R$ do you still receive 100 photons per second?
+? Count the photons that the lamp emits per second. Then ask what fraction of a sphere of radius R your pupil covers.
+= 5.58e5 | R in metres | 0.02
+> $E_\gamma = hc/\lambda = 3.61\times10^{-19}$ J :: the energy of one photon.
+> $\dot N = P/E_\gamma = 1.38\times10^{19}\ \mathrm{s}^{-1}$ :: photons emitted per second.
+> $\dot n = \dot N\,\dfrac{\pi r^2}{4\pi R^2} = \dot N\,\dfrac{r^2}{4R^2}$ :: the pupil (radius $r = 3$ mm) covers this fraction of the sphere.
+> $R = \dfrac r2\sqrt{\dot N/\dot n} = 1.5\times10^{-3}\sqrt{1.38\times10^{17}}\ \mathrm m = 5.6\times10^{5}$ m :: solve for $R$ and insert $\dot n = 100\ \mathrm s^{-1}$.
+> $R\approx 560$ km :: in empty space such a lamp could be seen from orbit. The graininess of light is hidden by huge numbers.
+~ N=5/(h*c/550e-9); near(1.5e-3*np.sqrt(N/100), 5.58e5, 0.01)
+@ The stopping voltage | 1 | messiah 1, bransden 1, zettili 1, cohen 1
+Light of 300 nm on a metal gives a stopping voltage of 1.85 V, light of 400 nm one of 0.82 V. Determine Planck's constant and the work function $W$ from these two numbers.
+? Einstein's equation $eV = hc/\lambda-W$ is a straight line in $1/\lambda$. Two points fix it.
+= 2.27 | W in eV | 0.03
+> $eV_1-eV_2 = hc\,(1/\lambda_1-1/\lambda_2)$ :: subtract the two equations: the work function drops out.
+> $h = \dfrac{e\,(1.03\ \mathrm V)}{c\,(8.33\times10^5\ \mathrm m^{-1})} = 6.6\times10^{-34}$ J s :: since $1/300\,\mathrm{nm}-1/400\,\mathrm{nm} = 8.33\times10^5\ \mathrm m^{-1}$.
+> $hc = 1.236\times10^{-6}$ eV m :: the same number in handy units.
+> $W = hc/\lambda_1-eV_1 = 4.12-1.85 = 2.27$ eV :: insert the first point. This is close to sodium or potassium.
+> :: The slope is the same for all metals. That was Millikan's test of Einstein's idea in 1916.
+~ hc=1.03/(1/300e-9-1/400e-9); near(hc/300e-9-1.85, 2.27, 0.01); near(hc*e/c, 6.6e-34, 0.01)
+@ Compton's shift from two conservation laws | 2 | cohen 1, messiah 1, weinberg 1
+A photon with wavelength $\lambda$ hits a free electron at rest and leaves under the angle $\theta$. Derive the change of its wavelength. How large is it for 90°?
+? Write the four-momentum of the electron after the collision and square it: the unknown momentum disappears.
+= 2.426e-12 | Δλ in metres for 90° | 0.01
+> $p+k = p'+k'$ :: conservation of four-momentum ($k$: photon, $p$: electron).
+> $p' = p+(k-k')$, squared: $m^2c^2 = m^2c^2+2p\cdot(k-k')-2k\cdot k'$ :: use $p'^2 = p^2 = m^2c^2$ and $k^2 = k'^2 = 0$.
+> $p\cdot(k-k') = m(E-E')$, $\ k\cdot k' = \dfrac{EE'}{c^2}(1-\cos\theta)$ :: the electron is at rest, $p = (mc,0)$.
+> $m(E-E') = \dfrac{EE'}{c^2}(1-\cos\theta)$ :: insert.
+> $\dfrac1{E'}-\dfrac1E = \dfrac{1-\cos\theta}{mc^2}$ :: divide by $mEE'$.
+> $\Delta\lambda = \dfrac{h}{mc}(1-\cos\theta)$ :: with $E = hc/\lambda$. For 90° this is the Compton wavelength, 2.43 pm, whatever the colour.
+~ near(h/(me*c),2.426e-12,1e-3); l=1e-11; E=h*c/l; E2=1/(1/E+1/(me*c**2)); near(h*c/E2-l, h/(me*c),1e-6); pe=np.hypot(E,E2)/c; near(E+me*c**2, E2+np.sqrt((pe*c)**2+(me*c**2)**2),1e-9)
+@ Do buckyballs diffract? | 1 | griffiths 1, feynman 1, bransden 1
+C₆₀ molecules (720 atomic mass units) fly at 200 m/s through a grating with a period of 100 nm. What is their de Broglie wavelength, and how far is the first maximum from the centre on a screen 1.2 m away?
+? $\lambda = h/mv$, and the angle of the first maximum is $\lambda/d$.
+= 3.32e-5 | distance in metres | 0.03
+> $m = 720\times1.66\times10^{-27}$ kg $= 1.196\times10^{-24}$ kg :: the mass.
+> $\lambda = h/(mv) = 2.77\times10^{-12}$ m :: 2.8 pm, 400 times smaller than the molecule itself.
+> $\theta = \lambda/d = 2.8\times10^{-5}$ :: first order of the grating.
+> $x = L\theta = 33\ \mu\mathrm{m}$ :: small, but measurable. The experiment was done in Vienna in 1999.
+~ near(h/(720*1.66054e-27*200)/100e-9*1.2,3.32e-5,0.01)
+@ When does a gas become a quantum gas? | 2 | griffiths 1, shankar 3
+A particle behaves classically as long as its wavelength is smaller than the distance $d$ to its neighbours. Take the typical kinetic energy $\frac32k_BT$. Show that quantum effects matter below $T_c\sim h^2/(3mk_Bd^2)$. Evaluate this for conduction electrons in sodium ($d = 0.3$ nm) and for helium gas at atmospheric pressure.
+? $\lambda = h/\sqrt{2mE}$. For the ideal gas, $d^3 = k_BT/P$.
+= 1.3e5 | T for the electrons in kelvin | 0.05
+> $\lambda = \dfrac{h}{\sqrt{2m\cdot\frac32k_BT}} = \dfrac{h}{\sqrt{3mk_BT}}$ :: de Broglie, with the thermal energy.
+> $\lambda>d\ \Rightarrow\ T<\dfrac{h^2}{3mk_Bd^2}$ :: the condition for quantum behaviour.
+> Electrons: $T_c = 1.3\times10^5$ K :: far above the melting point. Electrons in a metal are always quantum mechanical; the nuclei, about 40 000 times heavier, need only 3 K.
+> Helium: $d^2 = (k_BT/P)^{2/3}$, so $T^{5/3} = \dfrac{h^2P^{2/3}}{3mk_B^{5/3}}$ :: insert the distance in a gas.
+> $T_c\approx 2.8$ K :: helium at normal pressure becomes a quantum system only near its boiling point.
+~ near(h**2/(3*me*kB*(3e-10)**2),1.3e5,0.02); mHe=4*1.66054e-27; near((h**2*101325**(2/3)/(3*mHe*kB**(5/3)))**0.6,2.8,0.05)

@@ -1,0 +1,57 @@
+@ A bump in the box | 1 | griffiths 7, landau 6, zettili 9, cohen 11
+A box of width $a$ gets a small step $V_0$ in its left half. Calculate the energies in first order, and the first-order change of the ground state (the largest term).
+? Symmetry gives the first answer without an integral.
+> $E_n^{(1)} = V_0\int_0^{a/2}|\psi_n|^2dx = \dfrac{V_0}2$ :: half the probability is on each side, for all $n$.
+> $c_k = \dfrac{\bra kV\ket1}{E_1-E_k}$ :: mixing.
+> $\bra2V\ket1 = \dfrac{2V_0}a\int_0^{a/2}\sin\dfrac{2\pi x}a\sin\dfrac{\pi x}adx = \dfrac{4V_0}{3\pi}$ :: elementary.
+> $c_2 = -\dfrac{4V_0}{3\pi\cdot3E_1} = -0.141\,V_0/E_1$ :: the electron moves to the lower half.
+> $E_1^{(2)}\approx-\dfrac{(4V_0/3\pi)^2}{3E_1} = -0.060\,V_0^2/E_1$ :: always negative for the ground state. (All the terms together give $-0.0625$.)
+~ near(2*quad(lambda x:np.sin(2*np.pi*x)*np.sin(np.pi*x),0,.5)[0],4/3/np.pi); N=30; E1=np.pi**2/2; V=.2; M=np.array([[2*quad(lambda x:np.sin(i*np.pi*x)*np.sin(j*np.pi*x),0,.5,limit=200)[0] for i in range(1,N)] for j in range(1,N)]); w=np.linalg.eigvalsh(np.diag([E1*n*n for n in range(1,N)])+V*M)[0]; near((w-E1-V/2)/(V*V/E1),-.0625,.01)
+@ An oscillator with x⁴ | 2 | griffiths 7, sakurai 5, landau 6, messiah 16, merzbacher 8
+$H = p^2/2+x^2/2+gx^4$ ($\hbar = m = \omega = 1$). Calculate the ground state to second order in $g$. Why does the series diverge?
+? $\langle x^4\rangle = \frac34$, $\bra2x^4\ket0 = \frac{3}{\sqrt2}$, $\bra4x^4\ket0 = \sqrt{\frac32}$.
+= -2.625 | coefficient of g² | 0.002
+> $E^{(1)} = \frac34g$ :: from Module 7: $\frac14(6n^2+6n+3)$.
+> $E^{(2)} = -g^2\left(\dfrac{|\bra2x^4\ket0|^2}2+\dfrac{|\bra4x^4\ket0|^2}4\right)$ :: only $n = 2$ and 4 are reached.
+> $= -g^2\left(\frac94+\frac38\right) = -\frac{21}8g^2$ :: insert.
+> $E = \frac12+\frac34g-\frac{21}8g^2+\dots$ :: at $g = 0.1$: 0.549 instead of 0.5591.
+> :: For $g<0$ the potential falls to $-\infty$, however small $|g|$ is, and there's no ground state. A convergent series would work on both sides of 0. So the radius of convergence is zero. The first terms are useful all the same.
+~ N=60; a=np.diag(np.sqrt(np.arange(1,N)),1); X=(a+a.T)/2**.5; X4=np.linalg.matrix_power(X,4); near([X4[2,0],X4[4,0]],[3/2**.5,1.5**.5]); f=lambda g:np.linalg.eigvalsh(np.diag(np.arange(N)+.5)+g*X4)[0]; near((f(1e-3)-2*f(0)+f(-1e-3))/2e-6,-2.625,1e-2); near(f(.1),.5591,1e-3)
+@ Degenerate: a particle in a square | 2 | griffiths 7, sakurai 5, shankar 17, zettili 9
+In a square box ($a\times a$) there's a weak disturbance $W = \lambda\,xy$ (origin in a corner). Find the splitting of the first excited level.
+? Two states: (1,2) and (2,1). Diagonalise W in this space.
+= 0.0649 | splitting in units of λa² | 0.01
+> $\bra{12}W\ket{12} = \lambda\langle x\rangle_1\langle y\rangle_2 = \lambda\dfrac{a^2}4$, the same for $\ket{21}$ :: the mean is $a/2$ in every state.
+> $\bra{12}W\ket{21} = \lambda\bra1x\ket2\bra2y\ket1 = \lambda\left(\dfrac{16a}{9\pi^2}\right)^2$ :: from Module 8.
+> $\begin{pmatrix}\frac14&w\\w&\frac14\end{pmatrix}\lambda a^2$, $\ w = 0.03245$ :: the matrix.
+> $E^{(1)} = \lambda a^2\left(\frac14\pm0.0324\right)$ :: eigenvalues; splitting $0.0649\lambda a^2$.
+> $\frac1{\sqrt2}(\ket{12}\pm\ket{21})$ :: the right states are even or odd under the exchange of $x$ and $y$. Symmetry would have told us.
+~ near(2*(16/9/np.pi**2)**2,.0649,2e-3)
+@ Stark effect: linear and quadratic | 2 | griffiths 7, landau 10, sakurai 5, merzbacher 18, cohen 12, dirac 7
+Hydrogen in an electric field: $W = eFz$. Show that the ground state has no linear effect, while $n = 2$ splits into three levels. Calculate them.
+? $\bra{200}z\ket{210} = -3a$. Everything else vanishes by symmetry.
+= 6 | total splitting of n = 2 in units of eFa | 0.001
+> $\bra{100}z\ket{100} = 0$ :: parity. The first effect is quadratic: $-\frac12\alpha F^2$, $\alpha = \frac92\cdot4\pi\epsilon_0a^3$.
+> $n = 2$: $W$ connects only $\ket{200}$ and $\ket{210}$ :: parity changes, $m$ is conserved.
+> $\bra{200}z\ket{210} = -3a$ :: integral over $r^4(2-r)e^{-r}$.
+> $E^{(1)} = 0,\,0,\,\pm3eFa$ :: a $2\times2$ matrix.
+> $\frac1{\sqrt2}(\ket{200}\mp\ket{210})$ :: these states have a permanent dipole moment $3ea$. It's possible because $2s$ and $2p$ are degenerate, and so parity isn't fixed.
+~ near(quad(lambda r:(1/2**.5*(1-r/2)*np.exp(-r/2))*(1/24**.5*r*np.exp(-r/2))*r**3,0,80)[0]/3**.5,-3)
+@ An effective Hamiltonian | 2 | landau 6, cohen 11, sakurai 5, messiah 16
+Two states $\ket1,\ket2$ with the energy 0 aren't coupled directly, but both are coupled to $\ket3$ at the high energy $\Delta$ with the amplitude $g$. Find the effective coupling in the low-energy space. Compare with the exact result.
+? Sum over the virtual state: $H_{\text{eff}} = -\sum\frac{\ket iV_{i3}V_{3j}\bra j}{\Delta}$.
+> $H_{\text{eff}} = -\dfrac{g^2}\Delta\begin{pmatrix}1&1\\1&1\end{pmatrix}$ :: second order, with the virtual state between.
+> Eigenvalues: $-\dfrac{2g^2}\Delta$ and $0$ :: symmetric and antisymmetric.
+> Exact: the antisymmetric state doesn't couple: 0. The symmetric one couples with $\sqrt2g$: $E = \frac\Delta2-\sqrt{\frac{\Delta^2}4+2g^2}$ :: a $2\times2$ problem.
+> $\approx-\dfrac{2g^2}\Delta+\dfrac{4g^4}{\Delta^3}$ :: agreement up to the order $g^4/\Delta^3$.
+> :: Superexchange in magnetic oxides ($J = 4t^2/U$) and Raman transitions in atoms work in this way.
+~ g,D=.05,1.; w=np.linalg.eigvalsh([[0,0,g],[0,0,g],[g,g,D]]); near(w[0],-2*g*g/D+4*g**4/D**3,1e-3)
+@ Van der Waals | 3 | griffiths 7, landau 11, sakurai 5, merzbacher 18, cohen 11
+Two atoms at the large distance $R$ are oscillators with charge $e$: $W = -\dfrac{2e^2x_1x_2}{4\pi\epsilon_0R^3}$. Calculate the interaction in second order and exactly.
+? Exactly: normal modes $x_1\pm x_2$.
+> First order: $\langle x_1\rangle\langle x_2\rangle = 0$ :: neutral atoms without a dipole.
+> $E^{(2)} = -\dfrac{|\bra{11}W\ket{00}|^2}{2\hbar\omega}$ :: only both together can be excited.
+> $= -\dfrac1{2\hbar\omega}\left(\dfrac{2e^2}{4\pi\epsilon_0R^3}\right)^2\left(\dfrac\hbar{2m\omega}\right)^2 = -\dfrac{\hbar}{8m^2\omega^3}\left(\dfrac{e^2}{2\pi\epsilon_0}\right)^2\dfrac1{R^6}$ :: insert $\bra1x\ket0$.
+> Exact: $\omega_\pm = \sqrt{\omega^2\mp\dfrac{2e^2}{4\pi\epsilon_0mR^3}}$, $\ E = \frac\hbar2(\omega_++\omega_-)-\hbar\omega$ :: expand: the same.
+> :: Attraction $\propto-1/R^6$ between any two neutral atoms: their zero-point motions fall into step.
+~ k=.02; near((np.sqrt(1-k)+np.sqrt(1+k))/2-1,-k*k/8,1e-3)

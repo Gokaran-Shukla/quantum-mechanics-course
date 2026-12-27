@@ -1,0 +1,36 @@
+@ How accurate is a grid? | 1 | griffiths 2, mahan 2, bransden 4, shankar 5
+Show that $\frac{\psi(x+h)-2\psi(x)+\psi(x-h)}{h^2}$ has an error of the order h². What are the exact energies of the discretised box with N inner points? How many points are needed for a relative error of 10⁻⁴ in the 5th level?
+? Insert sin(kx).
+= 453 | N + 1 | 0.02
+> Taylor: $\psi''+\dfrac{h^2}{12}\psi''''+\dots$ :: the odd terms cancel.
+> $\sin k(x+h)+\sin k(x-h)-2\sin kx = -4\sin^2\dfrac{kh}2\sin kx$ :: the sine is still an exact solution.
+> $E_n = \dfrac{\hbar^2}{2m}\dfrac{4}{h^2}\sin^2\dfrac{n\pi h}{2a}$ :: $h = a/(N+1)$.
+> Relative error $\approx-\dfrac{(n\pi)^2}{12(N+1)^2}$ :: too low, and growing with $n^2$.
+> $N+1 = \dfrac{n\pi}{\sqrt{12\cdot10^{-4}}} = 453$ :: for n = 5.
+~ N=452; near(1-4*(N+1)**2*np.sin(5*np.pi/2/(N+1))**2/(5*np.pi)**2,1e-4,.02)
+@ A stable step in time | 2 | sakurai 2, ballentine 3, griffiths 11, shankar 4
+Compare three steps for $i\hbar\dot\psi = H\psi$: $1-iH\Delta t/\hbar$, $\dfrac{1-iH\Delta t/2\hbar}{1+iH\Delta t/2\hbar}$ and $e^{-iV\Delta t/2\hbar}e^{-iT\Delta t/\hbar}e^{-iV\Delta t/2\hbar}$. Which conserve the norm? What are the errors?
+? Look at the factor for an eigenstate with energy E.
+> Euler: $|1-iE\Delta t/\hbar|^2 = 1+(E\Delta t/\hbar)^2>1$ :: the norm explodes.
+> Crank–Nicolson: $|1-ix|/|1+ix| = 1$ :: unitary for every step; the phase error is $\frac{(E\Delta t/\hbar)^3}{12}$ per step.
+> Split step: product of unitary factors :: unitary; the error comes from $[T,V]$, also $\Delta t^3$ per step.
+> :: Unitary doesn't mean accurate: if $E\Delta t/\hbar>1$ the high energies get wrong phases. Rule: $\Delta t<\hbar/E_{\max}$.
+~ near(abs((1-.35j)/(1+.35j)),1); x=.2; near(np.angle((1-.5j*x)/(1+.5j*x))+x,x**3/12,.02)
+@ Counting the size of a problem | 1 | sakurai 7, cohen 15, mahan 9, bransden 10
+How large is the Hilbert space of (a) 40 spins ½, (b) the same with $S_z = 0$, (c) 10 electrons in 20 orbitals (with spin)? How much memory needs one state vector?
+? 16 bytes per complex number.
+= 1.1e12 | dimension in (a) | 0.02
+> (a) $2^{40} = 1.1\times10^{12}$: 17.6 TB :: a large supercomputer.
+> (b) $\binom{40}{20} = 1.38\times10^{11}$: 2.2 TB :: symmetries help by a factor.
+> (c) $\binom{40}{10} = 8.5\times10^8$; with 5 ↑ and 5 ↓: $\binom{20}5^2 = 2.4\times10^8$: 3.8 GB :: possible on a laptop.
+> :: Each additional spin doubles the memory. That's why one uses matrix product states, Monte Carlo and density functionals, and why Feynman proposed quantum computers.
+~ near(comb(40,20),1.378e11,.001); near(comb(20,5)**2*16/1e9,3.85,.003); near(comb(40,10),8.477e8,.001)
+@ A variational machine | 2 | griffiths 8, messiah 18, mahan 6, landau 6
+A wave function is expanded in functions that aren't orthogonal. Derive $H\vec c = ES\vec c$. Show that the lowest eigenvalue can only fall when the basis grows. Use the basis $e^{-\alpha_ir^2}$ for hydrogen with $\alpha = 0.151374, 0.681277, 4.50038$.
+? Minimise $\vec c^\dagger H\vec c/\vec c^\dagger S\vec c$. For s Gaussians $S = (\pi/p)^{3/2}$, $T = 3\frac{ab}pS$, $V = -\frac{2\pi}p$, p = a + b.
+= -0.4970 | energy in hartree | 0.001
+> $\delta\left[\vec c^\dagger H\vec c-E(\vec c^\dagger S\vec c-1)\right] = 0$ :: E as a Lagrange multiplier.
+> $H\vec c = ES\vec c$ :: the generalised eigenvalue problem of quantum chemistry.
+> A larger basis contains the smaller one: the minimum is taken over more functions :: so it can't rise. (MacDonald: this holds for each excited level too.)
+> $E = -0.4970$ hartree :: with only three Gaussians, 0.6 % too high. The cusp at the nucleus is still missing.
+~ al=np.array([.151374,.681277,4.50038]); p=al[:,None]+al; q=np.outer(al,al); S=(np.pi/p)**1.5; H=3*q/p*S-2*np.pi/p; near(eigh(H,S)[0][0],-.4970,1e-3)

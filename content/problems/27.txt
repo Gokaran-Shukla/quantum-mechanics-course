@@ -1,0 +1,35 @@
+@ Drude's numbers | 1 | ashcroft 1, ashcroft 2, mahan 9
+Copper has a resistivity of $1.68\times10^{-8}\ \Omega\,\mathrm m$ and $n = 8.47\times10^{28}\ \mathrm m^{-3}$. Calculate the relaxation time, the mean free path with the thermal velocity of a classical gas and with the Fermi velocity, and the drift velocity in a wire with 1 A/mm².
+? $\sigma = ne^2\tau/m$.
+= 2.49e-14 | relaxation time in seconds | 0.01
+> $\tau = \dfrac m{ne^2\rho} = 2.5\times10^{-14}$ s :: from the resistivity.
+> $\ell = v\tau$: classical ($1.2\times10^5$ m/s): 3 nm; Fermi ($1.57\times10^6$ m/s): 39 nm :: more than a hundred atoms: electrons don't collide with ions at all. Bloch's theorem explains why.
+> $v_d = \dfrac j{ne} = 7.4\times10^{-5}$ m/s :: slower than a snail; the field, not the electron, is quick.
+~ t=me/8.47e28/e**2/1.68e-8; near(t,2.49e-14,.003); near(1.57e6*t*1e9,39.2,.01); near(1e6/8.47e28/e,7.37e-5,.002)
+@ Only the edge counts | 1 | ashcroft 2, griffiths 5, landau 9, bransden 14
+Estimate the electronic specific heat of a metal from the Fermi distribution, and compare with the exact result $\frac{\pi^2}2nk_B\frac T{T_F}$. When does it win over the lattice, $\frac{12\pi^4}5n_ik_B(T/\Theta)^3$, in copper ($T_F = 81\,600$ K, $\Theta = 343$ K, one electron per atom)?
+? Only a fraction T/T_F of the electrons can take up energy.
+= 3.2 | temperature in kelvin | 0.03
+> Fraction $\sim T/T_F$, each gets $\sim k_BT$: $\ u\sim nk_BT^2/T_F$ :: the others find no free state.
+> $c\sim2nk_BT/T_F$ :: the right form; exact factor 4.93. At room temperature 1 % of the classical value: Drude's riddle is solved.
+> $\dfrac{\pi^2}2\dfrac T{T_F} = \dfrac{12\pi^4}5\dfrac{T^3}{\Theta^3}$ :: set equal.
+> $T = \sqrt{\dfrac{5\Theta^3}{24\pi^2T_F}} = 3.2$ K :: only at helium temperatures one sees the electrons.
+~ near(np.sqrt(5*343**3/24/np.pi**2/81600),3.23,.005)
+@ Screening | 2 | ashcroft 17, mahan 9, landau 10
+A charge Q is put into an electron gas. Show with Thomas and Fermi's idea that its potential becomes $\frac Q{4\pi\epsilon_0r}e^{-r/\lambda}$, and calculate λ for copper.
+? The density adjusts: $\delta n = -\,g(E_F)\,(-e\phi)$.
+= 0.0553 | λ in nm | 0.02
+> $\delta n = g(E_F)\,e\phi$, $\ g(E_F) = \dfrac{3n}{2E_F}$ :: the electrochemical potential is constant.
+> $\nabla^2\phi = \dfrac{e\,\delta n}{\epsilon_0} = \dfrac\phi{\lambda^2}$ :: Poisson.
+> $\dfrac1{\lambda^2} = \dfrac{3ne^2}{2\epsilon_0E_F}$ :: definition.
+> $\phi = \dfrac Q{4\pi\epsilon_0r}e^{-r/\lambda}$, $\lambda = 0.055$ nm :: less than an atom's radius! That's why electrons in a metal behave nearly as if they didn't repel each other.
+~ near(np.sqrt(2*eps0*7.03*e/3/8.47e28/e**2)*1e9,.0553,.003)
+@ Shine and transparency | 1 | ashcroft 1, feynman 21, mahan 9
+Derive $\epsilon(\omega) = 1-\omega_p^2/\omega^2$ for free electrons. From which wavelength on is sodium ($n = 2.65\times10^{28}\ \mathrm m^{-3}$) transparent?
+? $m\ddot x = -eE$.
+= 205 | wavelength in nm | 0.01
+> $x = \dfrac{eE}{m\omega^2}$, $\ P = -nex = -\dfrac{ne^2}{m\omega^2}E$ :: polarisation.
+> $\epsilon = 1+\dfrac P{\epsilon_0E} = 1-\dfrac{\omega_p^2}{\omega^2}$, $\ \omega_p^2 = \dfrac{ne^2}{\epsilon_0m}$ :: result.
+> $\omega<\omega_p$: $\epsilon<0$ :: the wave can't enter: total reflection: metals shine.
+> $\lambda_p = 2\pi c/\omega_p = 205$ nm :: ultraviolet light passes through (measured 210 nm).
+~ near(2*np.pi*c/np.sqrt(2.65e28*e*e/eps0/me)*1e9,205.1,.002)

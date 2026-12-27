@@ -1,0 +1,64 @@
+@ Ladder operators do all the work | 1 | griffiths 2, sakurai 2, dirac 6, landau 3, zettili 4
+Calculate $\langle x\rangle,\langle p\rangle,\langle x^2\rangle,\langle p^2\rangle$ and $\Delta x\Delta p$ in the state $\ket n$, and $\bra{n}x^4\ket n$.
+? $x = \sqrt{\hbar/2m\omega}\,(a+a^\dagger)$. For x⁴ calculate the length of $x^2\ket n$.
+> $\langle x\rangle = \langle p\rangle = 0$ :: $a$ and $a^\dagger$ change $n$.
+> $\langle x^2\rangle = \dfrac\hbar{2m\omega}\bra naa^\dagger+a^\dagger a\ket n = \dfrac\hbar{2m\omega}(2n+1)$ :: only these two terms return to $n$.
+> $\langle p^2\rangle = \dfrac{m\hbar\omega}2(2n+1)$ :: in the same way.
+> $\Delta x\Delta p = \hbar(n+\frac12)$ :: the ground state has the minimum.
+> $(a+a^\dagger)^2\ket n = \sqrt{n(n-1)}\ket{n-2}+(2n+1)\ket n+\sqrt{(n+1)(n+2)}\ket{n+2}$ :: apply twice.
+> $\langle x^4\rangle = \left(\dfrac\hbar{2m\omega}\right)^2\left[n(n-1)+(2n+1)^2+(n+1)(n+2)\right] = \left(\dfrac\hbar{2m\omega}\right)^2(6n^2+6n+3)$ :: the squared length.
+~ N=40; a=np.diag(np.sqrt(np.arange(1,N)),1); X=a+a.T; X4=np.linalg.matrix_power(X,4); near([X4[n,n] for n in range(6)],[6*n*n+6*n+3 for n in range(6)])
+@ Outside the classical region | 1 | griffiths 2, zettili 4, mahan 2
+What's the probability of finding a particle in the ground state of the oscillator beyond the classical turning points?
+? The turning point is where $\frac12m\omega^2x^2 = \frac12\hbar\omega$.
+= 0.1573 | probability | 0.002
+> $x_0 = \sqrt{\hbar/m\omega}$ :: the turning point; in the unit $\xi = x/x_0$ it's 1.
+> $|\psi_0|^2 = \dfrac1{\sqrt\pi}e^{-\xi^2}$ :: the Gaussian.
+> $P = \dfrac2{\sqrt\pi}\int_1^\infty e^{-\xi^2}d\xi = \mathrm{erfc}(1) = 0.157$ :: 16 % of the time in a place where the kinetic energy would be negative.
+> :: No contradiction: to locate the particle there, one must give it more energy than what's missing.
+~ from scipy.special import erfc; near(erfc(1),.1573,1e-3)
+@ Half an oscillator | 1 | griffiths 2, landau 3, bransden 4
+$V = \frac12m\omega^2x^2$ for $x>0$ and infinite for $x<0$. What are the energies and the normalised ground state?
+? The equation for x > 0 is the same. Only the boundary condition is new.
+= 1.5 | ground state in ħω | 0.001
+> $\psi(0) = 0$ :: the wall.
+> Of the functions of the full oscillator the odd ones satisfy this :: and no others are normalisable.
+> $E = \hbar\omega\left(2k+\frac32\right)$, $k = 0,1,2,\dots$ :: $n = 1,3,5,\dots$
+> $\psi = \sqrt2\,\psi_1(x)$ for $x>0$ :: the factor $\sqrt2$ since only half the space is left.
+@ The kicked oscillator | 2 | sakurai 2, landau 6, cohen 5, merzbacher 14
+An oscillator in its ground state gets a sudden kick with the momentum $p_0$. Calculate the probability of finding it in level $n$ afterwards.
+? The kick multiplies ψ by $e^{ip_0x/\hbar}$. That's a displacement operator.
+> $\ket{\psi} = e^{ip_0x/\hbar}\ket0 = e^{\alpha(a+a^\dagger)}\ket0$, $\ \alpha = \dfrac{ip_0}{\sqrt{2m\hbar\omega}}$ :: with $x = \sqrt{\hbar/2m\omega}(a+a^\dagger)$.
+> $e^{\alpha a^\dagger-\alpha^*a} = e^{-|\alpha|^2/2}e^{\alpha a^\dagger}e^{-\alpha^*a}$ :: $\alpha$ is imaginary, so $-\alpha^* = \alpha$; Baker–Hausdorff.
+> $\ket\psi = e^{-|\alpha|^2/2}\sum_n\dfrac{\alpha^n}{\sqrt{n!}}\ket n$ :: $a\ket0 = 0$: a coherent state.
+> $P_n = e^{-\bar n}\dfrac{\bar n^n}{n!}$, $\ \bar n = \dfrac{p_0^2/2m}{\hbar\omega}$ :: a Poisson distribution. Its mean is the classical energy of the kick in units of $\hbar\omega$.
+> $P_0 = e^{-\bar n}$ :: the probability that *nothing* happens. In crystals this is the Mössbauer effect: a γ ray leaves the nucleus and the lattice doesn't shake.
+~ N=80; a=np.diag(np.sqrt(np.arange(1,N)),1); nb=1.7; v=expm(1j*np.sqrt(nb)*(a+a.T))[:,0]; near(abs(v[:5])**2,[np.exp(-nb)*nb**n/factorial(n) for n in range(5)],1e-6)
+@ Displaced by a field | 1 | griffiths 2, landau 6, cohen 5, sakurai 5
+An oscillator with charge $q$ is in a constant electric field: $H = p^2/2m+\frac12m\omega^2x^2-qEx$. Find the exact energies and the mean position. Compare with second-order perturbation theory.
+? Complete the square.
+> $H = \dfrac{p^2}{2m}+\frac12m\omega^2(x-x_E)^2-\dfrac{q^2E^2}{2m\omega^2}$, $\ x_E = \dfrac{qE}{m\omega^2}$ :: complete the square.
+> $E_n = \hbar\omega(n+\frac12)-\dfrac{q^2E^2}{2m\omega^2}$ :: a shifted oscillator: the same spacing, all levels lower.
+> $\langle x\rangle = x_E$ :: polarisability $q^2/m\omega^2$, as in the classical calculation.
+> $E^{(2)} = q^2E^2\dfrac\hbar{2m\omega}\left[\dfrac{n}{\hbar\omega}-\dfrac{n+1}{\hbar\omega}\right] = -\dfrac{q^2E^2}{2m\omega^2}$ :: neighbours $n\mp1$ only. Second order is already exact.
+~ N=60; a=np.diag(np.sqrt(np.arange(1,N)),1); w=np.linalg.eigvalsh(np.diag(np.arange(N)+.5)-.6*(a+a.T)/2**.5); near(w[:4],np.arange(4)+.5-.18,1e-6)
+@ Warm oscillator | 2 | landau 3, feynman 7, sakurai 2, merzbacher 15
+Calculate the mean energy of an oscillator at the temperature $T$, its limits, and $\langle x^2\rangle$. At what temperature is the thermal motion equal to the zero-point motion for a CO molecule ($\hbar\omega = 0.27$ eV)?
+? Sum the geometric series of Boltzmann factors.
+= 2852 | T in kelvin where n̄ = 1/2 | 0.02
+> $Z = \sum_ne^{-\beta\hbar\omega(n+1/2)} = \dfrac1{2\sinh(\beta\hbar\omega/2)}$ :: geometric series.
+> $\langle E\rangle = -\partial_\beta\ln Z = \dfrac{\hbar\omega}2\coth\dfrac{\hbar\omega}{2k_BT} = \hbar\omega\left(\bar n+\frac12\right)$ :: $\bar n = 1/(e^{\beta\hbar\omega}-1)$.
+> $T\to\infty$: $k_BT$; $\ T\to0$: $\hbar\omega/2$ :: equipartition, and zero-point energy.
+> $\langle x^2\rangle = \dfrac{\langle E\rangle}{m\omega^2}$ :: virial theorem: half the energy is potential.
+> $\bar n = \frac12\Rightarrow e^{\beta\hbar\omega} = 3$, $T = \dfrac{\hbar\omega}{k_B\ln3} = 2850$ K :: at room temperature the vibration of CO is frozen. That's why the specific heat of air has no vibrational part.
+~ near(.27*e/kB/np.log(3),2852,.005)
+@ Two coupled oscillators | 2 | griffiths 5, cohen 5, shankar 10, landau 13
+Two equal masses, each with a spring $k$ to its wall, are coupled by a spring $k'$: $V = \frac12k(x_1^2+x_2^2)+\frac12k'(x_1-x_2)^2$. Find the spectrum. How much energy does the coupling add to the ground state for small $k'$?
+? Use the sum and the difference of the coordinates.
+> $X = \dfrac{x_1+x_2}{\sqrt2}$, $\ Y = \dfrac{x_1-x_2}{\sqrt2}$ :: a rotation; the kinetic energy keeps its form.
+> $V = \frac12kX^2+\frac12(k+2k')Y^2$ :: decoupled.
+> $\omega_X = \sqrt{k/m}$, $\ \omega_Y = \sqrt{(k+2k')/m}$ :: two independent oscillators.
+> $E = \hbar\omega_X(n_X+\frac12)+\hbar\omega_Y(n_Y+\frac12)$ :: the spectrum.
+> $\Delta E_0 = \frac\hbar2(\omega_Y-\omega_X)\approx\dfrac{\hbar\omega k'}{2k}$ :: small coupling.
+> :: A crystal is the same with $10^{23}$ coordinates: its normal modes are the phonons. For a coupling $-Cx_1x_2$ without the squares the first order cancels, and $\Delta E\propto-C^2$: van der Waals' attraction.
+~ near(np.linalg.eigvalsh([[1.3,-.3],[-.3,1.3]]),[1,1.6])

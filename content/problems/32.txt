@@ -1,0 +1,46 @@
+@ Curie's law | 1 | ashcroft 31, landau 9, feynman 7, bransden 12, sakurai 3
+N spins ½ with the moment $\mu_B$ are in a field B. Calculate the magnetisation. How strong is the polarisation at 1 T and 300 K, and at 10 T and 1 K? Compare with Pauli's paramagnetism of a metal.
+? Two levels, Boltzmann.
+= 0.00224 | polarisation at 1 T, 300 K | 0.01
+> $M = n\mu_B\tanh\dfrac{\mu_BB}{k_BT}$ :: average of $\pm\mu_B$.
+> Small x: $M = \dfrac{n\mu_B^2B}{k_BT}$ :: Curie.
+> 1 T, 300 K: 0.22 %; 10 T, 1 K: $\tanh6.7 = 0.999997$ :: weak and complete.
+> Metal: only the electrons within $\mu_BB$ of $E_F$ can turn: $M = \frac32\dfrac{n\mu_B^2B}{k_BT_F}$ :: $T$ is replaced by $T_F$: hundreds of times weaker, and independent of temperature.
+~ near(muB/kB/300,.00224,.002)
+@ Mean field of a magnet | 2 | ashcroft 33, landau 9, mahan 9, feynman 7
+$H = -J\sum_{<ij>}\vec S_i\cdot\vec S_j/\hbar^2$ with spin ½ and z neighbours. Calculate the critical temperature in the mean-field approximation, and the behaviour of the magnetisation just below. Why is the result too high?
+? Replace the neighbours by their average.
+> $H_i = -Jz\langle S^z\rangle S_i^z/\hbar^2$ :: field of the neighbours.
+> $m = \tanh\dfrac{zJm}{4k_BT}$, $\ m = 2\langle S^z\rangle/\hbar$ :: self-consistent.
+> Slope at 0: $\dfrac{zJ}{4k_BT} = 1\Rightarrow k_BT_c = \dfrac{zJ}4$ :: a solution $m\neq0$ appears.
+> $m\approx\sqrt{3\left(1-\dfrac T{T_c}\right)}$ :: expand the tanh to third order.
+> :: Fluctuations are neglected: the true $T_c$ is lower, in one and two dimensions zero, and the exponent isn't ½ but about 0.36.
+~ m=brentq(lambda m:m-np.tanh(m/.98),1e-3,1); near(m,np.sqrt(3*.02),.02)
+@ Spin waves | 2 | ashcroft 33, landau 9, mahan 9, feynman 15, dirac 9
+Show that one reversed spin in a ferromagnetic chain (spin ½, coupling J) moves as a wave with $E = J(1-\cos ka)$. What follows for the magnetisation at low temperatures in three dimensions?
+? $\vec S_i\cdot\vec S_j$ exchanges ↑↓ and ↓↑.
+> $\vec S_i\cdot\vec S_j = \dfrac{\hbar^2}2\left(P_{ij}-\frac12\right)$ :: $P_{ij}$ exchanges the spins.
+> $H\ket j = E_0\ket j+\dfrac J2\left(2\ket j-\ket{j+1}-\ket{j-1}\right)$ :: only the two bonds at the reversed spin count.
+> $\ket k = \sum_je^{ikja}\ket j$: $E = J(1-\cos ka)$ :: a magnon: exact!
+> $E\approx\frac12Ja^2k^2$ :: no gap: turning all the spins together costs nothing (Goldstone).
+> $\Delta M\propto\int\dfrac{k^2dk}{e^{E/k_BT}-1}\propto T^{3/2}$ :: Bloch's law; in two dimensions the integral diverges: no order at T > 0.
+~ N=8; X=np.array([[0,1],[1,0]])/2;Y=np.array([[0,-1j],[1j,0]])/2;Z=np.diag([.5,-.5]); op=lambda A,i:np.kron(np.kron(np.eye(2**i),A),np.eye(2**(N-1-i))); H=-sum(op(A,i)@op(A,(i+1)%N) for A in (X,Y,Z) for i in range(N)).real; idx=[2**i for i in range(N)]; near(np.linalg.eigvalsh(H[np.ix_(idx,idx)])+N/4,np.sort(1-np.cos(2*np.pi*np.arange(N)/N)))
+@ Flux and penetration | 1 | ashcroft 34, feynman 21, landau 15, mahan 9
+Explain with $\psi = \sqrt{n_s}e^{i\varphi}$ (pairs with charge −2e, mass 2m) why the flux through a superconducting ring is quantised, and why the field decays inside. Calculate λ for $n_s = 10^{28}$ pairs/m³.
+? $\vec j = \frac{q n_s}{M}(\hbar\nabla\varphi-q\vec A)$.
+= 37.6 | λ in nm | 0.01
+> Deep inside $\vec j = 0$: $\hbar\nabla\varphi = q\vec A$ :: no currents.
+> $\oint$: $2\pi n\hbar = q\Phi\Rightarrow\Phi = n\dfrac h{2e}$ :: φ may change only by multiples of 2π round the ring. The 2e proves the pairs.
+> $\nabla\times\vec j = -\dfrac{q^2n_s}M\vec B$ :: London's equation.
+> $\nabla^2\vec B = \dfrac{\vec B}{\lambda^2}$, $\ \lambda = \sqrt{\dfrac M{\mu_0q^2n_s}}$ :: with Ampère's law: $B = B_0e^{-x/\lambda}$.
+> $\lambda = 37.6$ nm :: with $M = 2m$, $q = 2e$.
+~ near(np.sqrt(2*me/(4e-7*np.pi*4*e*e*1e28))*1e9,37.6,.003)
+@ Josephson | 2 | feynman 21, ashcroft 34, mahan 3, ballentine 11
+Two superconductors are weakly coupled: $i\hbar\dot\psi_1 = U_1\psi_1+K\psi_2$, and vice versa. Derive the two Josephson equations. What frequency belongs to 1 µV?
+? $\psi_j = \sqrt{n_j}e^{i\theta_j}$; separate real and imaginary parts.
+= 483.6 | frequency in MHz | 0.001
+> $\dot n_1 = \dfrac{2K}\hbar\sqrt{n_1n_2}\sin\delta$, $\ \delta = \theta_2-\theta_1$ :: imaginary part.
+> $I = I_c\sin\delta$ :: a current without a voltage.
+> $\dot\delta = \dfrac{U_1-U_2}\hbar = \dfrac{2eV}\hbar$ :: real part for equal densities.
+> Constant V: $\delta = 2eVt/\hbar$: alternating current with $\nu = \dfrac{2e}hV$ :: 483.6 MHz per µV. Since a frequency can be measured to 15 digits, this defines the volt.
+~ near(2*e*1e-6/h/1e6,483.598,1e-5)

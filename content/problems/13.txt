@@ -1,0 +1,57 @@
+@ Averages in the ground state of hydrogen | 1 | griffiths 4, landau 5, zettili 6, cohen 7, shankar 13
+Calculate for $\psi_{100}$: the most probable radius, $\langle r\rangle$, $\langle1/r\rangle$, $\langle p^2\rangle$, and the probability of finding the electron beyond the classical limit.
+? $P(r) = 4r^2e^{-2r/a}/a^3$, and $\int_0^\infty x^ne^{-x}dx = n!$.
+= 0.2381 | probability beyond the classical limit | 0.002
+> $P'(r) = 0\Rightarrow r = a$ :: Bohr's radius is the most probable one.
+> $\langle r\rangle = \dfrac4{a^3}\cdot\dfrac{3!}{(2/a)^4} = \frac32a$ :: the tail pulls the mean outward.
+> $\langle1/r\rangle = \dfrac4{a^3}\cdot\dfrac{1!}{(2/a)^2} = \dfrac1a$ :: so $\langle V\rangle = -27.2$ eV.
+> $\langle p^2\rangle = 2m(E-\langle V\rangle) = \hbar^2/a^2$ :: consistent with the virial theorem.
+> Classical limit: $E = V\Rightarrow r = 2a$ :: beyond this the kinetic energy is negative.
+> $P = \int_2^\infty4x^2e^{-2x}dx = 13e^{-4} = 0.238$ :: nearly a quarter of the time.
+~ near(quad(lambda x:4*x*x*np.exp(-2*x),2,60)[0],13*np.exp(-4))
+@ Any power of r | 2 | griffiths 7, landau 5, messiah 11, shankar 17
+Find $\langle1/r^2\rangle$ and $\langle1/r\rangle$ for all hydrogen states by changing a parameter in $H$.
+? Hellmann and Feynman: $\partial E/\partial\lambda = \langle\partial H/\partial\lambda\rangle$. Use the charge e² and l as parameters.
+> $E = -\dfrac{mk^2}{2\hbar^2(n_r+l+1)^2}$, $k = e^2/4\pi\epsilon_0$ :: $n_r$ is a whole number that doesn't change.
+> $\partial E/\partial k = -\langle1/r\rangle = -\dfrac{mk}{\hbar^2n^2}$ :: so $\langle1/r\rangle = \dfrac1{n^2a}$.
+> $\partial H/\partial l = \dfrac{\hbar^2(2l+1)}{2mr^2}$ :: from the centrifugal term.
+> $\partial E/\partial l = \dfrac{mk^2}{\hbar^2n^3}$ :: treat $l$ as continuous, with $n = n_r+l+1$.
+> $\langle1/r^2\rangle = \dfrac{2m}{\hbar^2(2l+1)}\cdot\dfrac{mk^2}{\hbar^2n^3} = \dfrac1{(l+\frac12)n^3a^2}$ :: both together give the relativistic correction of Module 17.
+~ R=lambda r:r*r*np.exp(-r/3)*4/81/30**.5; near(quad(lambda r:R(r)**2*r*r,0,90)[0],1,1e-6); near(quad(lambda r:R(r)**2,0,90)[0],1/(2.5*27),1e-6)
+@ Hydrogen's relatives | 1 | griffiths 4, bransden 7, zettili 6, weinberg 2
+Give the binding energy and radius of the ground state for (a) positronium, (b) muonic hydrogen ($m_\mu = 206.77\,m_e$, proton $1836.15\,m_e$), (c) an exciton in GaAs (reduced mass $0.057\,m_e$, dielectric constant 12.9).
+? Energies scale with $\mu/\epsilon^2$, lengths with $\epsilon/\mu$.
+= 2.53 | binding energy in (b) in keV | 0.01
+> $E = -13.6\,\mathrm{eV}\cdot\dfrac{\mu}{m_e\epsilon^2}$, $\ a = 0.529\,\text{Å}\cdot\dfrac{\epsilon m_e}\mu$ :: scaling of the Schrödinger equation.
+> (a) $\mu = \frac12m_e$: 6.8 eV, 1.06 Å :: electron and positron circle their centre.
+> (b) $\mu = \dfrac{206.77\cdot1836.15}{2042.9}m_e = 185.8\,m_e$: 2.53 keV, $2.85\times10^{-13}$ m :: so close that the size of the proton shows in the spectrum.
+> (c) $4.7$ meV, 120 Å :: the pair extends over thousands of cells: that's why the crystal may be treated as a continuous medium. At room temperature (25 meV) it falls apart.
+~ mu=206.768*1836.15/(206.768+1836.15); near(Ry*mu/1e3,2.528,.002); near(Ry*.057/12.9**2*1e3,4.66,.01); near(.529*12.9/.057,119.7,.01)
+@ A forced change of the nucleus | 1 | griffiths 4, landau 6, sakurai 5, bransden 9
+Tritium decays into helium-3 by β decay; the fast electron leaves at once. How probable is it that the remaining electron is in the ground state of He⁺? In the 2s state? What's the mean energy given to the electron?
+? Overlap of hydrogen functions with Z = 1 and Z = 2.
+= 0.7023 | P(1s) | 0.002
+> $\psi = 2e^{-r}$, $\phi_{1s} = 2\cdot2^{3/2}e^{-2r}$ (radial, $a = 1$) :: before and after.
+> $c = \int_0^\infty\psi\phi r^2dr = 2^{7/2}\cdot\dfrac{2!}{3^3} = \dfrac{16\sqrt2}{27}$ :: Gamma integral.
+> $P(1s) = \dfrac{512}{729} = 0.702$ :: in 30 % of the decays the ion is excited or ionised.
+> $\phi_{2s} = 2(1-r)e^{-r}$: $c = 4\left(\dfrac{2!}{8}-\dfrac{3!}{16}\right) = -\frac12$, $P(2s) = 0.25$ :: the second largest part.
+> $\langle H_{\text{new}}\rangle = -13.6-27.2 = -40.8$ eV, ground state $-54.4$ eV :: only the potential has changed. On the average 13.6 eV go into excitations. KATRIN must know this precisely to weigh the neutrino.
+~ near((16*2**.5/27)**2,.7023,1e-3); near(quad(lambda r:2*np.exp(-r)*2*(1-r)*np.exp(-r)*r*r,0,60)[0],-.5)
+@ The Runge–Lenz vector | 3 | landau 5, sakurai 4, merzbacher 12, weinberg 4, gottfried 5
+Classically $\vec M = \vec p\times\vec L/m-k\hat r$ is conserved in a 1/r field. In quantum mechanics $\vec A = \sqrt{-m/2E}\,\vec M$ (symmetrised) satisfies $[L_i,A_j] = i\hbar\epsilon_{ijk}A_k$, $[A_i,A_j] = i\hbar\epsilon_{ijk}L_k$, $\vec L\cdot\vec A = 0$, and $A^2+L^2+\hbar^2 = -mk^2/2E$. Derive the energies and the degeneracy.
+? Define $\vec I = (\vec L+\vec A)/2$ and $\vec K = (\vec L-\vec A)/2$.
+> $[I_i,I_j] = i\hbar\epsilon_{ijk}I_k$, the same for $K$, $[I_i,K_j] = 0$ :: two independent angular momenta.
+> $I^2-K^2 = \vec L\cdot\vec A = 0\Rightarrow i = k$ :: the same quantum number, $i = 0,\frac12,1,\dots$
+> $L^2+A^2 = 2(I^2+K^2) = 4i(i+1)\hbar^2$ :: insert.
+> $-\dfrac{mk^2}{2E} = \hbar^2[4i(i+1)+1] = \hbar^2(2i+1)^2$ :: with the last relation.
+> $E = -\dfrac{mk^2}{2\hbar^2n^2}$, $n = 2i+1$ :: Bohr's formula without any differential equation (Pauli, 1926).
+> Degeneracy $(2i+1)^2 = n^2$ :: from $m_i$ and $m_k$. $\vec L = \vec I+\vec K$ gives $l = 0\dots n-1$. The degeneracy of different $l$ is the work of a hidden symmetry in four dimensions.
+@ The radial equation behaves at zero | 1 | griffiths 4, landau 5, messiah 9, bransden 7
+How does a wave function with angular momentum $l$ behave for $r\to0$? Compare the probability of finding an electron of hydrogen inside the proton ($r_p = 0.84$ fm) for $1s$ and $2p$.
+? Only the centrifugal term matters near zero. Try $r^s$.
+= 5.33e-15 | probability for 1s | 0.03
+> $-u''+\dfrac{l(l+1)}{r^2}u = 0\Rightarrow s(s-1) = l(l+1)$ :: $u = r^s$.
+> $s = l+1$ (or $-l$, not normalisable) :: so $\psi\propto r^l$.
+> $1s$: $P = \dfrac43\left(\dfrac{r_p}a\right)^3 = 5.3\times10^{-15}$ :: $|\psi|^2 = 1/\pi a^3$ times the volume $\frac43\pi r_p^3$.
+> $2p$: $R_{21} = \dfrac{r}{\sqrt{24}a^{5/2}}$, $P = \dfrac{1}{120}\left(\dfrac{r_p}a\right)^5\approx8\times10^{-27}$ :: smaller by a factor of $10^{12}$. Only $s$ electrons know the nucleus.
+~ x=.84e-15/a0; near(4/3*x**3,5.33e-15,.01); near(x**5/120,8.4e-27,.05)

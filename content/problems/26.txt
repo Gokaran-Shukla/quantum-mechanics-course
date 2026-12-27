@@ -1,0 +1,48 @@
+@ Counting with operators | 1 | dirac 9, landau 9, sakurai 7, cohen 15, mahan 9, merzbacher 21
+For fermions $\{c_i,c_j^\dagger\} = \delta_{ij}$. Show $n^2 = n$, $[n_i,c_j^\dagger] = \delta_{ij}c_j^\dagger$, and that $c_1^\dagger c_2$ moves a particle from 2 to 1. What's $c_1^\dagger c_2^\dagger\ket0$ compared with $c_2^\dagger c_1^\dagger\ket0$?
+? $c^2 = 0$ and $cc^\dagger = 1-c^\dagger c$.
+> $n^2 = c^\dagger(cc^\dagger)c = c^\dagger(1-c^\dagger c)c = c^\dagger c = n$ :: since $cc = 0$. So $n = 0$ or 1: Pauli's principle.
+> $[n_i,c_j^\dagger] = c_i^\dagger\{c_i,c_j^\dagger\}-\{c_i^\dagger,c_j^\dagger\}c_i = \delta_{ij}c_i^\dagger$ :: $c^\dagger$ raises the number by one.
+> $c_1^\dagger c_2\,c_2^\dagger\ket0 = c_1^\dagger(1-c_2^\dagger c_2)\ket0 = c_1^\dagger\ket0$ :: hopping.
+> $c_1^\dagger c_2^\dagger\ket0 = -c_2^\dagger c_1^\dagger\ket0$ :: the antisymmetry is built in. No determinants any more.
+~ c=np.array([[0,1],[0,0]]); Z=np.diag([1,-1]); c1=np.kron(c,np.eye(2)); c2=np.kron(Z,c); assert abs(c1@c2.T+c2.T@c1).max()<1e-12; near(c1@c1.T+c1.T@c1,np.eye(4))
+@ Two electrons on two sites | 2 | ashcroft 32, mahan 9, landau 9, sakurai 7, feynman 15
+Solve the Hubbard model $H = -t\sum_\sigma(c_{1\sigma}^\dagger c_{2\sigma}+h.c.)+U\sum_in_{i\uparrow}n_{i\downarrow}$ with two electrons. Show that for $U\gg t$ the electrons behave like spins with $J = 4t^2/U$.
+? The triplet can't hop. The singlet mixes with the doubly occupied sites.
+= -0.8284 | ground state for U = 4, t = 1 | 0.001
+> Triplet: $E = 0$ :: hopping onto an occupied site with the same spin is forbidden.
+> Singlets: $\ket s = \frac1{\sqrt2}(\ket{\uparrow,\downarrow}-\ket{\downarrow,\uparrow})$, $\ket d = \frac1{\sqrt2}(\ket{\uparrow\downarrow,0}+\ket{0,\uparrow\downarrow})$ :: covalent and ionic.
+> $H = \begin{pmatrix}0&-2t\\-2t&U\end{pmatrix}$ :: each hop contributes.
+> $E = \dfrac U2-\sqrt{\dfrac{U^2}4+4t^2}$ :: ground state.
+> $U\gg t$: $E\approx-\dfrac{4t^2}U$ :: singlet below triplet by $J$: antiferromagnetism from hopping, not from magnetic forces.
+> $U\to0$: $-2t$ :: both electrons in the bonding orbital. The formula leads from the molecule to the magnet.
+~ near(np.linalg.eigvalsh([[0,-2],[-2,4]])[0],2-8**.5)
+@ Bogoliubov's transformation | 2 | sakurai 7, landau 9, cohen 17, gottfried 11, mahan 9, merzbacher 22
+Diagonalise $H = \epsilon(a^\dagger a+b^\dagger b)+\Delta(a^\dagger b^\dagger+ba)$ for bosons. When does it fail? Apply it to a weakly interacting condensate with $\epsilon_k = \frac{\hbar^2k^2}{2m}+gn$, $\Delta = gn$.
+? $a = u\alpha-v\beta^\dagger$, $b = u\beta-v\alpha^\dagger$, $u^2-v^2 = 1$.
+> $[a,a^\dagger] = u^2-v^2 = 1$ :: the new operators must be bosons too: $u = \cosh\theta$, $v = \sinh\theta$.
+> Terms $\alpha^\dagger\beta^\dagger$: $\Delta(u^2+v^2)-2\epsilon uv = 0$ :: must vanish: $\tanh2\theta = \Delta/\epsilon$.
+> $E = \sqrt{\epsilon^2-\Delta^2}$, $H = E(\alpha^\dagger\alpha+\beta^\dagger\beta)+E-\epsilon$ :: insert. For $|\Delta|>\epsilon$ there's no solution: the system is unstable.
+> $E_k = \sqrt{\dfrac{\hbar^2k^2}{2m}\left(\dfrac{\hbar^2k^2}{2m}+2gn\right)}$ :: condensate.
+> $k\to0$: $E = \hbar ck$, $c = \sqrt{gn/m}$ :: sound instead of single particles: therefore a slow body can't excite anything (Landau's criterion), and the gas is superfluid.
+> $\langle a^\dagger a\rangle = v^2>0$ :: even in the ground state some atoms are outside the condensate.
+~ N=30; a=np.diag(np.sqrt(np.arange(1,N)),1); I=np.eye(N); A,B=np.kron(a,I),np.kron(I,a); H=A.T@A+B.T@B+.4*(A.T@B.T+A@B); from scipy.sparse.linalg import eigsh; from scipy.sparse import csr_matrix; near(eigsh(csr_matrix(H),1,which='SA')[0][0],(1-.16)**.5-1,1e-6)
+@ Cooper's pair | 3 | ashcroft 34, mahan 9, cohen 17, gottfried 11
+Two electrons above a filled Fermi sea attract each other with the constant matrix element $-V$ if both have energies within $\hbar\omega_D$ of $E_F$. Show that they form a bound state for any V. Calculate the energy for $N(0)V = 0.25$ and $\hbar\omega_D = 25$ meV.
+? $\psi = \sum_ka_k\ket{k\uparrow,-k\downarrow}$, energies ξ measured from the Fermi surface.
+= 0.0168 | binding energy in meV | 0.03
+> $(2\xi_k-E)a_k = V\sum_{k'}a_{k'}$ :: Schrödinger's equation in momentum space.
+> $1 = V\sum_k\dfrac1{2\xi_k-E}$ :: divide and sum.
+> $1 = N(0)V\int_0^{\hbar\omega_D}\dfrac{d\xi}{2\xi-E} = \dfrac{N(0)V}2\ln\dfrac{2\hbar\omega_D-E}{-E}$ :: constant density of states.
+> $E = -\dfrac{2\hbar\omega_D}{e^{2/N(0)V}-1}\approx-2\hbar\omega_De^{-2/N(0)V}$ :: always a solution.
+> $= -50\,\mathrm{meV}\cdot e^{-8} = -0.017$ meV :: tiny, but enough. The exponential can't be expanded in V: no wonder that superconductivity remained a riddle for 46 years.
+> :: Without the filled sea a weak attraction in three dimensions wouldn't bind. Here the density of states at the edge is finite, as in two dimensions.
+~ near(50/(np.exp(8)-1),.01678,.002)
+@ Mean field for a magnet of electrons | 2 | ashcroft 32, mahan 9, landau 9
+In a metal with the density of states $N$ per spin at $E_F$ an interaction $Un_\uparrow n_\downarrow$ acts. When does the electron gas become magnetic by itself (Stoner)?
+? Shift δn electrons from ↓ to ↑. What do they cost, what do they gain?
+> $n_{\uparrow,\downarrow} = \frac n2\pm\delta$ :: move $\delta$ electrons.
+> $\Delta E_{kin} = \dfrac{\delta^2}N$ :: they must climb $\delta/N$ on the average ($2\cdot\frac{\delta^2}{2N}$).
+> $\Delta E_{int} = U\left(\frac{n^2}4-\delta^2\right)-U\frac{n^2}4 = -U\delta^2$ :: fewer pairs of opposite spins.
+> $\Delta E = \delta^2\left(\dfrac1N-U\right)<0$ if $UN>1$ :: Stoner's criterion.
+> :: Iron, cobalt and nickel have narrow d bands, so a large N. Palladium almost fulfils it: its susceptibility is enhanced tenfold.

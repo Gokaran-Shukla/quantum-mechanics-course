@@ -1,0 +1,36 @@
+@ Action of the classical path | 1 | sakurai 2, shankar 8, feynman 3
+Calculate the classical action for (a) a constant force $F$ and (b) the oscillator between $(x_a,0)$ and $(x_b,T)$. What happens in (b) at $T = \pi/\omega$?
+? For the oscillator integrate by parts: $S = \frac m2[x\dot x]_0^T$.
+> (a) $x = x_a+vt+\dfrac{Ft^2}{2m}$, $\ v = \dfrac{x_b-x_a}T-\dfrac{FT}{2m}$ :: from the boundary values.
+> $S = \dfrac{m(x_b-x_a)^2}{2T}+\dfrac{FT}2(x_a+x_b)-\dfrac{F^2T^3}{24m}$ :: integrate $\frac m2\dot x^2+Fx$.
+> (b) $x = \dfrac{x_a\sin\omega(T-t)+x_b\sin\omega t}{\sin\omega T}$ :: fits both ends.
+> $S = \dfrac m2[x\dot x]_0^T = \dfrac{m\omega}{2\sin\omega T}\left[(x_a^2+x_b^2)\cos\omega T-2x_ax_b\right]$ :: the rest vanishes by the equation of motion.
+> $T = \pi/\omega$: $S$ diverges unless $x_b = -x_a$ :: all paths that start in one point meet again after half a period: a focus, as in optics.
+~ xa,xb,w,T=.4,1.1,1.3,.9; x=lambda t:(xa*np.sin(w*(T-t))+xb*np.sin(w*t))/np.sin(w*T); v=lambda t:w*(-xa*np.cos(w*(T-t))+xb*np.cos(w*t))/np.sin(w*T); near(quad(lambda t:(v(t)**2-w*w*x(t)**2)/2,0,T)[0],w/2/np.sin(w*T)*((xa**2+xb**2)*np.cos(w*T)-2*xa*xb))
+@ Which paths count? | 1 | shankar 8, sakurai 2, feynman 3
+A ball (0.1 kg) flies 10 m in one second, an electron 1 nm in $10^{-15}$ s. By how much may a path deviate in the middle (as a triangle) until the action has changed by $\pi\hbar$?
+? For a detour with the height h in the middle, $\delta S = 2mh^2/T$.
+= 4.26e-10 | detour for the electron in metres | 0.05
+> $x(t) = x_{cl}(t)+\delta(t)$, $\delta$ a triangle with height $h$ :: deviation.
+> $\delta S = \int\frac m2\dot\delta^2dt = \dfrac m2\left(\dfrac{2h}T\right)^2T = \dfrac{2mh^2}T$ :: the term linear in $\delta$ vanishes for the classical path.
+> $h = \sqrt{\dfrac{\pi\hbar T}{2m}}$ :: from $\delta S = \pi\hbar$.
+> Ball: $4\times10^{-17}$ m; electron: $4.3\times10^{-10}$ m :: the ball has an orbit. The electron's "tube" is nearly as wide as its way is long, so it makes no sense to speak of an orbit.
+~ near(np.sqrt(np.pi*hbar*1e-15/2/me),4.26e-10,.01); near(np.sqrt(np.pi*hbar/2/.1),4.07e-17,.01)
+@ The partition function as a path integral | 2 | shankar 21, landau 6, sakurai 2, feynman 7
+Replace $t$ by $-i\hbar\beta$ in the oscillator's propagator and calculate $Z = \int K(x,x)dx$. Compare with the sum over the levels.
+? The propagator is $\sqrt{\frac{m\omega}{2\pi i\hbar\sin\omega t}}\,e^{iS/\hbar}$. $\sin(-iy) = -i\sinh y$.
+> $K(x,x;-i\hbar\beta) = \sqrt{\dfrac{m\omega}{2\pi\hbar\sinh u}}\exp\left[-\dfrac{m\omega x^2}{\hbar}\dfrac{\cosh u-1}{\sinh u}\right]$, $u = \beta\hbar\omega$ :: insert.
+> $\dfrac{\cosh u-1}{\sinh u} = \tanh\dfrac u2$ :: half-angle formula.
+> $Z = \sqrt{\dfrac{m\omega}{2\pi\hbar\sinh u}}\sqrt{\dfrac{\pi\hbar}{m\omega\tanh(u/2)}} = \dfrac1{\sqrt{2\sinh u\tanh(u/2)}}$ :: Gaussian integral.
+> $2\sinh u\tanh\frac u2 = 4\sinh^2\frac u2$, so $Z = \dfrac1{2\sinh(u/2)}$ :: the sum of all Boltzmann factors.
+> $\beta\to\infty$: $Z\to e^{-\beta\hbar\omega/2}$ :: long imaginary times project onto the ground state. That's how path-integral Monte Carlo finds it.
+~ u=1.7; near(1/np.sqrt(2*np.sinh(u)*np.tanh(u/2)),1/2/np.sinh(u/2)); near(sum(np.exp(-u*(n+.5)) for n in range(200)),1/2/np.sinh(u/2))
+@ Splitting by instantons | 3 | shankar 21, landau 7, sakurai 2
+$V = \lambda(x^2-a^2)^2$. Calculate the action of the path in imaginary time that leads from one well to the other. How does the splitting of the two lowest levels depend on $\hbar$?
+? In imaginary time the particle moves in −V with the energy zero, so $\frac m2\dot x^2 = V$.
+> $S_E = \int\left(\dfrac m2\dot x^2+V\right)d\tau = \int_{-a}^a\sqrt{2mV}\,dx$ :: with $\dot x = \sqrt{2V/m}$.
+> $= \sqrt{2m\lambda}\int_{-a}^a(a^2-x^2)dx = \dfrac43\sqrt{2m\lambda}\,a^3$ :: elementary.
+> $x(\tau) = a\tanh\dfrac{\omega\tau}2$, $\ \omega = \sqrt{8\lambda a^2/m}$ :: the path stays in one well for a long time, and crosses in the time $1/\omega$: hence "instanton". $\omega$ is the frequency at the bottom.
+> $\Delta E\propto e^{-S_E/\hbar}$ :: with a prefactor of the order $\hbar\omega\sqrt{S_E/\hbar}$.
+> :: No power of $\hbar$ appears in the exponent's expansion: the splitting can't be found in any order of perturbation theory. It's the same exponent as in the WKB approximation.
+~ l,a=1.,1.; near(quad(lambda x:np.sqrt(2*l)*(a*a-x*x),-a,a)[0],4/3*2**.5); f=lambda g:(lambda w:w[1]-w[0])(eigh_tridiagonal(g*g/D**2+(X*X-1)**2,np.full(1999,-g*g/2/D**2),select='i',select_range=(0,1))[0]); X=np.linspace(-2.2,2.2,2000); D=X[1]-X[0]; S=4/3*2**.5; y=lambda g:np.log(f(g)/g**.5); near((y(.1)-y(.12))/(1/.1-1/.12),-S,.06)

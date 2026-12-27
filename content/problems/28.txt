@@ -1,0 +1,45 @@
+@ The empty lattice | 1 | ashcroft 8, ashcroft 9, mahan 2, landau 12
+Draw the bands of free electrons in one dimension in the reduced zone. What are the energies at k = 0 and at the edge? Which states does a weak potential mix?
+? $E = \hbar^2(k+G)^2/2m$ with $G = 2\pi n/a$.
+> $E_n(k) = \dfrac{\hbar^2}{2m}\left(k+\dfrac{2\pi n}a\right)^2$, $|k|\leq\pi/a$ :: folded parabola.
+> $k = 0$: $0,\ 4E_0,\ 4E_0,\ 16E_0,\dots$ with $E_0 = \dfrac{\hbar^2\pi^2}{2ma^2}$ :: pairs except the first.
+> $k = \pi/a$: $E_0,E_0,9E_0,9E_0,\dots$ :: always pairs.
+> $V(x) = \sum_GV_Ge^{iGx}$ connects $k$ and $k+G$ :: at crossings the states are degenerate, and a gap $2|V_G|$ opens.
+@ Kronig and Penney | 2 | griffiths 5, ashcroft 8, merzbacher 8, landau 12, bransden 4, mahan 2
+Derive the band condition for delta barriers $\alpha\sum\delta(x-ja)$. Where are the band edges? Show that the bands are always separated by gaps.
+? In a cell $\psi = A\sin kx+B\cos kx$. Bloch: $\psi(x+a) = e^{iqa}\psi(x)$.
+= 1.7207 | lowest band edge ka for β = mαa/ħ² = 2 | 0.002
+> $\psi$ continuous, $\psi'$ jumps by $\dfrac{2m\alpha}{\hbar^2}\psi$ :: at each delta.
+> $\cos qa = \cos ka+\dfrac{m\alpha}{\hbar^2k}\sin ka$ :: eliminate A and B.
+> $|\text{right side}|\leq1$ :: allowed: a band; otherwise q is complex: a gap.
+> $ka = n\pi$: right side $= \pm1$, and just above it's larger in magnitude :: every band ends there, and a gap follows.
+> $\beta = 2$: $\cos z+\frac{2\sin z}z = 1\Rightarrow z = 1.72$ :: the lowest state.
+> :: High energies: narrow gaps. Large α: narrow bands: separate boxes.
+~ z=brentq(lambda z:np.cos(z)+2*np.sin(z)/z-1,.5,3); near(z,1.7207,1e-3)
+@ A gap from a weak potential | 1 | ashcroft 9, griffiths 7, landau 12, mahan 2, sakurai 5
+$V(x) = 2V_1\cos\frac{2\pi x}a$. Calculate the energies and wave functions at the edge of the zone. Where do the electrons sit in the two states?
+? Degenerate perturbation theory with $e^{\pm i\pi x/a}$.
+> $\bra{\frac\pi a}V\ket{-\frac\pi a} = V_1$ :: the Fourier component with $G = 2\pi/a$.
+> $H = \begin{pmatrix}E_0&V_1\\V_1&E_0\end{pmatrix}\Rightarrow E = E_0\pm|V_1|$ :: gap $2|V_1|$.
+> $V_1>0$: upper $\propto\cos\frac{\pi x}a$, lower $\propto\sin\frac{\pi x}a$ :: standing waves.
+> :: The lower state has its maxima where the potential is lowest. Both have the same kinetic energy; the gap is purely potential.
+> Near the edge: $E = E_0+\dfrac{\hbar^2\kappa^2}{2m}\pm\sqrt{V_1^2+\left(\dfrac{\hbar^2\pi\kappa}{ma}\right)^2}$ :: $\kappa$ = distance from the edge.
+@ Metal or insulator? | 1 | ashcroft 8, landau 12, feynman 13, griffiths 5, bransden 4
+A crystal has N cells and one atom per cell. How many electrons fit into a band? Which of Na, Mg, Al, C (diamond), NaCl can be insulators by this count? Why is Mg a metal nevertheless?
+? One k value per cell, two spins.
+> Allowed $k$: $\dfrac{2\pi}{Na}j$ within $\dfrac{2\pi}a$: N values :: periodic boundary conditions.
+> $2N$ electrons fill a band :: spin.
+> Odd number of electrons per cell (Na 11, Al 13): a band is half full: metal :: always, in this picture.
+> Even (Mg 12; diamond 2×6; NaCl 28): an insulator is possible :: if a gap separates the bands everywhere.
+> Mg: the bands overlap in energy :: electrons spill into the next band. In one dimension bands never overlap, in three they do.
+> :: The rule fails when electrons repel strongly: NiO has partly filled bands and is an insulator (Mott).
+@ Effective mass | 1 | ashcroft 12, landau 12, mahan 2, feynman 13, griffiths 5
+$E(k) = -2t\cos ka$. Calculate velocity and effective mass at the bottom, in the middle and at the top. What motion follows from a constant force? For which t is $m^* = m$ if a = 0.3 nm?
+? $v = \frac1\hbar E'$, $\frac1{m^*} = \frac1{\hbar^2}E''$, $\hbar\dot k = F$.
+= 0.423 | t in eV | 0.01
+> $v = \dfrac{2ta}\hbar\sin ka$ :: zero at bottom and top, largest in the middle.
+> $m^* = \dfrac{\hbar^2}{2ta^2\cos ka}$ :: positive at the bottom, infinite in the middle, negative at the top.
+> $k = Ft/\hbar$: $\ x = \dfrac{2t}F\left(1-\cos\dfrac{Fat}\hbar\right)$ :: the electron swings back and forth: Bloch oscillations.
+> $t = \dfrac{\hbar^2}{2ma^2} = 0.42$ eV :: for $m^* = m$.
+> :: Negative mass: a push to the right makes it go left. It's simpler to speak of the missing electron: a hole with positive mass and charge.
+~ near(hbar**2/2/me/9e-20/e,.4233,.002)

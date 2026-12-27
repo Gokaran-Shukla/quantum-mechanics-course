@@ -1,0 +1,59 @@
+@ A triangle for the box | 1 | griffiths 8, sakurai 5, zettili 9, bransden 8
+Estimate the ground state of the infinite box ($0<x<a$) with the trial function $x(a-x)$. Then improve it with $[x(a-x)]^\alpha$.
+? $\langle H\rangle = \frac{\hbar^2}{2m}\int\psi'^2/\int\psi^2$.
+= 1.0132 | E/E₁ for the parabola | 0.001
+> $\int\psi^2 = \dfrac{a^5}{30}$, $\ \int\psi'^2 = \dfrac{a^3}3$ :: elementary.
+> $E = \dfrac{\hbar^2}{2m}\cdot\dfrac{10}{a^2}$ :: the quotient.
+> $E/E_1 = 10/\pi^2 = 1.0132$ :: 1.3 % too high. Always too high: that's the variational principle.
+> General α: $E = \dfrac{\hbar^2}{2ma^2}\cdot\dfrac{2\alpha(4\alpha+1)}{2\alpha-1}$ :: with Beta functions.
+> Minimum at $\alpha = \dfrac{1+\sqrt{3/2}}2 = 1.112$: $E/E_1 = 1.0031$ :: set the derivative to zero.
+> :: The energy error is quadratic in the error of the wave function, so even rough guesses give good energies.
+~ f=lambda A:quad(lambda x:(A*(x-x*x)**(A-1)*(1-2*x))**2,0,1)[0]/quad(lambda x:(x-x*x)**(2*A),0,1)[0]; near(f(1.3),2.6*6.2/1.6,1e-5); near(f(1.112)/np.pi**2,1.0030,3e-4)
+@ Gaussian on hydrogen | 1 | griffiths 8, sakurai 5, bransden 8, cohen 11
+Use $e^{-br^2}$ for hydrogen's ground state. What's the best energy? Where does the function fail?
+? $\langle T\rangle = 3\hbar^2b/2m$, $\langle1/r\rangle = 2\sqrt{2b/\pi}$.
+= -11.54 | energy in eV | 0.003
+> $E(b) = \dfrac{3\hbar^2b}{2m}-\dfrac{e^2}{4\pi\epsilon_0}2\sqrt{\dfrac{2b}\pi}$ :: sum.
+> $E'(b) = 0\Rightarrow\sqrt b = \dfrac{2\sqrt2}{3\sqrt\pi a}$ :: minimum, $b = \dfrac8{9\pi a^2}$.
+> $E = -\dfrac{4}{3\pi}\cdot27.2$ eV $= -11.5$ eV :: 15 % too high.
+> :: The Gaussian is flat at $r = 0$, where the true function has a cusp, and too small far outside. Quantum chemistry uses sums of Gaussians all the same, because their integrals are easy: three of them give $-13.4$ eV.
+~ near(minimize_scalar(lambda b:1.5*b-2*np.sqrt(2*b/np.pi),bounds=(.01,2),method='bounded').fun,-4/3/np.pi,1e-6); near(-4/3/np.pi*2*Ry,-11.55,2e-3)
+@ Helium | 2 | griffiths 8, sakurai 7, bransden 10, merzbacher 18, landau 10
+Use $e^{-Z(r_1+r_2)/a}$ with free $Z$ for the helium ground state. The mean repulsion is $\frac58Z\cdot27.2$ eV. Find Z, the energy, and the ionisation energy.
+? $E(Z)$ in units of 27.2 eV: $Z^2-4Z+\frac58Z$.
+= -77.5 | energy in eV | 0.003
+> $\langle T\rangle = Z^2$ :: two electrons, each $Z^2/2$ hartree.
+> $\langle V_{en}\rangle = -4Z$ :: two electrons at the charge 2: $-2\cdot2Z$.
+> $E(Z) = Z^2-\frac{27}8Z$ :: with the repulsion.
+> $Z = \frac{27}{16} = 1.69$ :: each electron screens 0.31 of the nuclear charge from the other.
+> $E = -\left(\frac{27}{16}\right)^2 = -2.848$ hartree $= -77.5$ eV :: measured: $-79.0$ eV.
+> Ionisation: $-54.4+77.5 = 23.1$ eV (measured 24.6) :: He⁺ is exact. The missing 1.5 eV are correlation and a better shape.
+~ near(-(27/16)**2*2*Ry,-77.49,1e-3)
+@ Is H⁻ bound? | 2 | griffiths 8, bransden 10, landau 10, gottfried 6
+Repeat the calculation for a proton with two electrons. What do you conclude? Then use $e^{-Z_1r_1-Z_2r_2}+e^{-Z_2r_1-Z_1r_2}$ with $Z_1 = 1.039$, $Z_2 = 0.283$, which gives $-0.5133$ hartree.
+? Compare with the energy of H + a free electron, −0.5 hartree.
+> $E(Z) = Z^2-2Z+\frac58Z = Z^2-\frac{11}8Z$ :: nuclear charge 1.
+> $Z = \frac{11}{16}$, $E = -\frac{121}{256} = -0.473$ :: minimum.
+> $-0.473>-0.5$ :: no conclusion! An upper bound above the threshold proves nothing.
+> $-0.5133<-0.5$ :: Chandrasekhar's function proves that H⁻ is bound (true: $-0.5278$, that is 0.75 eV).
+> :: One electron stays near, the other is far out. This ion with a single bound state makes the Sun opaque: we see its light from the layer where H⁻ disappears.
+~ near(-(11/16)**2,-.4727,1e-3);
+@ Which wells always bind? | 2 | griffiths 8, landau 6, shankar 16, sakurai 5
+Prove with a trial function that every potential in one dimension that's purely attractive ($V\leq0$) has a bound state. Where does the proof fail in three dimensions?
+? Use a very wide Gaussian, $e^{-\lambda x^2}$ with λ → 0.
+> $\langle T\rangle = \dfrac{\hbar^2\lambda}{2m}$ :: Gaussian.
+> $\langle V\rangle = \sqrt{\dfrac{2\lambda}\pi}\int V(x)e^{-2\lambda x^2}dx\to-\sqrt{\dfrac{2\lambda}\pi}\,|A|$ :: $|A| = \int|V|dx$ for λ → 0.
+> $E\approx\dfrac{\hbar^2\lambda}{2m}-|A|\sqrt{\dfrac{2\lambda}\pi}<0$ for small λ :: a square root beats a linear term.
+> 3D: $\langle T\rangle\propto\lambda$, $\langle V\rangle\propto-\lambda^{3/2}$ :: now the kinetic energy wins: weak wells don't bind. Two dimensions are the limiting case: they bind, but exponentially weakly.
+~ x=np.linspace(-120,120,6001); d=x[1]-x[0]; w=eigh_tridiagonal(1/d**2-.05*(abs(x)<1),np.full(6000,-.5/d**2),select='i',select_range=(0,0))[0][0]; near(w,-(.1)**2/2,.15)
+@ Excited states | 2 | griffiths 8, landau 6, messiah 18, sakurai 5
+Show: if a trial function is orthogonal to the exact ground state, $\langle H\rangle\geq E_1$. Use it with $xe^{-bx^2}$ for $V = \frac12m\omega^2x^2$ and for $V = \lambda x^4$.
+? Symmetry can guarantee orthogonality.
+= 2.3936 | E₁ for x⁴ with ħ = m = λ = 1 (trial value 2.4245) | 0.02
+> $\ket\psi = \sum_{n\geq1}c_n\ket n$ :: the component $n = 0$ is missing.
+> $\langle H\rangle = \sum_{n\geq1}|c_n|^2E_n\geq E_1$ :: the same proof as for the ground state.
+> $xe^{-bx^2}$ is odd, the ground state even :: orthogonal by symmetry.
+> $\langle T\rangle = \dfrac{3\hbar^2b}{2m}$, $\ \langle x^2\rangle = \dfrac3{4b}$, $\ \langle x^4\rangle = \dfrac{15}{16b^2}$ :: Gaussian integrals.
+> Oscillator: minimum $\frac32\hbar\omega$ :: exact, since the function has the right form.
+> $x^4$: $\frac32b+\frac{15}{16b^2}$, $b^3 = \frac54$: $E = \frac94b = 2.424$ :: exact 2.394: 1.3 % too high.
+~ near(2.25*1.25**(1/3),2.4238,1e-3); x=np.linspace(-6,6,3000); d=x[1]-x[0]; near(eigh_tridiagonal(1/d**2+x**4,np.full(2999,-.5/d**2),select='i',select_range=(1,1))[0][0],2.3936,1e-3)

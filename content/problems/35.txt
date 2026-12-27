@@ -1,0 +1,36 @@
+@ Pure or mixed? | 1 | griffiths 12, sakurai 3, cohen 3, landau 2, ballentine 2, feynman 6, weinberg 3
+$\rho = \begin{pmatrix}\frac34&\frac14\\\frac14&\frac14\end{pmatrix}$. Is this a possible state? Pure? Calculate $\langle\sigma_x\rangle$, $\langle\sigma_z\rangle$, the length of the Bloch vector, and the entropy. What's the difference between "½ up, ½ down" and $(\ket\uparrow+\ket\downarrow)/\sqrt2$?
+? $\Tr\rho = 1$, eigenvalues ≥ 0, pure if $\Tr\rho^2 = 1$.
+= 0.4165 | entropy (natural logarithm) | 0.005
+> $\Tr\rho = 1$, eigenvalues $\frac12\pm\frac{\sqrt2}4 = 0.854,\ 0.146$ :: allowed.
+> $\Tr\rho^2 = \frac34$ :: mixed.
+> $\langle\sigma_x\rangle = \Tr\rho\sigma_x = \frac12$, $\ \langle\sigma_z\rangle = \frac12$; length $\frac1{\sqrt2}$ :: inside the Bloch sphere.
+> $S = -\sum\lambda\ln\lambda = 0.416$ :: maximum would be $\ln2 = 0.693$.
+> Mixture: $\rho = \frac12\cdot1$; superposition: $\rho = \frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$ :: along z both give 50 : 50, along x the superposition gives always +. The off-diagonal elements are the difference.
+~ w=np.linalg.eigvalsh([[.75,.25],[.25,.25]]); near(-(w*np.log(w)).sum(),.4165,1e-3)
+@ Half of a pair | 2 | sakurai 3, griffiths 12, ballentine 8, cohen 21, weinberg 12, landau 2
+Two spins are in $\cos\theta\ket{\uparrow\uparrow}+\sin\theta\ket{\downarrow\downarrow}$. Calculate the state of the first one alone. When is it pure, when completely unknown?
+? Partial trace.
+> $\rho_{12} = \ket\psi\bra\psi$ :: pure.
+> $\rho_1 = \Tr_2\rho_{12} = \cos^2\theta\ket\uparrow\bra\uparrow+\sin^2\theta\ket\downarrow\bra\downarrow$ :: the mixed terms contain $\braket\uparrow\downarrow = 0$.
+> $\theta = 0$: pure :: a product state.
+> $\theta = 45°$: $\frac12\cdot1$ :: we know everything about the pair, and nothing about its parts. Classically that's impossible.
+> $S_1 = -\cos^2\theta\ln\cos^2\theta-\sin^2\theta\ln\sin^2\theta$ :: the measure of entanglement.
+@ Decay of a qubit | 2 | ballentine 12, cohen 20, gottfried 12, weinberg 6, griffiths 12
+Solve $\dot\rho = -\frac i\hbar[H,\rho]+\gamma\left(\sigma_-\rho\sigma_+-\frac12\{\sigma_+\sigma_-,\rho\}\right)$ with $H = \frac{\hbar\omega}2\sigma_z$ for the matrix elements. Show $T_2 = 2T_1$. What does pure dephasing change?
+? Write the equation for $\rho_{ee}$ and $\rho_{eg}$.
+> $\dot\rho_{ee} = -\gamma\rho_{ee}$ :: $\sigma_+\sigma_- = \ket e\bra e$.
+> $\dot\rho_{gg} = +\gamma\rho_{ee}$ :: the trace is conserved.
+> $\dot\rho_{eg} = \left(-i\omega-\frac\gamma2\right)\rho_{eg}$ :: only the anticommutator acts, with half the rate.
+> $T_1 = \dfrac1\gamma$, $\ T_2 = \dfrac2\gamma$ :: the amplitude decays half as fast as the probability.
+> Dephasing $\frac{\gamma_\phi}2(\sigma_z\rho\sigma_z-\rho)$: $\dfrac1{T_2} = \dfrac1{2T_1}+\gamma_\phi$ :: so $T_2\leq2T_1$ always.
+~ g,w=.4,1.1; sm=np.array([[0,0],[1,0.]]); sz=np.diag([1,-1]); f=lambda t,y:(lambda r:(-.5j*w*(sz@r-r@sz)+g*(sm@r@sm.T-.5*(sm.T@sm@r+r@sm.T@sm))).ravel())(y.reshape(2,2)); s=solve_ivp(f,(0,2),np.array([.6,.3,.3,.4],complex),rtol=1e-9,atol=1e-12).y[:,-1]; near([s[0],s[1]],[.6*np.exp(-.8),.3*np.exp(-(1j*w+g/2)*2)],1e-6)
+@ Why no cat? | 2 | griffiths 12, ballentine 9, gottfried 12, cohen 21, bransden 17
+A body is in a superposition of two places at the distance d. Every scattered particle with a wavelength much shorter than d finds out where it is. Show how the interference dies. Estimate the time for a dust grain (radius 1 µm) in air at 1 bar and in an excellent vacuum ($10^{-14}$ Pa).
+? After a collision the states of the scattered particle are orthogonal.
+> $(\ket A+\ket B)\ket{\text{air}}\to\ket A\ket{a}+\ket B\ket{b}$ :: scattering depends on the place.
+> $\rho_{AB}\to\rho_{AB}\braket ba$ :: the off-diagonal element gets the overlap as a factor.
+> $\braket ba\approx0$ after a single collision :: so the rate of decoherence is the rate of collisions.
+> Rate $= \frac14n\bar v\cdot4\pi r^2$: 1 bar: $n = 2.4\times10^{25}$, $\bar v = 470$ m/s: $4\times10^{16}$ per second :: decoherence in $10^{-17}$ s.
+> $10^{-14}$ Pa: a factor of $10^{19}$ fewer: $4\times10^{-3}\ \mathrm s^{-1}$ :: minutes. Nothing forbids the superposition; the environment only learns about it too quickly.
+~ near(1e5/kB/300*470*np.pi*1e-12,3.6e16,.02)

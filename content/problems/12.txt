@@ -1,0 +1,54 @@
+@ Ladder for angular momentum | 1 | griffiths 4, sakurai 3, landau 4, dirac 6, cohen 6
+Calculate $\langle J_x\rangle$, $\langle J_x^2\rangle$ and $\Delta J_x\Delta J_y$ in $\ket{j,m}$. For which $m$ is the uncertainty smallest? Write down the matrices of $J_x$ and $J_z$ for $j = 1$.
+? $J_x = (J_++J_-)/2$, and $J_x^2+J_y^2 = J^2-J_z^2$.
+> $\langle J_x\rangle = \langle J_y\rangle = 0$ :: the ladder operators change $m$.
+> $\langle J_x^2\rangle = \langle J_y^2\rangle = \dfrac{\hbar^2}2[j(j+1)-m^2]$ :: by symmetry about $z$.
+> $\Delta J_x\Delta J_y = \dfrac{\hbar^2}2[j(j+1)-m^2]\geq\dfrac{\hbar^2}2|m|$ :: the uncertainty relation; equality for $m = \pm j$.
+> $\bra{m\pm1}J_\pm\ket m = \hbar\sqrt{j(j+1)-m(m\pm1)} = \sqrt2\hbar$ for $j = 1$ :: matrix elements.
+> $J_x = \dfrac\hbar{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$, $\ J_z = \hbar\,\mathrm{diag}(1,0,-1)$ :: check: $J_x$ has the eigenvalues $\pm\hbar, 0$ too.
+~ X=np.array([[0,1,0],[1,0,1],[0,1,0]])/2**.5; near(np.linalg.eigvalsh(X),[-1,0,1]); near((X@X)[0,0],.5); near((X@X)[1,1],1.)
+@ Which angular momentum is in this function? | 1 | griffiths 4, sakurai 3, zettili 5, landau 4
+$\psi = N(x+y+2z)f(r)$. What can a measurement of $L^2$ and of $L_z$ give, and with which probabilities? Along which axis is the result certain?
+? $Y_{1,\pm1}\propto\mp(x\pm iy)/\sqrt2$, $Y_{10}\propto z$ with the same factor.
+= 0.6667 | P(L_z = 0) | 0.001
+> $L^2 = 2\hbar^2$ :: all three terms belong to $l = 1$.
+> $x+y = -\dfrac{1-i}{\sqrt2}\hat Y_1+\dfrac{1+i}{\sqrt2}\hat Y_{-1}$ :: with $\hat Y_{\pm1} = \mp(x\pm iy)/\sqrt2$, $\hat Y_0 = z$.
+> Weights: $1:4:1$ :: squared moduli, for $m = 1,0,-1$.
+> $P(0) = \frac23$, $\ P(\pm\hbar) = \frac16$ :: normalise.
+> $\psi\propto\vec a\cdot\vec r$ with $\vec a = (1,1,2)$ :: a $p$ orbital pointing along $\vec a$: along this axis $L_a = 0$ with certainty. $|a_z|^2/a^2 = 4/6$ gives $P(0)$ directly.
+@ A rotating molecule | 1 | griffiths 4, bransden 6, landau 11, zettili 6
+The microwave spectrum of CO shows lines at 115.27, 230.54, 345.80 GHz. Explain the pattern and calculate the distance of the nuclei (reduced mass 6.856 u).
+? $E_J = \hbar^2J(J+1)/2I$, and light changes J by 1.
+= 1.131e-10 | distance in metres | 0.005
+> $E_J = \dfrac{\hbar^2}{2I}J(J+1)$ :: rigid rotor.
+> $h\nu_J = E_{J+1}-E_J = \dfrac{\hbar^2}I(J+1)$ :: equal distances: 1 : 2 : 3.
+> $I = \dfrac{h}{4\pi^2\nu_0} = 1.456\times10^{-46}$ kg m² :: from the first line.
+> $r = \sqrt{I/\mu} = 1.131\times10^{-10}$ m :: with $\mu = 6.856$ u.
+> :: 345.80 instead of 345.81: the molecule stretches a little when it turns faster. The first line is how astronomers see cold gas in the Milky Way.
+~ I=h/4/np.pi**2/115.271e9; near(np.sqrt(I/(6.8562*amu)),1.1309e-10,1e-3)
+@ Rotations don't commute | 2 | sakurai 3, griffiths 6, shankar 12, landau 4, ballentine 7
+Show with infinitesimal rotations that $R_x(\epsilon)R_y(\epsilon)-R_y(\epsilon)R_x(\epsilon) = R_z(\epsilon^2)-1$ and derive $[J_x,J_y] = i\hbar J_z$ from it.
+? Expand the 3×3 matrices up to ε².
+> $R_x = \begin{pmatrix}1&0&0\\0&1-\frac{\epsilon^2}2&-\epsilon\\0&\epsilon&1-\frac{\epsilon^2}2\end{pmatrix}$, $R_y = \begin{pmatrix}1-\frac{\epsilon^2}2&0&\epsilon\\0&1&0\\-\epsilon&0&1-\frac{\epsilon^2}2\end{pmatrix}$ :: second order.
+> $R_xR_y-R_yR_x = \begin{pmatrix}0&-\epsilon^2&0\\\epsilon^2&0&0\\0&0&0\end{pmatrix}$ :: multiply, and keep $\epsilon^2$.
+> $= R_z(\epsilon^2)-1$ :: a tiny rotation about $z$. This is geometry; try it with a book.
+> $U(R) = 1-\dfrac{i\epsilon J}\hbar-\dfrac{\epsilon^2J^2}{2\hbar^2}$ :: the operators must obey the same rule.
+> $-\dfrac{\epsilon^2}{\hbar^2}[J_x,J_y] = -\dfrac{i\epsilon^2}\hbar J_z\Rightarrow[J_x,J_y] = i\hbar J_z$ :: compare. The quantum rule follows from the geometry of space.
+~ L=lambda k:np.array([[-float((i-j)*(j-k)*(k-i)/2) if 1 else 0 for j in range(3)] for i in range(3)]); a=1e-3; Rx,Ry=expm(a*L(0)),expm(a*L(1)); D=(Rx@Ry-Ry@Rx)/a**2; near(D,L(2),2e-3)
+@ The rotation matrix for spin 1 | 2 | sakurai 3, landau 8, feynman 5, messiah 13
+Calculate $d^{(1)}_{m'm}(\beta) = \bra{m'}e^{-i\beta J_y/\hbar}\ket m$. A beam with $m = 1$ enters an apparatus tilted by β: what are the three probabilities?
+? $(J_y/\hbar)^3 = J_y/\hbar$ for j = 1.
+> $\mathcal J = J_y/\hbar$: eigenvalues $1,0,-1$, so $\mathcal J^3 = \mathcal J$ :: the series can be summed.
+> $e^{-i\beta\mathcal J} = 1-i\mathcal J\sin\beta-\mathcal J^2(1-\cos\beta)$ :: odd and even powers.
+> $d^{(1)} = \begin{pmatrix}\frac{1+\cos\beta}2&-\frac{\sin\beta}{\sqrt2}&\frac{1-\cos\beta}2\\\frac{\sin\beta}{\sqrt2}&\cos\beta&-\frac{\sin\beta}{\sqrt2}\\\frac{1-\cos\beta}2&\frac{\sin\beta}{\sqrt2}&\frac{1+\cos\beta}2\end{pmatrix}$ :: insert $J_y$.
+> $P = \left(\frac{1+\cos\beta}2\right)^2,\ \frac{\sin^2\beta}2,\ \left(\frac{1-\cos\beta}2\right)^2$ :: squares of the first column; the sum is 1.
+~ Jy=np.array([[0,-1j,0],[1j,0,-1j],[0,1j,0]])/2**.5; b=.8; near(expm(-1j*b*Jy)[:,0],[(1+np.cos(b))/2,np.sin(b)/2**.5,(1-np.cos(b))/2])
+@ The sphere with a hard wall | 1 | griffiths 4, landau 5, zettili 6, bransden 7
+A particle is confined in a sphere of radius $R$. Find the energies for $l = 0$, and the order of the first four levels with other $l$.
+? $u = r\psi$ satisfies the one-dimensional equation for l = 0. For the others take the zeros of the spherical Bessel functions: 4.493 (l=1), 5.763 (l=2), 6.988 (l=3).
+> $u'' = -k^2u$, $u(0) = u(R) = 0$ :: for $l = 0$.
+> $E_{n0} = \dfrac{n^2\pi^2\hbar^2}{2mR^2}$ :: like the box.
+> General: $E_{nl} = \dfrac{\hbar^2z_{nl}^2}{2mR^2}$ :: $j_l(kR) = 0$.
+> $1s$ (3.142), $1p$ (4.493), $1d$ (5.763), $2s$ (6.283) :: the order of the levels, with $2(2l+1)$ places each.
+> Closed shells at 2, 8, 18, 20 :: the first steps towards the magic numbers of nuclei and of metal clusters.
+~ near([brentq(lambda z:special.spherical_jn(l,z),a,b) for l,a,b in ((1,4,5),(2,5,6),(3,6,7.5))],[4.4934,5.7635,6.9879],1e-4)

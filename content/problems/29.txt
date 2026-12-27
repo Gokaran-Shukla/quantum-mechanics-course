@@ -1,0 +1,35 @@
+@ A square lattice | 1 | ashcroft 10, feynman 13, landau 12, mahan 9
+Find the band of s orbitals on a square lattice with nearest-neighbour hopping. What's the bandwidth and the Fermi line at half filling? Where's the density of states infinite?
+? $E = -t\sum_\delta e^{i\vec k\cdot\vec\delta}$.
+> $E = -2t(\cos k_xa+\cos k_ya)$ :: four neighbours.
+> Width $8t$: from $-4t$ (Γ) to $+4t$ (M) :: twice the number of neighbours times t.
+> Half filled: $E = 0$: $\cos k_xa = -\cos k_ya\Rightarrow k_x\pm k_y = \pm\pi/a$ :: a square standing on its corner.
+> $(\pi/a,0)$: $\nabla E = 0$, a saddle :: the density of states diverges logarithmically at $E = 0$ (van Hove). Copper oxides are close to this.
+@ Graphene | 2 | ashcroft 10, landau 12, sakurai 8, feynman 13, mahan 9
+Two atoms per cell, hopping $-t$ between them. Derive the bands, and show that they touch at K. What's the velocity for t = 2.8 eV and bond length 0.142 nm?
+? $f(\vec k) = \sum_\delta e^{i\vec k\cdot\vec\delta}$, $E = \pm t|f|$. Expand near K.
+= 9.06e5 | velocity in m/s | 0.01
+> $H = -t\begin{pmatrix}0&f\\f^*&0\end{pmatrix}$, $E = \pm t|f(\vec k)|$ :: each atom has only neighbours of the other kind.
+> At K: $f = 1+e^{2\pi i/3}+e^{-2\pi i/3} = 0$ :: three phases cancel by symmetry.
+> $f(\vec K+\vec q)\approx-\frac32d\,(q_x-iq_y)$ up to a phase :: linear expansion, $d$: bond length.
+> $E = \pm\frac32td\,|\vec q| = \pm\hbar v|\vec q|$ :: no mass: cones instead of parabolas.
+> $v = \dfrac{3td}{2\hbar} = 9.1\times10^5$ m/s :: c/330. The two components are the two atoms: a "spin" that isn't one.
+~ near(1.5*2.8*e*.142e-9/hbar,9.06e5,.002)
+@ The chain with alternating bonds | 2 | ashcroft 10, feynman 13, landau 12
+Su, Schrieffer and Heeger: hoppings v and w alternate. Calculate the bands, the gap, and show that a long chain that ends with the *weak* bond has a state at zero energy at its end.
+? $E = \pm|v+we^{ika}|$. For the end state solve $H\psi = 0$ from the end.
+> $E = \pm\sqrt{v^2+w^2+2vw\cos ka}$ :: two atoms per cell.
+> Gap $2|v-w|$ at $k = \pi/a$ :: closes only for $v = w$.
+> $H\psi = 0$: $v\psi_{A,j}+w\psi_{A,j+1} = 0$ :: equation at the sites B.
+> $\psi_{A,j} = \left(-\dfrac vw\right)^{j}$ :: decays into the chain if $v<w$: v is the first bond.
+> :: The end state exists as long as the gap doesn't close: it's protected by the topology of the bulk (the winding number of $v+we^{ika}$ round 0).
+~ N=60; h=np.array([.5 if i%2==0 else 1. for i in range(N-1)]); w=eigh_tridiagonal(np.zeros(N),h)[0]; assert abs(w[N//2])<1e-8 and abs(w[N//2+1])>.45
+@ When atoms come closer | 1 | ashcroft 10, landau 12, feynman 13, griffiths 5
+Estimate how the hopping depends on the distance for hydrogen-like 1s states, and discuss what happens to a crystal of hydrogen atoms if its lattice constant is changed from 10 to 1 Å.
+? Overlap $\propto e^{-R/a}$. Compare the bandwidth 2zt with the repulsion U ≈ 13 eV.
+> $t(R)\approx2\,\mathrm{Ry}\,(1+R/a)e^{-R/a}$ times a number of order 1 :: as K in H₂⁺.
+> 10 Å = 19a: $t\approx3\times10^{-6}$ eV :: flat bands: separate atoms.
+> Bandwidth $2zt\gg U$: metal; $\ll U$: each electron stays at home: insulator :: although band theory says "half filled, metal".
+> Crossing at $2zt\approx U$: with z = 6 near $R\approx4a\approx2$ Å :: Mott's transition.
+> :: At normal pressure hydrogen prefers molecules. In Jupiter, under millions of atmospheres, it's a metal.
+~ near(27.2*20*np.exp(-19),3.0e-6,.05); near(12*27.2*5*np.exp(-4),29.9,.02)

@@ -1,0 +1,48 @@
+@ Levels without solving the equation | 1 | griffiths 9, landau 7, messiah 6, shankar 16
+Apply the quantisation rule $\oint p\,dx = 2\pi\hbar(n+\frac12)$ to $V = \lambda x^4$. How do the energies grow with $n$? Test the formula for the ground state and for $n = 2$ with $\hbar = m = \lambda = 1$ (exact: 0.6680 and 4.6968).
+? Scale the integral: $x = (E/\lambda)^{1/4}y$.
+= 4.6705 | WKB for n = 2 | 0.003
+> $2\int_{-x_0}^{x_0}\sqrt{2m(E-\lambda x^4)}dx = 2\pi\hbar(n+\frac12)$ :: twice the way.
+> $\sqrt{2mE}\left(\dfrac E\lambda\right)^{1/4}I = \pi\hbar(n+\frac12)$, $\ I = \int_{-1}^1\sqrt{1-y^4}dy = 1.748$ :: scaled.
+> $E_n = \left[\dfrac{\pi\hbar(n+\frac12)\lambda^{1/4}}{I\sqrt{2m}}\right]^{4/3}$ :: solve. $E\propto n^{4/3}$.
+> $E_0 = 0.546$, $\ E_2 = 4.671$ :: exact 0.668 and 4.697: the error falls from 18 % to 0.6 %.
+> :: In general $V\propto|x|^\nu$ gives $E\propto n^{2\nu/(\nu+2)}$: oscillator $n$, box ($\nu\to\infty$) $n^2$.
+~ I=quad(lambda y:np.sqrt(1-y**4),-1,1)[0]; E=lambda n:(np.pi*(n+.5)/I/2**.5)**(4/3); near([E(0),E(2)],[.5463,4.6705],2e-3); x=np.linspace(-6,6,3000); d=x[1]-x[0]; w=eigh_tridiagonal(1/d**2+x**4,np.full(2999,-.5/d**2),select='i',select_range=(0,2))[0]; near([w[0],w[2]],[.6680,4.6968],1e-3)
+@ A ball on the table | 2 | griffiths 9, landau 3, sakurai 2, zettili 9
+A particle bounces on a hard floor in the field of gravity: $V = mgz$, $z>0$. Find the WKB levels. How high does a neutron get in its ground state?
+? One turning point is a hard wall (phase π), the other one soft (π/2): the number becomes $n-\frac14$, n = 1, 2, …
+= 13.6 | height E/mg in micrometres (WKB) | 0.02
+> $\int_0^{z_0}p\,dz = \pi\hbar(n-\frac14)$ :: hard wall below, soft turning point above.
+> $\int_0^{E/mg}\sqrt{2m(E-mgz)}dz = \dfrac{(2mE)^{3/2}}{3m^2g}$ :: elementary.
+> $E_n = \left[\dfrac{9\pi^2}8\,mg^2\hbar^2\left(n-\frac14\right)^2\right]^{1/3}$ :: solve.
+> Exact: $E_n = |a_n|\left(\frac12mg^2\hbar^2\right)^{1/3}$ with the zeros of the Airy function, 2.338, 4.088, … :: WKB gives 2.320, 4.082.
+> $E_1 = 1.4\times10^{-12}$ eV, $\ z_0 = E_1/mg = 13.6\ \mu\mathrm{m}$ :: a quantum state of the size of a hair! Grenoble, 2002, measured it with ultracold neutrons.
+~ mn=1.67493e-27; g=9.81; E=(9*np.pi**2/8*mn*g*g*hbar**2*.75**2)**(1/3); near(E/mn/g*1e6,13.6,.01); near(E/e,1.4e-12,.02)
+@ Field emission | 1 | griffiths 9, landau 7, mahan 3, ashcroft 18
+A strong electric field $F$ pulls electrons out of a cold metal with the work function $W$. Calculate the exponent of the tunnelling probability. Which factor separates $F = 3$ from 4 V/nm for $W = 4.5$ eV?
+? Outside the potential is a triangle: $W-eFx$.
+= 230 | ratio of the probabilities | 0.15
+> $\kappa(x) = \dfrac{\sqrt{2m(W-eFx)}}\hbar$ for $0<x<W/eF$ :: under the barrier.
+> $\gamma = \int_0^{W/eF}\kappa\,dx = \dfrac{2\sqrt{2m}}{3\hbar}\dfrac{W^{3/2}}{eF}$ :: elementary.
+> $T\approx e^{-2\gamma} = \exp\left(-\dfrac{4\sqrt{2m}W^{3/2}}{3\hbar eF}\right)$ :: Fowler and Nordheim, 1928.
+> $2\gamma = \dfrac{6.83\,W^{3/2}}F$ with eV and V/nm: 21.7 at 3 V/nm, 16.3 at 4 V/nm :: numbers.
+> Ratio $e^{5.4}\approx230$ :: a third more field, hundreds of times more current. In truth the picture of the metal lowers the barrier further.
+~ B=4*np.sqrt(2*me)/3/hbar/e*e**1.5*1e-9; near(B,6.83,.005); near(np.exp(B*4.5**1.5*(1/3-1/4)),228,.02)
+@ Alpha decay | 2 | griffiths 9, landau 7, merzbacher 7, messiah 11, bransden 16
+Derive Gamow's exponent for an α particle with the energy $E$ in the Coulomb field of the daughter nucleus $Z$. Explain why a change of the energy from 4.3 (²³⁸U) to 8.8 MeV (²¹²Po) shortens the lifetime by a factor of $10^{23}$ or more.
+? $\int_{r_1}^{r_2}\sqrt{r_2/r-1}\,dr = r_2\left[\arccos\sqrt{s}-\sqrt{s(1-s)}\right]$ with $s = r_1/r_2$.
+> $\gamma = \dfrac1\hbar\int_{r_1}^{r_2}\sqrt{2m\left(\dfrac{2Ze^2}{4\pi\epsilon_0r}-E\right)}dr$, $\ E = \dfrac{2Ze^2}{4\pi\epsilon_0r_2}$ :: from the nucleus to the outer turning point.
+> $= \dfrac{\sqrt{2mE}}\hbar r_2\left[\arccos\sqrt s-\sqrt{s(1-s)}\right]$ :: the integral.
+> $s\ll1$: $\gamma\approx K_1\dfrac Z{\sqrt E}-K_2\sqrt{Zr_1}$, $K_1 = 1.980\ \mathrm{MeV}^{1/2}$, $K_2 = 1.485\ \mathrm{fm}^{-1/2}$ :: expand.
+> U ($Z = 90$, $E = 4.3$, $r_1 = 7.6$ fm): $2\gamma = 94$; Po ($Z = 82$, 8.8, 7.4 fm): $2\gamma = 36$ :: insert.
+> $e^{94-36} = 10^{25}$ :: the exponent does it all. $\ln\tau\propto Z/\sqrt E$ is the law of Geiger and Nuttall, known long before anybody could explain it.
+~ g=lambda Z,E,r:1.980*Z/E**.5-1.485*(Z*r)**.5; near([2*g(90,4.3,7.6),2*g(82,8.8,7.4)],[94.2,36.3],.01); a=1/137.036; mc=3727.4; near(np.pi*a*2*np.sqrt(mc/2),1.980*1.0,.01)
+@ Why the connection needs Airy | 3 | griffiths 9, landau 7, merzbacher 7, shankar 16
+Where does the additional phase $\pi/4$ at a soft turning point come from? Use the asymptotic form of the Airy function, and derive the quantisation rule for a well with two soft ends.
+? Near the turning point the potential is a straight line.
+> $V\approx E+V'(x_0)(x-x_0)$: $\psi = \mathrm{Ai}(z)$, $z = \left(\dfrac{2mV'}{\hbar^2}\right)^{1/3}(x-x_0)$ :: exact for a linear potential, and it dies out in the forbidden region.
+> $z\to-\infty$: $\mathrm{Ai}(z)\to\dfrac{\sin\left(\frac23(-z)^{3/2}+\frac\pi4\right)}{\sqrt\pi(-z)^{1/4}}$ :: the known asymptotic form.
+> $\frac23(-z)^{3/2} = \dfrac1\hbar\int_x^{x_0}p\,dx'$ :: compare with WKB: that's the phase. The $\pi/4$ is what the wave gains by looking a little into the wall.
+> From the right: $\sin\left(\frac1\hbar\int_x^{x_2}p+\frac\pi4\right)$; from the left: $\sin\left(\frac1\hbar\int_{x_1}^xp+\frac\pi4\right)$ :: both must be the same function.
+> Sum of the arguments $= (n+1)\pi$ $\Rightarrow\dfrac1\hbar\int_{x_1}^{x_2}p\,dx = \left(n+\frac12\right)\pi$ :: a sine from the left and one from the right agree up to the sign.
+~ from scipy.special import airy; z=12.; near(airy(-z)[0],np.sin(2/3*z**1.5+np.pi/4)/np.sqrt(np.pi)/z**.25,2e-2)
