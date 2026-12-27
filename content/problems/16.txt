@@ -55,3 +55,52 @@ Two atoms at the large distance $R$ are oscillators with charge $e$: $W = -\dfra
 > Exact: $\omega_\pm = \sqrt{\omega^2\mp\dfrac{2e^2}{4\pi\epsilon_0mR^3}}$, $\ E = \frac\hbar2(\omega_++\omega_-)-\hbar\omega$ :: expand: the same.
 > :: Attraction $\propto-1/R^6$ between any two neutral atoms: their zero-point motions fall into step.
 ~ k=.02; near((np.sqrt(1-k)+np.sqrt(1+k))/2-1,-k*k/8,1e-3)
+@ An oscillator with a slant | 2 | griffiths 7, landau 6, sakurai 5, merzbacher 18
+$H = \frac12p^2+\frac12x^2+gx^3$ ($\hbar = m = \omega = 1$). Calculate the ground-state energy to second order. Why does the molecule expand when it gets warm?
+? $x^3\ket0 = \frac1{2\sqrt2}(3\ket1+\sqrt6\ket3)$.
+= -1.375 | coefficient of g² | 0.001
+> $E^{(1)} = g\bra0x^3\ket0 = 0$ :: odd function.
+> $x^3\ket0 = \dfrac1{2\sqrt2}(a+a^\dagger)^3\ket0 = \dfrac1{2\sqrt2}(3\ket1+\sqrt6\ket3)$ :: apply the ladder operators three times.
+> $E^{(2)} = -g^2\left(\dfrac{9/8}1+\dfrac{6/8}3\right) = -\dfrac{11}8g^2$ :: energy distances 1 and 3.
+> $\langle x\rangle\approx-3g\langle x^2\rangle$ :: from $\langle V'\rangle = 0$: $\langle x\rangle+3g\langle x^2\rangle = 0$.
+> $\langle x\rangle_n = -3g\left(n+\frac12\right)$ :: the higher the level, the further the mean moves to the flat side ($g<0$ for a chemical bond: outwards). This is thermal expansion, down to its quantum remainder at $T=0$.
+~ N=50; a=np.diag(np.sqrt(np.arange(1,N)),1); X=(a+a.T)/2**.5; X3=X@X@X; near(X3[1:4,0],[3/8**.5,0,3**.5/2]); near(-(X3[1,0]**2+X3[3,0]**2/3),-1.375)
+@ A needle in second order | 2 | griffiths 7, zettili 9, landau 6, bransden 8
+In a box of width $a$ there's the weak disturbance $\alpha\,\delta(x-a/2)$. Calculate the energy of the ground state to second order.
+? $\displaystyle\sum_{m=3,5,\dots}\frac1{m^2-1} = \frac14$ (partial fractions).
+= -0.2026 | coefficient c in E⁽²⁾ = c·mα²/ħ² | 0.002
+> $E^{(1)} = \alpha|\psi_1(a/2)|^2 = \dfrac{2\alpha}a$ :: the delta reads off the value.
+> $V_{m1} = \dfrac{2\alpha}a\sin\dfrac{m\pi}2\sin\dfrac\pi2 = \pm\dfrac{2\alpha}a$ for odd $m$, otherwise 0 :: even states have a node there.
+> $E^{(2)} = -\left(\dfrac{2\alpha}a\right)^2\dfrac1{E_1}\displaystyle\sum_{m\,\text{odd}>1}\frac1{m^2-1}$ :: $E_m-E_1 = (m^2-1)E_1$.
+> $\dfrac1{m^2-1} = \dfrac12\left(\dfrac1{m-1}-\dfrac1{m+1}\right)\ \Rightarrow$ sum $= \dfrac12\cdot\dfrac12 = \dfrac14$ :: all the others cancel.
+> $E^{(2)} = -\dfrac{\alpha^2}{a^2E_1} = -\dfrac{2m\alpha^2}{\pi^2\hbar^2}$ :: independent of the width. The exact condition $\tan\frac{ka}2 = -\frac{\hbar^2k}{m\alpha}$ gives the same series.
+~ al=.05; z=brentq(lambda z:np.sin(z)*al+2*z*np.cos(z),1.2,1.7); E=(2*z)**2/2; near((E-np.pi**2/2-2*al)/al**2,-2/np.pi**2,2e-2)
+@ Two equal levels and a third one | 2 | griffiths 7, zettili 9, sakurai 5, cohen 11
+$H = \begin{pmatrix}0&\epsilon&0\\\epsilon&0&\epsilon\\0&\epsilon&1\end{pmatrix}$ with small $\epsilon$. Find all energies to second order in $\epsilon$.
+? First diagonalise the block of the two equal levels.
+> Block: $\ket\pm = \frac1{\sqrt2}(\ket1\pm\ket2)$ with $\pm\epsilon$ :: degenerate perturbation theory, first order.
+> $\bra3V\ket\pm = \pm\dfrac\epsilon{\sqrt2}$ :: only $\ket2$ is connected to $\ket3$.
+> $E_\pm = \pm\epsilon-\dfrac{\epsilon^2/2}{1} = \pm\epsilon-\dfrac{\epsilon^2}2$ :: second order with the distance 1.
+> $E_3 = 1+2\cdot\dfrac{\epsilon^2}2 = 1+\epsilon^2$ :: pushed up by both.
+> Trace: $0+0+1 = 1$ ✓ :: the sum of the energies never changes in this problem: a quick test. Starting with $\ket1,\ket2$ instead of $\ket\pm$, one would have divided by zero.
+~ x=1e-2; near(np.linalg.eigvalsh([[0,x,0],[x,0,x],[0,x,1]]),[-x-x*x/2,x-x*x/2,1+x*x],2e-6)
+@ Hydrogen's polarisability without a sum | 3 | sakurai 5, landau 10, griffiths 7, merzbacher 18
+The second-order sum contains infinitely many states, and the continuum. Avoid it: solve $(H_0-E_0)\psi_1 = -Fz\,\psi_0$ directly with the ansatz $\psi_1 = -Fz(A+Br)\psi_0$ (atomic units).
+? For $z\,g(r)e^{-r}$: $(H_0-E_0)$ gives $z\,e^{-r}\left(-\frac12g''+g'-\frac{2g'}r+\frac gr\right)$.
+= 4.5 | polarisability in units of 4πε₀a³ | 0.001
+> $g = A+Br:\quad B-\dfrac{2B}r+\dfrac Ar+B = 1$ :: insert into the hint; the right side must be 1.
+> $A = 2B,\ 2B = 1\ \Rightarrow\ g = 1+\dfrac r2$ :: compare the powers of $r$.
+> $E^{(2)} = \bra{\psi_0}Fz\ket{\psi_1} = -F^2\left\langle z^2\left(1+\tfrac r2\right)\right\rangle$ :: definition of the second order.
+> $\langle z^2\rangle = \dfrac{\langle r^2\rangle}3 = 1,\quad\dfrac{\langle r^3\rangle}6 = \dfrac{7.5}6 = \dfrac54$ :: averages in the ground state.
+> $E^{(2)} = -\dfrac94F^2 = -\dfrac12\alpha F^2\ \Rightarrow\ \alpha = \dfrac92$ :: exact, including all the states of the continuum, in five lines (Dalgarno and Lewis). Bound states alone would give only 3.66.
+~ m=lambda k:4*quad(lambda r:r**(2+k)*np.exp(-2*r),0,60)[0]; near(2*(m(2)/3+m(3)/6),4.5)
+@ An average for free | 1 | griffiths 7, landau 5, sakurai 5, weinberg 5
+Calculate $\left\langle\dfrac1r\right\rangle$ and $\left\langle\dfrac1{r^2}\right\rangle$ for all states of hydrogen with $\dfrac{\partial E}{\partial\lambda} = \left\langle\dfrac{\partial H}{\partial\lambda}\right\rangle$.
+? As parameters use $e^2$, and $l$ in the radial equation, with $n = n_r+l+1$.
+= 0.08333 | ⟨1/r²⟩·a² for 2p | 0.002
+> $H_l = \dfrac{p_r^2}{2m}+\dfrac{\hbar^2l(l+1)}{2mr^2}-\dfrac kr,\quad E = -\dfrac{mk^2}{2\hbar^2(n_r+l+1)^2}$ :: $l$ may be any real number here.
+> $\lambda = k:\ -\left\langle\dfrac1r\right\rangle = -\dfrac{mk}{\hbar^2n^2}\ \Rightarrow\ \left\langle\dfrac1r\right\rangle = \dfrac1{n^2a}$ :: first average.
+> $\lambda = l:\ \dfrac{\hbar^2(2l+1)}{2m}\left\langle\dfrac1{r^2}\right\rangle = \dfrac{mk^2}{\hbar^2n^3}$ :: with $n_r$ fixed.
+> $\left\langle\dfrac1{r^2}\right\rangle = \dfrac1{n^3\left(l+\frac12\right)a^2}$ :: second average; needed for the fine structure.
+> 2p: $\dfrac1{8\cdot1.5} = \dfrac1{12}$ :: check with $R\propto re^{-r/2}$: $\int r^2e^{-r}dr/\int r^4e^{-r}dr = \frac2{24}$ ✓.
+~ near(quad(lambda r:r*r*np.exp(-r),0,80)[0]/quad(lambda r:r**4*np.exp(-r),0,80)[0],1/12)

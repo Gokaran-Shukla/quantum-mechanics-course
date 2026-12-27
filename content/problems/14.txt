@@ -44,3 +44,41 @@ In a sample each spin sees a slightly different field, and the signal after a 90
 > $-\delta\tau+\delta\tau = 0$ at $2\tau$, for every δ :: the runners meet again on the starting line.
 > Fluctuations in time: $\int_0^\tau\delta\,dt-\int_\tau^{2\tau}\delta\,dt\neq0$ :: these losses ($T_2$) are irreversible. The echo separates disorder from true decoherence.
 ~ rng=np.random.default_rng(0); d=rng.normal(size=20000)*3; assert abs(np.exp(1j*d*4).mean())<.02; near(abs(np.exp(1j*(-d*4+d*4)).mean()),1)
+@ Three questions for one spinor | 1 | griffiths 4, sakurai 1, zettili 5, cohen 4
+A spin is in the state $\chi = \frac15\begin{pmatrix}3\\4i\end{pmatrix}$. Find the probabilities for $+\frac\hbar2$ along $z$, $x$ and $y$, and the direction in which the spin points.
+? $\ket{+x} = \frac1{\sqrt2}(1,1)$, $\ket{+y} = \frac1{\sqrt2}(1,i)$.
+= 0.98 | probability along y | 0.001
+> $P_z = \frac9{25} = 0.36$ :: upper component.
+> $P_x = \left|\frac{3+4i}{5\sqrt2}\right|^2 = \frac{25}{50} = 0.5$ :: no preference.
+> $P_y = \left|\frac{3+(-i)(4i)}{5\sqrt2}\right|^2 = \frac{49}{50} = 0.98$ :: the bra contains $-i$.
+> $n_i = 2P_i-1:\ \mathbf n = (0,\,0.96,\,-0.28)$ :: a unit vector: $0.96^2+0.28^2 = 1$ ✓. In this direction the result would be certain.
+~ v=np.array([3,4j])/5; near(abs(np.array([1,-1j])@v)**2/2,.98); near(.96**2+.28**2,1)
+@ How far apart are the two beams? | 1 | griffiths 4, feynman 5, bransden 1, cohen 4
+Silver atoms (mass $1.79\times10^{-25}$ kg, speed 540 m/s) fly through 3.5 cm of a field with the gradient 1000 T/m. How far apart are the two beams at the end of the magnet, and 50 cm behind it?
+? $F = \pm\mu_B\,\partial B/\partial z$.
+= 6.43e-3 | distance at the screen in metres | 0.02
+> $a = \dfrac{\mu_BB'}M = 5.18\times10^4$ m/s² :: one unpaired electron: $\mu_z = \pm\mu_B$. 5000 times the acceleration of gravity.
+> $t = \dfrac Lv = 65$ µs, $\ \delta = \frac12at^2 = 0.109$ mm :: at the end of the magnet; both beams: 0.22 mm apart.
+> $v_z = at = 3.36$ m/s, $\ v_zt' = 3.36\cdot\dfrac{0.5}{540} = 3.11$ mm :: straight on after the magnet.
+> $2(3.11+0.11)$ mm $= 6.4$ mm :: easily visible. Stern and Gerlach in 1922 had a fifth of a millimetre, made visible by the sulphur from cheap cigars.
+~ a=muB*1000/1.79e-25;t=.035/540; near(2*(a*t*.5/540+.5*a*t*t),6.43e-3,5e-3)
+@ A colour centre in diamond | 2 | sakurai 3, landau 8, cohen 4, griffiths 4
+The NV centre in diamond has the spin 1 with $H = DS_z^2/\hbar^2+\dfrac{g\mu_BB}\hbar S_z$, $D/h = 2.87$ GHz, $g = 2.00$. Find the levels and the two resonance frequencies. How does one measure a magnetic field with it? What happens if the field points along $x$?
+? For $B\parallel z$, $H$ is already diagonal.
+= 28.0 | shift of a line per tesla in GHz | 0.005
+> $E(m) = Dm^2+g\mu_BBm$ :: $0$ and $D\pm g\mu_BB$.
+> $h\nu_\pm = D\pm g\mu_BB$ :: from $m=0$ to $\pm1$.
+> $\nu_+-\nu_- = \dfrac{2g\mu_BB}h = 56\text{ GHz/T}\cdot B$ :: the difference doesn't contain $D$, which changes with temperature. 1 µT gives 56 kHz.
+> $B\parallel x$: $E = D,\ \dfrac D2\pm\sqrt{\dfrac{D^2}4+(g\mu_BB)^2}$ :: diagonalise in the basis $\frac1{\sqrt2}(\ket1\pm\ket{-1}),\ket0$: only the symmetric state couples.
+> :: To first order a transverse field does nothing. So four crystal directions together measure the vector $\mathbf B$, with a sensor of the size of one atom.
+~ near(2*muB/h/1e9,28.0,2e-3); s=2**-.5; Sx=s*np.array([[0,1,0],[1,0,1],[0,1,0]]); near(np.linalg.eigvalsh(np.diag([1,0,1.])+.3*Sx),sorted([1,.5+(.25+.09)**.5,.5-(.25+.09)**.5]))
+@ A large spin made of small ones | 2 | landau 8, sakurai 3, messiah 13, ballentine 7
+A spin $j$ can be built from $2j$ spins ½ in a symmetric state. All of them point in the direction $\theta$. Find the probabilities of the values $m$ when $J_z$ is measured, and the relative width for large $j$.
+? Each small spin is up with the probability $p = \cos^2\frac\theta2$.
+= 0.3164 | P(m = 2) for j = 2 and θ = 60° | 0.002
+> $m = \frac12(k-(2j-k)) = k-j$ :: $k$ = number of spins that are up.
+> $P(m) = \dbinom{2j}{j+m}\cos^{2(j+m)}\dfrac\theta2\,\sin^{2(j-m)}\dfrac\theta2$ :: independent spins: a binomial distribution. This is also the square of the rotation matrix $d^j_{mj}(\theta)$.
+> $\langle m\rangle = 2jp-j = j\cos\theta$ :: like a classical vector.
+> $\sigma_m = \sqrt{2jp(1-p)} = \sqrt{\dfrac j2}\sin\theta$ :: variance of the binomial distribution.
+> $\dfrac{\sigma_m}j\propto\dfrac1{\sqrt j}\to0$ :: a gyroscope with $j\sim10^{34}$ has a sharp direction. That's how the classical world begins.
+~ j=2; m=np.arange(j,-j-1,-1.); Jp=np.diag(np.sqrt(j*(j+1)-m[1:]*(m[1:]+1)),1); U=expm(-1j*np.pi/3*(Jp-Jp.T)/2j); near(abs(U[:,0])**2,[comb(4,int(j+x))*.75**(j+x)*.25**(j-x) for x in m])

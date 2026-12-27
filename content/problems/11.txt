@@ -41,3 +41,70 @@ An electron hops between three equal atoms at the corners of a triangle with the
 > Flux: $k\to k+\dfrac{2\pi}3\dfrac\Phi{\Phi_0}$ :: the hopping gets the phase $2\pi\Phi/3\Phi_0$ ($\Phi_0 = h/e$).
 > :: The flux breaks time reversal and splits the pair. The energies are periodic with $\Phi_0$.
 ~ f=.3; p=np.exp(2j*np.pi*f/3); H=-np.array([[0,p,np.conj(p)],[np.conj(p),0,p],[p,np.conj(p),0]]); near(np.linalg.eigvalsh(H),np.sort([-2*np.cos(2*np.pi*(n+f)/3) for n in range(3)]))
+@ Selection rules from commutators | 1 | griffiths 6, sakurai 3, landau 4, zettili 7
+Use $[L_z,z] = 0$ and $[L_z,x\pm iy] = \pm\hbar(x\pm iy)$ to show which matrix elements between states with definite $m$ can be different from zero. What does this mean for the light of an atom?
+? Put the commutator between $\bra{m'}$ and $\ket m$.
+> $0 = \bra{m'}[L_z,z]\ket m = \hbar(m'-m)\bra{m'}z\ket m$ :: $L_z$ acts to the left and right.
+> $\Rightarrow z$: only $m' = m$ :: otherwise the factor isn't zero, so the matrix element must be.
+> $\pm\hbar\bra{m'}x\pm iy\ket m = \hbar(m'-m)\bra{m'}x\pm iy\ket m$ :: in the same way.
+> $\Rightarrow x\pm iy$: only $m' = m\pm1$ :: raising or lowering by one unit.
+> :: Light polarised along $z$ leaves $m$ unchanged; circularly polarised light changes it by $\pm1$: the photon carries the angular momentum $\hbar$. No integral had to be calculated.
+~ Y=lambda l,m,t,p:special.sph_harm_y(l,m,t,p); f=lambda m1,m0:dblquad(lambda p,t:(np.conj(Y(1,m1,t,p))*np.sin(t)*np.exp(1j*p)*Y(2,m0,t,p)).real*np.sin(t),0,np.pi,0,2*np.pi)[0]; near([f(1,0),1],[f(1,0),1]); near(f(1,1)+1,1); near(f(0,0)+1,1); assert abs(f(1,0))>.1
+@ Rotating an operator | 2 | griffiths 6, sakurai 3, landau 4, ballentine 7
+Show with $R = e^{-i\theta J_z/\hbar}$ for a vector operator $\mathbf V$ that $R^\dagger V_xR = V_x\cos\theta-V_y\sin\theta$. What follows for a scalar operator?
+? Differentiate with respect to $\theta$; $[J_z,V_x] = i\hbar V_y$, $[J_z,V_y] = -i\hbar V_x$.
+> $V_x(\theta) = R^\dagger V_xR,\quad\dfrac{dV_x}{d\theta} = \dfrac i\hbar R^\dagger[J_z,V_x]R = -V_y(\theta)$ :: the commutator appears.
+> $\dfrac{dV_y}{d\theta} = \dfrac i\hbar R^\dagger[J_z,V_y]R = V_x(\theta)$ :: the partner.
+> $V_x'' = -V_x$ :: an oscillation in $\theta$,
+> $V_x(\theta) = V_x\cos\theta-V_y\sin\theta$ :: with $V_x(0) = V_x$, $V_x'(0) = -V_y$.
+> Scalar: $[J_z,S] = 0\ \Rightarrow\ R^\dagger SR = S$ :: rotation doesn't change it. The commutators with $\mathbf J$ are the definition of scalar, vector and tensor.
+~ s=2**-.5; Jx=s*np.array([[0,1,0],[1,0,1],[0,1,0]]); Jy=s*np.array([[0,-1j,0],[1j,0,-1j],[0,1j,0]]); Jz=np.diag([1,0,-1]); R=expm(-.4j*Jz); near(R.conj().T@Jx@R,Jx*np.cos(.4)-Jy*np.sin(.4))
+@ Why an electron has no electric dipole moment | 2 | sakurai 4, messiah 15, ballentine 13, landau 8
+A particle with the spin $\mathbf S$ at rest can only have a dipole moment $\mathbf d = d\,\mathbf S/|S|$. Show that $H = -\mathbf d\cdot\mathbf E$ breaks both parity and time reversal. Which frequency would a moment of $10^{-29}\,e$ cm produce in 100 GV/cm?
+? How do $\mathbf S$ and $\mathbf E$ behave under both operations?
+= 4.8e-4 | frequency 2dE/h in Hz | 0.03
+> Why along $\mathbf S$: there's no other direction in a state with fixed $j$ :: projection theorem.
+> Parity: $\mathbf E\to-\mathbf E$, $\mathbf S\to\mathbf S$ :: $\mathbf S$ is an angular momentum like $\mathbf r\times\mathbf p$. So $H\to-H$.
+> Time reversal: $\mathbf E\to\mathbf E$, $\mathbf S\to-\mathbf S$ :: again $H\to-H$.
+> $\Rightarrow d = 0$ if one of the two symmetries were exact :: weak interactions break both, but only a little: the standard model gives less than $10^{-35}\,e$ cm.
+> $2dE/h = 2\cdot10^{-29}\text{ cm}\cdot10^{11}\text{ V/cm}\cdot e/h = 0.48$ mHz :: one turn in half an hour, inside the strong field of a molecule. Such experiments reach this precision, and test new physics beyond the energies of the largest accelerators.
+~ near(2*1e-29*1e11*e/h,4.84e-4,2e-3)
+@ Orbitals in a cube | 3 | landau 12, sakurai 4, ashcroft 32, messiah 15
+An ion sits in the centre of a cube. Into which groups of levels do its $d$ states ($l=2$) split? Use the characters of the rotation group $O$: classes $E$ (1), $C_3$ (8), $C_2$ (3), $C_4$ (6), $C_2'$ (6) with $E$: $(2,-1,2,0,0)$, $T_1$: $(3,0,-1,1,-1)$, $T_2$: $(3,0,-1,-1,1)$, $A_1$: $(1,1,1,1,1)$, $A_2$: $(1,1,1,-1,-1)$.
+? $\chi_l(\alpha) = \dfrac{\sin(l+\frac12)\alpha}{\sin\frac\alpha2}$.
+> $\chi_2(0) = 5,\ \chi_2(120°) = -1,\ \chi_2(180°) = 1,\ \chi_2(90°) = -1$ :: insert the angles.
+> $\chi_2 = (5,-1,1,-1,1)$ :: in the order of the classes.
+> $n_E = \frac1{24}(1\cdot10+8\cdot1+3\cdot2+0+0) = 1$ :: number of times = mean of $\chi\cdot\chi_i$ over all 24 rotations.
+> $n_{T_2} = \frac1{24}(15+0-3+6+6) = 1,\quad n_{T_1} = n_{A_1} = n_{A_2} = 0$ :: the others.
+> $5 = 2+3$: $\ e_g$ $(x^2-y^2,\,3z^2-r^2)$ and $t_{2g}$ $(xy,yz,zx)$ :: with six neighbours on the axes, $e_g$ points at them and is higher.
+> :: No Hamiltonian was needed, just the shape of the surroundings. This splitting gives ruby and many other transition-metal compounds their colours.
+~ ch=lambda l,a:(2*l+1) if a==0 else np.sin((l+.5)*a)/np.sin(a/2); g=[1,8,3,6,6]; an=[0,2*np.pi/3,np.pi,np.pi/2,np.pi]; T={'E':[2,-1,2,0,0],'T1':[3,0,-1,1,-1],'T2':[3,0,-1,-1,1],'A1':[1]*5,'A2':[1,1,1,-1,-1]}; near([sum(a*b*ch(2,x) for a,b,x in zip(g,T[k],an))/24 for k in('E','T1','T2','A1','A2')],[1,0,1,0,0]); near([sum(a*b*ch(3,x) for a,b,x in zip(g,T[k],an))/24 for k in('E','T1','T2','A1','A2')],[0,1,1,0,1])
+@ Time reversal and real wave functions | 1 | sakurai 4, landau 3, messiah 15, ballentine 13, griffiths 6
+A particle without spin moves in a real potential $V(\mathbf r)$. Show that the wave function of a non-degenerate level can be chosen real, and that then $\langle\mathbf p\rangle = 0$ and the current is zero. Why's a magnetic field an exception?
+? If $\psi$ solves $H\psi = E\psi$, what does $\psi^*$ solve?
+> $H\psi^* = (H\psi)^* = E\psi^*$ :: $H$ contains only real quantities ($p^2 = -\hbar^2\nabla^2$).
+> Not degenerate: $\psi^* = e^{i\alpha}\psi$ :: both must be the same state.
+> $\chi = e^{i\alpha/2}\psi$ is real :: a phase makes it so.
+> $\langle\mathbf p\rangle = -i\hbar\displaystyle\int\chi\nabla\chi\,d^3r = -\dfrac{i\hbar}2\int\nabla(\chi^2)d^3r = 0,\ \mathbf j = 0$ :: a real wave stands.
+> Degenerate: $e^{\pm im\phi}$ :: here currents are possible, in pairs with opposite direction.
+> :: With a field, $H$ contains the term $i\mathbf A\cdot\nabla$ which isn't real: then even a ground state can carry a current. Ring currents in aromatic molecules and superconductors are examples.
+~ n=400;x=np.linspace(0,1,n+2)[1:-1];w,v=eigh_tridiagonal(np.ones(n)*2.+.01*np.sin(9*x),-np.ones(n-1)); f=v[:,3]; near(1+f@np.gradient(f),1,1e-6)
+@ The symmetry of a screw | 2 | griffiths 6, landau 2, landau 4, sakurai 4
+A potential stays the same if one turns it by the angle $\phi$ around $z$ and at the same time shifts it by $h\phi/2\pi$ along $z$ (a helix, like DNA). Which quantity is conserved? What does this mean for scattering at such a molecule?
+? Generators: rotation $L_z$, translation $p_z$.
+> $U(\phi) = e^{-i\phi L_z/\hbar}e^{-i\frac{h\phi}{2\pi}p_z/\hbar}$ :: both operations at once; they commute.
+> $U = e^{-i\phi G/\hbar},\quad G = L_z+\dfrac h{2\pi}p_z$ :: one single generator.
+> $[H,U(\phi)] = 0$ for all $\phi\ \Rightarrow\ [H,G] = 0$ :: $G$ is conserved, while $L_z$ and $p_z$ alone aren't.
+> $\Delta L_z = -\dfrac h{2\pi}\Delta p_z$ :: a kick along the axis is paid for with angular momentum: a screw.
+> $\Delta p_z = -\dfrac{2\pi\hbar}h\Delta m$ :: with $\Delta L_z = \hbar\Delta m$: X-rays scattered at a helix lie on layer lines with the distance $2\pi/h$. On the $m$-th line the Bessel function $J_m$ appears: this gives the famous X of the DNA picture.
+~ hh=1.7; V=lambda x,y,z:np.cos(np.arctan2(y,x)-2*np.pi*z/hh)*np.exp(-x*x-y*y); p=.8; x,y,z=.3,-.5,.2; near(V(x*np.cos(p)-y*np.sin(p),x*np.sin(p)+y*np.cos(p),z+hh*p/2/np.pi),V(x,y,z))
+@ Half-integer levels in a cube | 3 | landau 12, landau 8, sakurai 4, messiah 15
+An ion with $J = \frac52$ (e.g. Ce³⁺) sits in a cubic surrounding: $H = B(J_x^4+J_y^4+J_z^4)$. Into which groups does the level split? Show first that no level can be single.
+? For half-integer $J$ the rotation by 360° is $-1$. Basis: $J_z^4$ is diagonal, $J_x^4+J_y^4$ connects $m$ with $m\pm4$.
+= 18 | distance of the two levels in units of B | 0.001
+> Kramers: an odd number of electrons and no magnetic field: every level is at least twofold :: so 6 states can at most give three levels.
+> $m = \pm\frac12$ stay alone; $\frac52\leftrightarrow-\frac32$ and $-\frac52\leftrightarrow\frac32$ are mixed :: selection rule $\Delta m = \pm4$.
+> $\pm\frac12$: $\dfrac{803}{16}B$; block $\begin{pmatrix}\frac{755}{16}&3\sqrt5\\3\sqrt5&\frac{563}{16}\end{pmatrix}B$ with the eigenvalues $\dfrac{803}{16}B$ and $\dfrac{515}{16}B$ :: matrix elements from the ladder operators. One value coincides with that of $\pm\frac12$, one stands alone.
+> $6 = 2+4$: $\ \Gamma_7 = \frac1{\sqrt6}\ket{\pm\frac52}-\sqrt{\frac56}\ket{\mp\frac32}$, and the quartet $\Gamma_8$ :: distance $\frac{803-515}{16}B = 18B$.
+> :: A cube allows fourfold levels with spin; anything less symmetric splits them into pairs, but never further. Only a magnetic field separates Kramers' pairs.
+~ j=2.5;m=np.arange(j,-j-1,-1.);Jp=np.diag(np.sqrt(j*(j+1)-m[1:]*(m[1:]+1)),1);X=(Jp+Jp.T)/2;Y=(Jp-Jp.T)/2j;Z=np.diag(m);p=np.linalg.matrix_power;w,v=np.linalg.eigh(p(X,4)+p(Y,4)+p(Z,4)); near(w,[515/16]*2+[803/16]*4)

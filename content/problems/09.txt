@@ -34,3 +34,22 @@ $V = \lambda(x^2-a^2)^2$. Calculate the action of the path in imaginary time tha
 > $\Delta E\propto e^{-S_E/\hbar}$ :: with a prefactor of the order $\hbar\omega\sqrt{S_E/\hbar}$.
 > :: No power of $\hbar$ appears in the exponent's expansion: the splitting can't be found in any order of perturbation theory. It's the same exponent as in the WKB approximation.
 ~ l,a=1.,1.; near(quad(lambda x:np.sqrt(2*l)*(a*a-x*x),-a,a)[0],4/3*2**.5); f=lambda g:(lambda w:w[1]-w[0])(eigh_tridiagonal(g*g/D**2+(X*X-1)**2,np.full(1999,-g*g/2/D**2),select='i',select_range=(0,1))[0]); X=np.linspace(-2.2,2.2,2000); D=X[1]-X[0]; S=4/3*2**.5; y=lambda g:np.log(f(g)/g**.5); near((y(.1)-y(.12))/(1/.1-1/.12),-S,.06)
+@ The oscillator's propagator | 2 | sakurai 2, shankar 8, feynman 3, landau 7
+The classical action of the oscillator from $x_0$ to $x$ in the time $t$ is $S = \dfrac{m\omega}{2\sin\omega t}\left[(x^2+x_0^2)\cos\omega t-2xx_0\right]$. Write down the propagator, and read off the energies from it by setting $x = x_0$ and integrating.
+? For a quadratic $L$: $K = \sqrt{\dfrac i{2\pi\hbar}\dfrac{\partial^2S}{\partial x\partial x_0}}\,e^{iS/\hbar}$.
+> $\dfrac{\partial^2S}{\partial x\partial x_0} = -\dfrac{m\omega}{\sin\omega t}$ :: only the mixed term.
+> $K = \sqrt{\dfrac{m\omega}{2\pi i\hbar\sin\omega t}}\;e^{iS/\hbar}$ :: exact, since $L$ is quadratic. For $\omega\to0$ it becomes the free propagator.
+> $S(x,x) = -m\omega x^2\tan\dfrac{\omega t}2$ :: $\cos\omega t-1 = -2\sin^2\frac{\omega t}2$.
+> $\displaystyle\int K(x,x)dx = \sqrt{\frac{m\omega}{2\pi i\hbar\sin\omega t}}\sqrt{\frac{\pi\hbar}{im\omega\tan\frac{\omega t}2}} = \frac1{2i\sin\frac{\omega t}2}$ :: Gaussian integral.
+> $= \dfrac{e^{-i\omega t/2}}{1-e^{-i\omega t}} = \displaystyle\sum_{n=0}^\infty e^{-i(n+\frac12)\omega t}$ :: geometric series: the exponents are the energies $\left(n+\frac12\right)\hbar\omega$, found without any wave function.
+~ b=1.3; K=lambda x:np.sqrt(1/(2*np.pi*np.sinh(b)))*np.exp(-x*x*np.tanh(b/2)); near(quad(K,-20,20)[0],1/(2*np.sinh(b/2))); near(1/(2*np.sinh(b/2)),sum(np.exp(-(n+.5)*b) for n in range(60)))
+@ Gravity in a quantum phase | 2 | sakurai 2, ballentine 5, weinberg 10
+A neutron beam ($\lambda = 1.42$ Å) is split; the two paths enclose a rectangle of $10\text{ cm}^2$. The interferometer is turned until one path lies above the other. By how many fringes does the pattern shift?
+? The upper path is longer in *time* with a smaller momentum: $\Delta p = -\dfrac{m^2gH}{p}$.
+= 8.9 | number of fringes | 0.02
+> $\dfrac{p'^2}{2m}+mgH = \dfrac{p^2}{2m}$ :: energy conservation at the height $H$.
+> $p-p'\approx\dfrac{m^2gH}p$ :: since $mgH\approx10^{-9}$ eV is tiny compared with 0.04 eV.
+> $\Delta\varphi = \dfrac{(p-p')L}\hbar = \dfrac{m^2gHL}{\hbar p} = \dfrac{m^2gA\lambda}{2\pi\hbar^2}$ :: the area counts; the vertical parts are passed on both paths in the same way.
+> $\Delta\varphi\approx56$, i.e. $\dfrac{56}{2\pi} = 8.9$ fringes :: seen by Colella, Overhauser and Werner in 1975.
+> :: Classically the mass drops out of free fall. Here $m/\hbar$ remains: gravity and quantum mechanics in one single formula.
+~ mn=1.674927e-27; near(mn**2*9.81*1e-3*1.42e-10/(2*np.pi*hbar**2)/2/np.pi,8.9,3e-3)

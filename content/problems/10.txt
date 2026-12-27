@@ -46,3 +46,54 @@ Where does the additional phase $\pi/4$ at a soft turning point come from? Use t
 > From the right: $\sin\left(\frac1\hbar\int_x^{x_2}p+\frac\pi4\right)$; from the left: $\sin\left(\frac1\hbar\int_{x_1}^xp+\frac\pi4\right)$ :: both must be the same function.
 > Sum of the arguments $= (n+1)\pi$ $\Rightarrow\dfrac1\hbar\int_{x_1}^{x_2}p\,dx = \left(n+\frac12\right)\pi$ :: a sine from the left and one from the right agree up to the sign.
 ~ from scipy.special import airy; z=12.; near(airy(-z)[0],np.sin(2/3*z**1.5+np.pi/4)/np.sqrt(np.pi)/z**.25,2e-2)
+@ A logarithm for heavy quarks | 2 | griffiths 9, landau 7, sakurai 2, merzbacher 7
+$V = V_0\ln(r/a)$ holds quark and antiquark together. Find the $s$ levels in the WKB approximation (condition $\int_0^{r_2}p\,dr = (n-\frac14)\pi\hbar$). How do the distances depend on the mass?
+? $r = r_2u$; $\int_0^1\sqrt{-\ln u}\,du = \dfrac{\sqrt\pi}2$.
+= 0.8473 | (E₂ − E₁)/V₀ | 0.002
+> $r_2 = ae^{E/V_0}$ :: turning point.
+> $p = \sqrt{2m(E-V)} = \sqrt{2mV_0}\sqrt{\ln\dfrac{r_2}r}$ :: insert $E = V_0\ln(r_2/a)$.
+> $\sqrt{2mV_0}\,r_2\dfrac{\sqrt\pi}2 = \left(n-\tfrac14\right)\pi\hbar$ :: integral from the hint.
+> $E_n = V_0\ln\left[\left(n-\tfrac14\right)\dfrac\hbar a\sqrt{\dfrac{2\pi}{mV_0}}\right]$ :: solve for $E$.
+> $E_{n+1}-E_n = V_0\ln\dfrac{n+3/4}{n-1/4}$ :: **without the mass**. Observed: 589 MeV between the first two levels for charm quarks, 563 MeV for bottom quarks, which are three times as heavy. (The exact first distance is 0.803 V₀: for the lowest levels WKB is 5 % off.)
+~ n=4000; r=np.linspace(0,40,n+2)[1:-1]; d=r[1]-r[0]; w=eigh_tridiagonal(1/d**2+np.log(r),-.5/d**2*np.ones(n-1),select='i',select_range=(0,1))[0]; near(w[1]-w[0],np.log(7/3),.06); near(w[1]-w[0],.8031,2e-3)
+@ Hydrogen by WKB | 2 | griffiths 9, landau 7, merzbacher 7, messiah 11
+Use the condition $\int_{r_1}^{r_2}p\,dr = \left(n_r+\frac12\right)\pi\hbar$ with $p^2 = 2m\left(E+\dfrac{k}r-\dfrac{L^2}{2mr^2}\right)$. Compare $L^2 = l(l+1)\hbar^2$ with $L^2 = \left(l+\frac12\right)^2\hbar^2$.
+? $\displaystyle\int_{r_1}^{r_2}\frac1r\sqrt{(r-r_1)(r_2-r)}\,dr = \frac\pi2(\sqrt{r_2}-\sqrt{r_1})^2$.
+> $p = \dfrac{\sqrt{2m|E|}}r\sqrt{(r-r_1)(r_2-r)}$ :: $r_1,r_2$ are the turning points,
+> $r_1+r_2 = \dfrac k{|E|},\quad r_1r_2 = \dfrac{L^2}{2m|E|}$ :: comparison of coefficients.
+> $\dfrac\pi2\sqrt{2m|E|}\left(\dfrac k{|E|}-\dfrac{2L}{\sqrt{2m|E|}}\right) = \pi\left(k\sqrt{\dfrac m{2|E|}}-L\right)$ :: the integral.
+> $E = -\dfrac{mk^2}{2\left[(n_r+\frac12)\hbar+L\right]^2}$ :: solve for $E$.
+> $L = \left(l+\frac12\right)\hbar:\ E = -\dfrac{\text{Ry}}{(n_r+l+1)^2}$ :: exact! With $\sqrt{l(l+1)}$ the ground state would be $-4$ Ry instead of $-1$.
+> :: The reason (Langer): at $r\to0$ WKB fails. With $r = e^x$ the axis begins at $-\infty$, and just this $\frac14$ is added to $l(l+1)$.
+~ r1,r2=.3,2.; near(quad(lambda r:np.sqrt((r-r1)*(r2-r))/r,r1,r2)[0],np.pi/2*(r2**.5-r1**.5)**2,1e-5); L=1.5;E=-.5/9; a=1/abs(E); b=L*L/2/abs(E); s=(a*a/4-b)**.5; f=quad(lambda r:np.sqrt(np.maximum(2*(E+1/r)-L*L/r/r,0)),a/2-s,a/2+s,limit=200)[0]; near(f,1.5*np.pi,1e-4)
+@ The top of a barrier | 3 | landau 7, merzbacher 7, griffiths 9
+Near its top each barrier is a parabola, $V = V_0-\frac12m\omega^2x^2$. The exact transmission is $T = \dfrac1{1+e^{-2\pi(E-V_0)/\hbar\omega}}$. Show that for $E<V_0$ the tunnelling formula follows from it, and find $T$ at $E = V_0$ and at $E = V_0+\frac12\hbar\omega$.
+? $\int|p|dx$ over half a circle in the variables $m\omega x$ and $|p|$.
+= 0.9586 | T for E = V₀ + ħω/2 | 0.002
+> $|p| = \sqrt{2m(V_0-E)-m^2\omega^2x^2}$ :: under the barrier.
+> $\displaystyle\int|p|dx = \frac\pi2\cdot\frac{2m(V_0-E)}{m\omega} = \frac{\pi(V_0-E)}\omega$ :: area of a half ellipse.
+> $T_{\text{WKB}} = e^{-2\int|p|dx/\hbar} = e^{-2\pi(V_0-E)/\hbar\omega}$ :: this is the exact formula for $V_0-E\gg\hbar\omega$.
+> $E = V_0:\ T = \frac12$ :: classically the particle would stop at the top. Quantum mechanics tosses a coin.
+> $E = V_0+\frac12\hbar\omega:\ T = \dfrac1{1+e^{-\pi}} = 0.959$ :: 4 % are reflected although they have enough energy.
+> :: The same function as a Fermi distribution, with the "temperature" $\hbar\omega/2\pi k_B$: the rate of chemical reactions at low temperature.
+~ near(1/(1+np.exp(-np.pi)),.9586,1e-4); a=.03;V0=1.;w=a*2**.5; E=V0+w/2; k=(2*E)**.5; s=np.pi*k/a; q=np.pi/2*np.sqrt(8*V0/a**2-1); near(1/(1+np.exp(2*(q-s))),.9586,3e-3)
+@ Neighbouring levels tick like a clock | 1 | landau 7, griffiths 9, messiah 6, bransden 1
+Derive from $\oint p\,dx = 2\pi\hbar\left(n+\frac12\right)$ that the distance of neighbouring levels is $\hbar\omega$, with $\omega$ the *classical* frequency at this energy. Test it with hydrogen at $n = 100$.
+? $\partial p/\partial E = 1/v$.
+= 6.58 | frequency in GHz | 0.02
+> $\dfrac{d}{dE}\displaystyle\oint p\,dx = \oint\frac{dx}v = T$ :: the period of the classical motion.
+> $T\,\Delta E = 2\pi\hbar\,\Delta n$ :: for one step $\Delta n = 1$:
+> $\Delta E = \dfrac{2\pi\hbar}T = \hbar\omega$ :: result.
+> Hydrogen: $\Delta E\approx\dfrac{2\text{Ry}}{n^3}$, $\ \nu = \dfrac{2\cdot3.29\times10^{15}\text{ Hz}}{10^6} = 6.58$ GHz :: from the levels.
+> Orbit: $r = n^2a_0,\ v = \dfrac{\alpha c}n\ \Rightarrow\ \dfrac v{2\pi r} = \dfrac{\alpha c}{2\pi a_0n^3} = 6.58$ GHz :: the same: Bohr's correspondence principle. Radio telescopes receive such lines from interstellar gas.
+~ near(2*Ry*e/h/1e6/1e9,6.58,1e-3); near(alpha*c/2/np.pi/a0/1e6/1e9,6.58,1e-3)
+@ Tunnelling between bands | 2 | griffiths 9, landau 7, ashcroft 12, mahan 3
+In a semiconductor with the gap $E_g$ a strong field $F$ tilts the bands. Calculate the tunnelling probability from the valence into the conduction band with a triangular barrier of height $E_g$. $E_g = 1.1$ eV, $m^* = 0.1\,m_e$, $F = 10^8$ V/m.
+? Width of the barrier: $E_g/eF$.
+= 1.5e-11 | T | 0.1
+> $\kappa(x) = \dfrac1\hbar\sqrt{2m^*(E_g-eFx)}$ :: under the barrier.
+> $\displaystyle\int_0^{E_g/eF}\kappa\,dx = \frac{2\sqrt{2m^*}E_g^{3/2}}{3\hbar eF}$ :: elementary integral.
+> $T = \exp\left(-\dfrac{4\sqrt{2m^*}E_g^{3/2}}{3\hbar eF}\right)$ :: WKB.
+> $= e^{-24.9} = 1.5\times10^{-11}$ :: with the numbers given. At $2\times10^8$ V/m: $e^{-12.5} = 4\times10^{-6}$.
+> :: Doubling the field makes a difference of five powers of ten: the current starts practically at one voltage. Zener diodes use this as a voltage standard.
+~ f=lambda m:4*(2*m*me)**.5*(1.1*e)**1.5/(3*hbar*e*1e8); near(f(.1),24.92,1e-3)

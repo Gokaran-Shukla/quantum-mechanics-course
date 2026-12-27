@@ -55,3 +55,22 @@ Two levels approach with $\epsilon_1-\epsilon_2 = \alpha t$ and are coupled by $
 > $1-e^{-2\pi V^2/\hbar\alpha}\approx\dfrac{2\pi V^2}{\hbar\alpha}$ :: the exact formula agrees for a fast passage.
 > :: Slow ($\hbar\alpha\ll V^2$): the system follows the lower curve and changes its character. Fast: it jumps across the gap and keeps its character.
 ~ V,a=.35,1.; f=lambda t,y:-1j*np.array([a*t/2*y[0]+V*y[1],V*y[0]-a*t/2*y[1]]); s=solve_ivp(f,(-150,150),[1+0j,0],rtol=1e-8,atol=1e-10); near(abs(s.y[0,-1])**2,np.exp(-2*np.pi*V**2/a),0.02)
+@ When is the uncertainty product smallest? | 2 | sakurai 1, griffiths 4, ballentine 8
+A spin ½ points in the direction $\mathbf n$. Calculate $\sigma_{S_x}^2\sigma_{S_y}^2$ and compare it with the lower limit $\frac{\hbar^2}4\langle S_z\rangle^2$. For which directions are they equal, and for which is the product largest?
+? $\langle S_i\rangle = \frac\hbar2n_i$, $S_i^2 = \frac{\hbar^2}4$.
+> $\sigma_{S_x}^2 = \dfrac{\hbar^2}4(1-n_x^2)$ :: mean of the square minus square of the mean.
+> $\sigma_{S_x}^2\sigma_{S_y}^2 = \left(\dfrac\hbar2\right)^4(1-n_x^2)(1-n_y^2)$ :: product.
+> $(1-n_x^2)(1-n_y^2) = n_z^2+n_x^2n_y^2$ :: since $n_x^2+n_y^2+n_z^2 = 1$.
+> Limit: $\left(\dfrac\hbar2\right)^4n_z^2$ :: so the difference is $n_x^2n_y^2$: equality exactly for directions in the $xz$ or $yz$ plane.
+> Largest at $\mathbf n = \pm\mathbf e_z$ :: value $(\hbar/2)^4$: there both components are completely undetermined.
+~ r=np.random.default_rng(1).normal(size=3); n=r/np.linalg.norm(r); near((1-n[0]**2)*(1-n[1]**2),n[2]**2+n[0]**2*n[1]**2)
+@ Ammonia in a field | 2 | feynman 9, griffiths 7, sakurai 5, cohen 4
+The nitrogen in NH₃ is above or below the plane of the hydrogens; it tunnels with the amplitude $-A$, and in the electric field $F$ the two positions have the energies $\pm dF$. Find the levels, and the mean dipole moment of the ground state. $2A = 0.0989$ meV, $d = 1.47$ debye ($4.90\times10^{-30}$ C m).
+? $H = \begin{pmatrix}dF&-A\\-A&-dF\end{pmatrix}$.
+= 23.9 | frequency for F = 0 in GHz | 0.01
+> $E = \mp\sqrt{A^2+d^2F^2}$ :: eigenvalues of the $2\times2$ matrix.
+> $F = 0$: splitting $2A$, $\ \nu = 2A/h = 23.9$ GHz :: the line of the first maser. Both states are symmetric or antisymmetric, without a dipole moment.
+> Weak field: $E\approx\mp\left(A+\dfrac{d^2F^2}{2A}\right)$ :: quadratic effect, as for any system without degeneracy.
+> Strong field: $E\approx\mp dF$ :: linear, as for a permanent dipole.
+> $\langle D\rangle = -\dfrac{\partial E}{\partial F} = \dfrac{d^2F}{\sqrt{A^2+d^2F^2}}$ :: ground state. The change takes place at $F\approx A/d\approx1.6\times10^6$ V/m. "Has the molecule a dipole moment?" depends on how strongly you ask.
+~ near(.0989e-3*e/h/1e9,23.9,2e-3); near(.0989e-3*e/2/4.9e-30,1.6e6,2e-2)

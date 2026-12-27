@@ -43,3 +43,43 @@ $K^0$ and $\bar K^0$ are produced by the strong force, but the states with defin
 > After 1 ns: only $K_L$, half of it $\bar K^0$ :: a particle has turned partly into its antiparticle.
 > Matter: $\ket{K_L}\to\frac1{\sqrt2}(f\ket{K^0}-\bar f\ket{\bar K^0})$ :: different absorption.
 > $\frac{f-\bar f}2\ket{K_S}$ appears again :: "regeneration": the short-lived kaons are back, like light behind a third polariser.
+@ The deuteron isn't quite round | 2 | landau 16, bransden 16, weinberg 4, sakurai 3
+In the deuteron ($J = 1$) proton and neutron have parallel spins. With $\mu_p = 2.7928$ and $\mu_n = -1.9130$ (nuclear magnetons) the moment is measured as $0.8574$. How large is the share $P$ of the $D$ state ($L = 2$)?
+? For $L = 2,S = 1,J = 1$: $\langle S_z\rangle = -\frac12$, $\langle L_z\rangle = \frac32$ (state $M = 1$); only the proton contributes to the orbital part, with half of $L$.
+= 0.039 | share P | 0.03
+> $L = 0$: $\mu = \mu_p+\mu_n = 0.8798$ :: a bit too large.
+> $L = 2$: $\ \mu_D = -\frac12(\mu_p+\mu_n)+\frac12\cdot\frac32 = 0.3101$ :: projections from the hint.
+> $\mu = (1-P)\,0.8798+P\cdot0.3101$ :: parity forbids $L = 1$; there are no mixed terms, as $\boldsymbol\mu$ doesn't change $L$.
+> $P = \dfrac{0.8798-0.8574}{0.5697} = 0.039$ :: 4 %.
+> :: A central force can't mix $L = 0$ and $L = 2$. So the nuclear force contains a part that depends on the angle between spins and the connecting line (tensor force), like that between two bar magnets. The deuteron is slightly elongated.
+~ m=2.7928-1.9130; near((m-.8574)/(m-(-m/2+.75)),.039,1e-2)
+@ One nucleon speaks for all | 2 | landau 16, bransden 16, weinberg 4, griffiths 4
+In a nucleus with one unpaired nucleon only this one determines spin and moment. Derive the moment for $j = l\pm\frac12$. Test it with ¹⁷O (neutron in $d_{5/2}$, measured $-1.894$) and ²⁰⁹Bi (proton in $h_{9/2}$, measured $4.11$).
+? Projection on $\mathbf j$: $\mu = g_jj$, $\ g_j = g_l\pm\dfrac{g_s-g_l}{2l+1}$. $\ g_s = 5.586$ (p), $-3.826$ (n); $g_l = 1$ or 0.
+= -1.913 | value for ¹⁷O | 0.002
+> $j = l+\frac12$: $\ \mu = g_ll+\dfrac{g_s}2$ :: spin and orbit parallel: in the state $m = j$ simply the sum.
+> $j = l-\frac12$: $\ \mu = \dfrac j{j+1}\left[g_l(l+1)-\dfrac{g_s}2\right]$ :: insert $g_j$ with the lower sign.
+> ¹⁷O: $\mu = -1.913$ :: just the free neutron. Error 1 %.
+> ²⁰⁹Bi: $l = 5$, $\mu = \dfrac{4.5}{5.5}(6-2.793) = 2.62$ :: too small by 1.5.
+> :: Nearly all measured moments lie *between* these two lines (Schmidt 1937). ¹⁷O has a doubly magic core that keeps quiet. Heavy cores are polarised by the unpaired nucleon.
+~ near(4.5/5.5*(6-2.793),2.62,3e-3); f=lambda j,l,gl,gs:j*(gl+(1 if j>l else -1)*(gs-gl)/(2*l+1)); near(f(4.5,5,1,5.586),2.624,1e-3); near(f(2.5,2,0,-3.826),-1.913)
+@ An orbit has a shape | 2 | landau 16, landau 10, sakurai 3, bransden 16
+Calculate the quadrupole moment $Q = \langle3z^2-r^2\rangle$ of a proton in the state $j = l+\frac12$, $m = j$. Why is it negative? What does a missing proton (a hole) give?
+? The function is $Y_{ll}\propto\sin^l\theta$ with spin up. $\langle\cos^2\theta\rangle = \dfrac1{2l+3}$.
+= -0.5714 | Q/⟨r²⟩ for d₅/₂ | 0.002
+> $\langle\cos^2\theta\rangle = \dfrac{\int_0^1u^2(1-u^2)^ldu}{\int_0^1(1-u^2)^ldu} = \dfrac1{2l+3}$ :: integration by parts.
+> $Q = \langle r^2\rangle\left(\dfrac3{2l+3}-1\right) = -\dfrac{2l}{2l+3}\langle r^2\rangle$ :: insert.
+> $= -\dfrac{2j-1}{2j+2}\langle r^2\rangle$ :: with $l = j-\frac12$; it's valid for $j = l-\frac12$ too, since the angular distribution depends only on $j$ and $m$.
+> Negative: the orbit lies in the $xy$ plane :: a flat disc. $j = \frac12$: $Q = 0$, as it must be.
+> Hole: $+\dfrac{2j-1}{2j+2}\langle r^2\rangle$ :: a full shell is round; what's missing counts with the opposite sign. Measured values up to 30 times as large show that many nuclei are deformed as a whole.
+~ l=2; near(3*quad(lambda u:u*u*(1-u*u)**l,0,1)[0]/quad(lambda u:(1-u*u)**l,0,1)[0]-1,-4/7)
+@ How large is a nucleus of 13 particles? | 2 | landau 16, bransden 16, feynman 11, weinberg 4
+¹³N and ¹³C change into each other if protons and neutrons are exchanged. The atomic masses differ by 2.221 MeV/c². The mass of a neutron minus that of a hydrogen atom is 0.782 MeV/c². Calculate the radius of the nucleus from this.
+? The nuclear force is the same in both. A charged ball: $E_C = \dfrac35\dfrac{Z(Z-1)e^2}{4\pi\epsilon_0R}$; $\ \dfrac{e^2}{4\pi\epsilon_0} = 1.44$ MeV fm.
+= 3.45 | R in fm | 0.02
+> Binding energies: $B(^{13}\text C)-B(^{13}\text N) = 2.221+0.782 = 3.003$ MeV :: ¹³N has one proton more and one neutron less, and is heavier all the same.
+> $\Delta E_C = \dfrac35\cdot\dfrac{7\cdot6-6\cdot5}R\cdot1.44 = \dfrac{10.37\text{ MeV fm}}R$ :: only the Coulomb energy makes a difference.
+> $R = 3.45$ fm :: compare.
+> $r_0 = \dfrac R{13^{1/3}} = 1.47$ fm :: electron scattering gives about 1.3 fm for such light nuclei; the last proton is further out than the average.
+> :: That the numbers fit so well for all such pairs is the proof of the symmetry between neutron and proton: isospin. Strong forces don't see charge.
+~ near(.6*12*1.44/3.003,3.45,2e-3); near(3.4526/13**(1/3),1.468,2e-3)

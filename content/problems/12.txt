@@ -52,3 +52,40 @@ A particle is confined in a sphere of radius $R$. Find the energies for $l = 0$,
 > $1s$ (3.142), $1p$ (4.493), $1d$ (5.763), $2s$ (6.283) :: the order of the levels, with $2(2l+1)$ places each.
 > Closed shells at 2, 8, 18, 20 :: the first steps towards the magic numbers of nuclei and of metal clusters.
 ~ near([brentq(lambda z:special.spherical_jn(l,z),a,b) for l,a,b in ((1,4,5),(2,5,6),(3,6,7.5))],[4.4934,5.7635,6.9879],1e-4)
+@ The other two components | 1 | griffiths 4, sakurai 3, zettili 5, landau 4
+In the state $\ket{l,m}$ calculate $\langle L_x\rangle$, $\langle L_x^2\rangle$, and test the uncertainty relation of $L_x$ and $L_y$. For which $m$ is it an equality?
+? $L_x^2+L_y^2 = L^2-L_z^2$, and $x$ and $y$ are equivalent.
+= 2.5 | ⟨L_x²⟩/ħ² for l = 2, m = 1 | 0.001
+> $\langle L_x\rangle = \frac12\langle L_++L_-\rangle = 0$ :: both change $m$.
+> $\langle L_x^2\rangle = \langle L_y^2\rangle = \dfrac{\hbar^2}2\left[l(l+1)-m^2\right]$ :: half of the rest each.
+> $\sigma_{L_x}\sigma_{L_y} = \dfrac{\hbar^2}2\left[l(l+1)-m^2\right]\ge\dfrac\hbar2|\langle L_z\rangle| = \dfrac{\hbar^2}2|m|$ :: the relation.
+> $l(l+1)\ge m^2+|m|$ :: always true, equal for $|m| = l$: these states are the "most pointed" ones.
+~ l=2;m=np.arange(l,-l-1,-1);Lp=np.diag(np.sqrt(l*(l+1)-m[1:]*(m[1:]+1)),1);Lx=(Lp+Lp.T)/2; near((Lx@Lx)[1,1],2.5)
+@ Ask for another axis | 1 | griffiths 4, sakurai 3, zettili 5, feynman 5
+A particle has $l = 1$ and $L_z = +\hbar$. Now $L_x$ is measured. Which values are found, with which probabilities? Afterwards $L_z$ is measured again: how often is it still $+\hbar$?
+? $\ket{L_x = \pm\hbar} = \frac12(1,\pm\sqrt2,1)$, $\ket{L_x = 0} = \frac1{\sqrt2}(1,0,-1)$.
+= 0.375 | probability for +ħ again | 0.001
+> $P(\pm\hbar) = \left|\frac12\right|^2 = \frac14,\quad P(0) = \frac12$ :: first components squared.
+> $\langle L_x\rangle = 0,\ \langle L_x^2\rangle = \frac{\hbar^2}2$ :: agrees with $\frac{\hbar^2}2[l(l+1)-m^2]$.
+> After the result $\pm\hbar$: $P(L_z = \hbar) = \frac14$; after 0: $\frac12$ :: again first components squared.
+> $P = \frac14\cdot\frac14+\frac12\cdot\frac12+\frac14\cdot\frac14 = \frac38$ :: sum over all paths. Probabilities are added, as the $L_x$ result was recorded.
+~ Lx=2**-.5*np.array([[0,1,0],[1,0,1],[0,1,0]]); w,v=np.linalg.eigh(Lx); near(sorted(v[0]**2),[.25,.25,.5]); near((v[0]**4).sum(),.375)
+@ Full shells are round | 2 | landau 4, griffiths 5, sakurai 3, bransden 6, cohen 6
+Show for $l = 1$ by calculation that $\sum_m|Y_{1m}|^2$ doesn't depend on the direction. Give the general reason and the value for any $l$.
+? A sum over all $m$ is a trace.
+= 0.2387 | sum for l = 1 | 0.002
+> $|Y_{10}|^2 = \dfrac3{4\pi}\cos^2\theta,\quad|Y_{1,\pm1}|^2 = \dfrac3{8\pi}\sin^2\theta$ :: functions for $l = 1$.
+> Sum: $\dfrac3{4\pi}(\cos^2\theta+\sin^2\theta) = \dfrac3{4\pi}$ :: independent of the direction.
+> General: a rotation mixes the $Y_{lm}$ by a unitary matrix :: and a unitary matrix keeps $\sum_m|Y_{lm}|^2$.
+> $\displaystyle\sum_m|Y_{lm}|^2 = \frac{2l+1}{4\pi}$ :: constant; the integral over the sphere must be $2l+1$.
+> :: So noble gases are spherical, and in calculations for an atom only the open shell counts.
+~ near(sum(abs(special.sph_harm_y(3,m,.7,1.1))**2 for m in range(-3,4)),7/4/np.pi); near(3/4/np.pi,.2387,1e-3)
+@ Molecules as spinning tops | 2 | landau 13, bransden 10, sakurai 3, zettili 7
+A symmetric top has the moments of inertia $I_A = I_B\ne I_C$. Find its energy levels and their degeneracy. Then calculate the three levels of an asymmetric top with $J = 1$.
+? $H = \dfrac{J_a^2}{2I_A}+\dfrac{J_b^2}{2I_B}+\dfrac{J_c^2}{2I_C}$, with components along the body's axes.
+> $H = \dfrac{J^2}{2I_A}+\left(\dfrac1{2I_C}-\dfrac1{2I_A}\right)J_c^2$ :: with $I_A = I_B$.
+> $E = \dfrac{\hbar^2}{2I_A}J(J+1)+\dfrac{\hbar^2}2\left(\dfrac1{I_C}-\dfrac1{I_A}\right)k^2,\quad k = 0,\pm1\dots\pm J$ :: $J_c$ commutes with $J^2$.
+> Degeneracy: $2J+1$ for $k = 0$, otherwise $2(2J+1)$ :: $M$ in space, and the sign of $k$.
+> Asymmetric, $J=1$: in the basis $x,y,z$: $J_a^2 = \hbar^2\,\text{diag}(0,1,1)$ etc. :: for $J=1$ the squares commute.
+> $E = \dfrac{\hbar^2}2\left(\dfrac1{I_B}+\dfrac1{I_C}\right),\ \dfrac{\hbar^2}2\left(\dfrac1{I_A}+\dfrac1{I_C}\right),\ \dfrac{\hbar^2}2\left(\dfrac1{I_A}+\dfrac1{I_B}\right)$ :: three levels. From their distances one gets all three moments of inertia, and so the shape of the water molecule.
+~ s=2**-.5; Jx=s*np.array([[0,1,0],[1,0,1],[0,1,0]]); Jy=s*np.array([[0,-1j,0],[1j,0,-1j],[0,1j,0]]); Jz=np.diag([1,0,-1]); A,B,C=1.,2.,5.; near(np.linalg.eigvalsh(A*Jx@Jx+B*Jy@Jy+C*Jz@Jz),[3,6,7])

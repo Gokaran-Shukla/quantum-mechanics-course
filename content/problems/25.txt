@@ -45,3 +45,72 @@ The protons in H₂ are fermions. Which rotational states belong to nuclear spin
 > $E(J = 1) = 2B = 14.7$ meV $= k_B\cdot171$ K :: at 20 K in equilibrium: $9e^{-171/20} = 0.2\%$ ortho.
 > :: The conversion needs a flip of the nuclear spins, which takes days, and sets free 1.06 kJ/mol for the 75 % ortho: more than the heat of evaporation (0.9 kJ/mol). Tanks would boil dry; so a catalyst converts hydrogen first.
 ~ near(14.72e-3*e/kB,170.8,.003); near(9*np.exp(-170.8/20),.00176,.02); near(.75*14.72e-3*e*6.022e23/1e3,1.065,.01)
+@ Heavy hydrogen holds more tightly | 1 | landau 11, bransden 10, griffiths 2, sakurai 5
+H₂ has the dissociation energy 4.478 eV and the zero-point energy 0.270 eV. Predict the dissociation energy of D₂ and HD.
+? The potential doesn't depend on the masses of the nuclei. Why?
+= 4.557 | dissociation energy of D₂ in eV | 0.001
+> Born–Oppenheimer: the electrons only see the charge :: the same curve $E(R)$ for all isotopes, with the depth $4.478+0.270 = 4.748$ eV.
+> $\omega = \sqrt{k/\mu}$: $\ \mu_{D_2} = 2\mu_{H_2},\ \mu_{HD} = \frac43\mu_{H_2}$ :: reduced masses.
+> D₂: $4.748-\dfrac{0.270}{\sqrt2} = 4.557$ eV :: measured: 4.556 eV.
+> HD: $4.748-0.270\sqrt{\frac34} = 4.514$ eV :: measured: 4.514 eV.
+> :: The difference of 0.08 eV is three times $k_BT$: bonds with deuterium react several times more slowly. Chemists use it to find out which bond breaks in a reaction; heavy water in large amounts is poisonous for the same reason.
+~ near(4.748-.27/2**.5,4.557,1e-4); near(4.748-.27*.75**.5,4.514,1e-4)
+@ The strongest line | 1 | landau 11, bransden 10, zettili 6, weinberg 2
+How are the molecules of a gas distributed over the rotational levels $E_J = BJ(J+1)$? Which $J$ is the most frequent one in HCl ($B = 1.31$ meV) at 300 K? How does one read the temperature of a distant cloud from it?
+? Weight $(2J+1)e^{-E_J/k_BT}$.
+= 3 | most frequent J | 0.001
+> $N_J\propto(2J+1)e^{-BJ(J+1)/k_BT}$ :: Boltzmann with degeneracy.
+> $\dfrac{dN}{dJ} = 0:\ (2J+1)^2 = \dfrac{2k_BT}B$ :: maximum for continuous $J$.
+> $J_{\max} = \sqrt{\dfrac{k_BT}{2B}}-\dfrac12 = 3.14-0.5 = 2.6$ :: with $k_BT = 25.9$ meV.
+> $N_2:N_3:N_4 = 5e^{-0.304}:7e^{-0.608}:9e^{-1.013} = 3.69:3.81:3.27$ :: so $J = 3$.
+> :: The ratio of two lines gives $T$, without any thermometer on the spot. For CO in interstellar clouds ($B = 0.24$ meV) one finds 10 K.
+~ x=1.31e-3*e/kB/300; J=np.arange(12); near(np.argmax((2*J+1)*np.exp(-x*J*(J+1))),3)
+@ One excitation, two atoms | 2 | landau 11, griffiths 7, sakurai 5, cohen 11
+Two equal atoms are at the large distance $R$; one is in the ground state, the other excited, with the dipole matrix element $d$ along the line between them. Calculate the interaction. How does the range compare with the ordinary van der Waals force, and how long does the excitation stay on one atom?
+? The states $\ket{eg}$ and $\ket{ge}$ have the same energy.
+> $W = -\dfrac{2d_1d_2}{4\pi\epsilon_0R^3}$ :: dipoles along the connecting line.
+> $\bra{ge}W\ket{eg} = -\dfrac{2d^2}{4\pi\epsilon_0R^3} = -w$ :: one atom goes down, the other up.
+> $E = \mp w$ for $\frac1{\sqrt2}(\ket{eg}\pm\ket{ge})$ :: degenerate perturbation theory: *first* order, $\propto1/R^3$ instead of $1/R^6$.
+> $P(\text{other atom}) = \sin^2\dfrac{wt}\hbar$ :: starting from $\ket{eg}$, the excitation oscillates back and forth.
+> :: Attraction or repulsion depends on the symmetry. In this way light energy migrates from molecule to molecule in a leaf until it reaches the reaction centre; and with it Rydberg atoms are entangled in quantum computers.
+~ w=.3; U=expm(-1j*np.array([[0,-w],[-w,0]])*2.); near(abs(U[1,0])**2,np.sin(.6)**2)
+@ Carbon dioxide swings | 2 | landau 13, feynman 15, cohen 5, ashcroft 22
+O–C–O: two equal springs $k$ in a line. Find the frequencies of the stretching vibrations and their ratio. How many vibrations does the molecule have altogether, and which of them absorb infrared light?
+? The centre of mass stays at rest: $m_O(x_1+x_3)+m_Cx_2 = 0$.
+= 1.915 | ratio of the frequencies | 0.002
+> Symmetric: $x_2 = 0,\ x_1 = -x_3$: $\ \omega_s^2 = \dfrac k{m_O}$ :: the carbon doesn't move.
+> Antisymmetric: $x_1 = x_3 = x,\ x_2 = -\dfrac{2m_O}{m_C}x$ :: from the centre of mass.
+> $\omega_a^2 = \dfrac k{m_O}\left(1+\dfrac{2m_O}{m_C}\right)$ :: force on an oxygen: $-k(x-x_2)$.
+> $\dfrac{\omega_a}{\omega_s} = \sqrt{1+\dfrac{32}{12}} = 1.915$ :: measured: $\frac{2349}{1333} = 1.76$; the two bonds also influence each other directly.
+> $3\cdot3-5 = 4$ vibrations: 2 stretching, 2 bending :: a linear molecule has only two rotations.
+> Infrared: only those that change the dipole moment: antisymmetric stretching and bending (667 cm⁻¹) :: the bending vibration lies in the middle of the Earth's heat radiation: this is the greenhouse effect.
+~ K=np.array([[1,-1,0],[-1,2,-1],[0,-1,1.]]); m=np.array([16,12,16.]); w=np.linalg.eigvalsh(K/np.sqrt(np.outer(m,m))); near((w[2]/w[1])**.5,1.915,1e-3)
+@ Symmetry sorts the vibrations of water | 3 | landau 13, landau 12, bransden 10, sakurai 4
+H₂O has the symmetry $C_{2v}$: identity $E$, rotation $C_2$, mirror $\sigma$ in the plane of the molecule, mirror $\sigma'$ perpendicular to it. Characters: $A_1 (1,1,1,1)$, $A_2 (1,1,-1,-1)$, $B_1 (1,-1,1,-1)$, $B_2 (1,-1,-1,1)$. Classify the three vibrations. Which of them absorb infrared light?
+? The trace of a displacement: only atoms that stay in place count.
+> $E$: $9$; $\ C_2$: only O stays, trace $-1$; $\ \sigma$: all three stay, $3\cdot1 = 3$; $\ \sigma'$: O stays, $1$ :: a rotation by 180° has the trace $-1$, a mirror $+1$.
+> $\chi = (9,-1,3,1)\ \Rightarrow\ 3A_1+A_2+3B_1+2B_2$ :: mean of the products with each row.
+> Translations: $A_1+B_1+B_2$; rotations: $A_2+B_1+B_2$ :: like the vectors $\mathbf r$ and $\mathbf L$.
+> Vibrations: $2A_1+B_1$ :: the rest: 9 − 6 = 3 ✓: symmetric stretching, bending ($A_1$), antisymmetric stretching ($B_1$).
+> $A_1$ and $B_1$ occur in the translations :: a dipole moment transforms like $\mathbf r$, so all three vibrations absorb light. Water vapour is the strongest greenhouse gas.
+> :: No spring constant was needed. The same method works for a crystal with thousands of atoms.
+~ C=dict(A1=[1,1,1,1],A2=[1,1,-1,-1],B1=[1,-1,1,-1],B2=[1,-1,-1,1]); near([np.dot([9,-1,3,1],v)/4 for v in C.values()],[3,1,3,2])
+@ A muon as glue | 1 | griffiths 8, landau 11, bransden 10, bransden 16
+In H₂⁺ (distance 1.06 Å) the electron is replaced by a muon ($m_\mu = 207\,m_e$, bound to a proton: reduced mass $186\,m_e$). How far apart are the nuclei then? Why does that lead to nuclear fusion?
+? All lengths scale with the Bohr radius of the binding particle.
+= 5.7e-13 | distance in metres | 0.02
+> $a_\mu = \dfrac{a_0}{186}$ :: Bohr radius $\propto1/\mu$.
+> $R\approx\dfrac{1.06\text{ Å}}{186} = 5.7\times10^{-13}$ m :: 200 times closer. (The nuclei are no longer infinitely heavy compared with the muon, so it's only an estimate.)
+> Tunnelling exponent: $\dfrac1\hbar\displaystyle\int\sqrt{2\mu_N\frac{ke^2}r}\,dr\propto\sqrt R$ :: with $\int r^{-1/2}dr$: 14 times smaller than in an ordinary molecule.
+> :: In D₂ fusion takes $10^{60}$ years and more, in the muonic molecule dt less than a picosecond, at room temperature! A muon causes about 150 fusions in its life of 2.2 µs. Producing it costs more energy than that: a pity.
+~ near(1.06e-10/186,5.7e-13,2e-3); near(186**.5,13.6,5e-3)
+@ Symmetry that destroys itself | 2 | landau 13, landau 12, ashcroft 33, sakurai 4
+In a symmetric molecule an electronic level is twofold degenerate. A distortion $Q$ costs the elastic energy $\frac12kQ^2$ and splits the level by $\pm\lambda Q$. Which shape does the molecule take, if the level holds (a) one, (b) two, (c) three electrons?
+? Put the electrons into the lower level first (two per level).
+> $E(Q) = \frac12kQ^2-n_{\text{eff}}\lambda|Q|$ :: $n_{\text{eff}}$ = electrons in the lower minus in the upper level.
+> (a) $n_{\text{eff}} = 1$, (b) 2 (paired) or 0 (parallel spins), (c) $2-1 = 1$ :: count.
+> $Q_0 = \pm\dfrac{n_{\text{eff}}\lambda}k,\quad E = -\dfrac{n_{\text{eff}}^2\lambda^2}{2k}$ :: minimum.
+> The linear gain always beats the quadratic cost :: so the symmetric shape is never stable: theorem of Jahn and Teller (1937), for all non-linear molecules with degenerate levels.
+> (b) paired: distorted, if $\frac{2\lambda^2}k$ is larger than Hund's exchange energy :: competition of two effects.
+> :: The Cu²⁺ ion ($e_g^3$, case c) in an octahedron always gets stretched. This is the reason for the layers in the copper oxide superconductors; it was also their discoverers' guiding idea.
+~ k,l=2.,.3; near(minimize_scalar(lambda q:.5*k*q*q-2*l*abs(q),bounds=(0,3),method='bounded').fun,-4*l*l/2/k,1e-6)

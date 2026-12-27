@@ -15,7 +15,7 @@ Python runs in your browser. Nothing to install.
 
 ## Problems with hidden solutions
 
-199 problems, 4 to 8 for each module, each on its own **Problems** tab. You can check your number, take a hint, and uncover the solution one line at a time. Every problem is marked with the chapters of the standard books that treat the same physics, and can be listed by book: all the chapters of Griffiths, Sakurai and Landau and Lifshitz are covered. The problems are written for this course; the texts of the books' own problems aren't reproduced. 158 of them have a numerical check of the result: `python3 tools/check_problems.py`.
+326 problems, covering every chapter of Griffiths, Sakurai and Landau–Lifshitz, each on its own **Problems** tab. You can check your number, take a hint, and uncover the solution one line at a time. Every problem is marked with the chapters of the standard books that treat the same physics, and can be listed by book: all the chapters of Griffiths, Sakurai and Landau and Lifshitz are covered. The problems are written for this course; the texts of the books' own problems aren't reproduced. 158 of them have a numerical check of the result: `python3 tools/check_problems.py`.
 
 ## The course library
 

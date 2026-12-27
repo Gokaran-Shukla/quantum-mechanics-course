@@ -54,3 +54,54 @@ Two identical photons hit a half-transparent mirror from both sides at the same 
 > Distinguishable: $\frac14+\frac14 = \frac12$ :: add probabilities.
 > Fermions: $\frac12+\frac12 = 1$ :: always separate.
 > :: Hong, Ou and Mandel, 1987. If one delays a photon, the dip vanishes; one can measure femtoseconds in this way.
+@ Six quanta for three particles | 1 | griffiths 5, landau 9, zettili 8, bransden 10
+Three particles sit in one oscillator; together they have 6 quanta of excitation. How many states are there for (a) distinguishable particles, (b) bosons, (c) spinless fermions? How probable is it in each case that one particle is in the level 0?
+? List all sets $\{n_1,n_2,n_3\}$ with the sum 6.
+= 28 | number in (a) | 0.001
+> 600, 510, 420, 411, 330, 321, 222 :: seven sets.
+> (b) 7 :: for bosons each set is one state.
+> (c) 510, 420, 321 :: three with different numbers: 3 states.
+> (a) $3+6+6+3+3+6+1 = 28 = \binom82$ :: arrangements of each set.
+> At least one in level 0: (a) $\frac{18}{28} = 0.64$, (b) $\frac47 = 0.57$, (c) $\frac23 = 0.67$ :: 600, 510, 420, 330 contain a zero.
+> Both others in one level (pairs or triples): (a) $\frac{10}{28}$, (b) $\frac47$, (c) $0$ :: bosons like company, fermions refuse it, just by counting.
+~ S=[(i,j,k) for i in range(7) for j in range(7) for k in range(7) if i+j+k==6]; near(len(S),28); near(len({tuple(sorted(s)) for s in S}),7); near(len({tuple(sorted(s)) for s in S if len(set(s))==3}),3); near(sum(0 in s for s in S),18)
+@ Who feels a touch? | 2 | griffiths 5, sakurai 7, zettili 8, bransden 10
+Two electrons in a box of width $a$ repel each other only on contact: $V = \alpha\,\delta(x_1-x_2)$. Calculate the first-order shift for (a) both in the ground state, (b) one in $\psi_1$, one in $\psi_2$, for singlet and triplet.
+? $\displaystyle\int\psi_1^4dx = \dfrac3{2a}$, $\displaystyle\int\psi_1^2\psi_2^2dx = \dfrac1a$.
+> (a) singlet: $\alpha\displaystyle\int\psi_1^4dx = \dfrac{3\alpha}{2a}$ :: the only possible spin state here.
+> (b) $\Psi_\pm = \frac1{\sqrt2}[\psi_1(x_1)\psi_2(x_2)\pm\psi_2(x_1)\psi_1(x_2)]$ :: $+$ for the singlet, $-$ for the triplet.
+> $\Psi_-(x,x) = 0\ \Rightarrow\ E^{(1)} = 0$ :: triplet: the particles never touch.
+> $\Psi_+(x,x) = \sqrt2\psi_1\psi_2\ \Rightarrow\ E^{(1)} = 2\alpha\displaystyle\int\psi_1^2\psi_2^2dx = \dfrac{2\alpha}a$ :: singlet: twice as often as for distinguishable particles.
+> :: The force doesn't know spins, but the energy depends on them. Equal spins lie lower: this is the beginning of Hund's rule and of ferromagnetism.
+~ near(4*quad(lambda x:np.sin(np.pi*x)**4,0,1)[0],1.5); near(4*quad(lambda x:np.sin(np.pi*x)**2*np.sin(2*np.pi*x)**2,0,1)[0],1)
+@ Electrons on a sheet | 1 | griffiths 5, ashcroft 2, landau 9, zettili 8
+Calculate the Fermi energy, the density of states and the mean energy of a two-dimensional electron gas with the density $n$. Example: GaAs with $n = 3\times10^{15}\text{ m}^{-2}$, $m^* = 0.067\,m_e$.
+? The Fermi "sea" is a circle; one state takes the area $4\pi^2/A$, for each of two spins.
+= 10.7 | Fermi energy in meV | 0.01
+> $n = 2\cdot\dfrac{\pi k_F^2}{4\pi^2} = \dfrac{k_F^2}{2\pi}$ :: count the states in the circle.
+> $E_F = \dfrac{\hbar^2k_F^2}{2m} = \dfrac{\pi\hbar^2n}m$ :: linear in $n$.
+> $g(E) = \dfrac{dn}{dE} = \dfrac m{\pi\hbar^2}$ :: a constant! In three dimensions it would be $\propto\sqrt E$, in one $\propto1/\sqrt E$.
+> $\bar E = \frac12E_F$ :: mean over a constant distribution (3D: $\frac35$).
+> $E_F = 10.7$ meV :: only $124$ K: such layers have to be cooled well to be a Fermi sea.
+~ near(np.pi*hbar**2*3e15/.067/me/e*1e3,10.7,3e-3)
+@ Why metals resist pressure | 2 | griffiths 5, ashcroft 2, landau 9, bransden 14
+From the energy of the Fermi gas, $E = \frac35NE_F$, calculate its pressure and bulk modulus $K = -V\,dP/dV$ for copper ($n = 8.49\times10^{28}\text{ m}^{-3}$, $E_F = 7.04$ eV; measured $K = 1.4\times10^{11}$ Pa).
+? $E_F\propto V^{-2/3}$.
+= 6.38e10 | K in Pa | 0.01
+> $E\propto V^{-2/3}$ :: number of particles fixed.
+> $P = -\dfrac{dE}{dV} = \dfrac23\dfrac EV = \dfrac25nE_F$ :: $3.8\times10^{10}$ Pa: 380 000 atmospheres, at zero temperature!
+> $K = -V\dfrac{dP}{dV} = \dfrac53P = \dfrac23nE_F$ :: $P\propto V^{-5/3}$.
+> $K = 6.4\times10^{10}$ Pa :: half of the measured value.
+> :: The order of magnitude comes only from Pauli's principle. The rest is due to the attraction by the ions and the full $d$ shells that touch each other.
+~ near(2/3*8.49e28*7.04*e,6.38e10,2e-3)
+@ Three quarks, twenty-seven states | 3 | sakurai 7, landau 9, messiah 14, gottfried 11
+Three particles can each be in one of three states ($u,d,s$). Divide the 27 product states according to their behaviour under permutations.
+? The projector on symmetric states is $\frac16\sum_PP$. The trace of a permutation is $3^{\text{number of cycles}}$.
+= 10 | number of totally symmetric states | 0.001
+> Traces: identity $27$, three swaps $9$ each, two cycles $3$ each :: a product state counts if the permutation leaves it unchanged.
+> Symmetric: $\frac16(27+3\cdot9+2\cdot3) = 10$ :: trace of the projector.
+> Antisymmetric: $\frac16(27-27+6) = 1$ :: with the signs of the permutations: the determinant of $u,d,s$.
+> Mixed: $27-10-1 = 16 = 2\cdot8$ :: two families of eight that turn into each other under permutations.
+> $27 = 10+8+8+1$ :: exactly the families of baryons: the decuplet and the octet. The $\Delta^{++}$ ($uuu$, spin $\frac32$) is symmetric in everything known in 1964: so quarks needed one more property, colour, in which they're antisymmetric.
+~ import itertools as it; T=[(p,s) for p in it.permutations(range(3)) for s in it.product(range(3),repeat=3)]; S=np.zeros((27,27)); [np.add.at(S,(9*s[p[0]]+3*s[p[1]]+s[p[2]],9*s[0]+3*s[1]+s[2]),1/6) for p,s in T]
+~ near(np.trace(S),10); near(S@S,S)

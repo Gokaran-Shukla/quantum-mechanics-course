@@ -48,3 +48,13 @@ A particle behaves classically as long as its wavelength is smaller than the dis
 > Helium: $d^2 = (k_BT/P)^{2/3}$, so $T^{5/3} = \dfrac{h^2P^{2/3}}{3mk_B^{5/3}}$ :: insert the distance in a gas.
 > $T_c\approx 2.8$ K :: helium at normal pressure becomes a quantum system only near its boiling point.
 ~ near(h**2/(3*me*kB*(3e-10)**2),1.3e5,0.02); mHe=4*1.66054e-27; near((h**2*101325**(2/3)/(3*mHe*kB**(5/3)))**0.6,2.8,0.05)
+@ How much can one know about the path? | 2 | landau 1, griffiths 12, cohen 1, feynman 3
+In a double slit a marker remembers the slit: it ends in the state $\ket{m_1}$ or $\ket{m_2}$. Calculate the visibility of the fringes. What if the markers are neither equal nor orthogonal, e.g. $|\bra{m_1}m_2\rangle| = 0.6$?
+? The state is $\frac1{\sqrt2}(\psi_1\ket{m_1}+\psi_2\ket{m_2})$.
+= 0.8 | distinguishability D for overlap 0.6 | 0.002
+> $P(x) = \frac12\left(|\psi_1|^2+|\psi_2|^2\right)+\mathrm{Re}\left(\psi_1^*\psi_2\bra{m_1}m_2\rangle\right)$ :: the interference is multiplied by the overlap of the markers.
+> $V = |\bra{m_1}m_2\rangle|$ :: contrast of the fringes for equally strong slits: 0.6.
+> $P_{\text{right guess}} = \frac12\left(1+\sqrt{1-V^2}\right)$ :: the best possible measurement that distinguishes two non-orthogonal states.
+> $D = 2P-1 = \sqrt{1-V^2}\ \Rightarrow\ V^2+D^2 = 1$ :: with 0.6 one still guesses the slit correctly in 90 % of the cases, and sees 60 % contrast.
+> :: Nobody has to *look* at the marker. That the information exists somewhere is enough to erase the fringes. Wave and particle aren't alternatives but shares.
+~ a=np.array([1,0]); b=np.array([.6,.8]); w=np.linalg.eigvalsh(.5*np.outer(a,a)-.5*np.outer(b,b)); near(abs(w).sum(),.8)

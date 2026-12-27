@@ -57,3 +57,42 @@ Show: if a trial function is orthogonal to the exact ground state, $\langle H\ra
 > Oscillator: minimum $\frac32\hbar\omega$ :: exact, since the function has the right form.
 > $x^4$: $\frac32b+\frac{15}{16b^2}$, $b^3 = \frac54$: $E = \frac94b = 2.424$ :: exact 2.394: 1.3 % too high.
 ~ near(2.25*1.25**(1/3),2.4238,1e-3); x=np.linspace(-6,6,3000); d=x[1]-x[0]; near(eigh_tridiagonal(1/d**2+x**4,np.full(2999,-.5/d**2),select='i',select_range=(1,1))[0][0],2.3936,1e-3)
+@ Bouncing with a trial function | 1 | griffiths 8, sakurai 5, landau 6, zettili 9
+$V = x$ for $x>0$, a hard wall at 0 ($\hbar = m = g = 1$; exact: $E_0 = 1.8558$). Compare the trial functions $xe^{-bx}$ and $xe^{-bx^2/2}$.
+? $\langle T\rangle = \frac12b^2$, $\langle x\rangle = \frac3{2b}$; Gaussian: $\langle T\rangle = \frac34b$, $\langle x\rangle = \frac2{\sqrt{\pi b}}$.
+= 1.8611 | the better value | 0.001
+> $E(b) = \dfrac{b^2}2+\dfrac3{2b}$ :: first function.
+> $b^3 = \dfrac32:\ E = 1.966$ :: 6 % too high.
+> $E(b) = \dfrac{3b}4+\dfrac2{\sqrt{\pi b}}$ :: second function.
+> $b^{3/2} = \dfrac4{3\sqrt\pi},\ b = 0.827:\ E = 1.861$ :: 0.3 % too high.
+> :: Why's the second better? Under $V = x$ the true function falls like $e^{-\frac{2\sqrt2}3x^{3/2}}$: closer to a Gaussian than to $e^{-x}$. A good trial function has the correct zero *and* the correct tail.
+~ near(minimize_scalar(lambda b:.75*b+2/np.sqrt(np.pi*b),bounds=(.1,5),method='bounded').fun,1.8611,1e-4); near(-special.ai_zeros(1)[0][0]/2**(1/3),1.8558,1e-4); near(minimize_scalar(lambda b:b*b/2+1.5/b,bounds=(.1,5),method='bounded').fun,1.9656,1e-4)
+@ How short may a force be? | 2 | griffiths 8, landau 17, sakurai 6, merzbacher 18
+For $V = -\dfrac{e^{-\mu r}}r$ (atomic units) use the trial function $e^{-br}$. Up to which $\mu$ can you prove that a bound state exists?
+? $\langle V\rangle = -\dfrac{4b^3}{(2b+\mu)^2}$.
+= 1 | largest μ in units of 1/a₀ | 0.001
+> $E(b) = \dfrac{b^2}2-\dfrac{4b^3}{(2b+\mu)^2}$ :: kinetic and potential energy.
+> $E<0\ \Leftrightarrow\ (2b+\mu)^2<8b\ \Leftrightarrow\ \mu<\sqrt{8b}-2b$ :: rearrange.
+> Maximum of the right side: $\sqrt{\dfrac2b} = 2,\ b = \dfrac12$ :: differentiate.
+> $\mu<2-1 = 1$ :: for all $\mu<1/a_0$ there's certainly a bound state. The exact limit is 1.19.
+> :: In a metal with many free electrons the charge of the nucleus is screened at $\mu a_0>1.19$: the outer electron isn't bound any more. That's how the insulator becomes a metal (Mott).
+~ mu=.98;b=.5; assert b*b/2-4*b**3/(2*b+mu)**2<0; near(4*b**3*quad(lambda r:r*np.exp(-(2*b+mu)*r),0,90)[0],4*b**3/(2*b+mu)**2)
+@ All helium-like ions at once | 1 | griffiths 8, bransden 10, landau 10, sakurai 7
+Two electrons around a nucleus with the charge $Z$: with the effective charge $\zeta$ one gets $E(\zeta) = 2\left[\zeta^2-2Z\zeta+\frac58\zeta\right]$ Ry. Find the best $\zeta$ and the first ionisation energy of Li⁺ ($Z=3$; measured: 75.6 eV).
+? After ionisation, one electron with $-Z^2$ Ry remains.
+= 74.1 | ionisation energy in eV | 0.005
+> $\dfrac{dE}{d\zeta} = 0:\ \zeta = Z-\dfrac5{16}$ :: each electron screens the nucleus by $\frac5{16}$ for the other.
+> $E = -2\left(Z-\tfrac5{16}\right)^2$ Ry :: insert.
+> $Z = 3$: $E = -14.45$ Ry $= -196.5$ eV :: both electrons.
+> $I = 196.5-9\cdot13.606 = 74.1$ eV :: 2 % too small. The true energy is lower than any trial value, so $I$ comes out too small.
+> :: The absolute error (about 1.5 eV) is nearly the same for all $Z$: it's the correlation energy, by which the electrons avoid each other. This formula knows nothing of it.
+~ near(2*(3-5/16)**2*Ry-9*Ry,74.1,1e-3)
+@ Stretching a wave function | 2 | griffiths 8, landau 2, weinberg 5, gottfried 6
+From any trial function $\psi(x)$ make $\psi_s(x) = \sqrt s\,\psi(sx)$. For $V = cx^n$ find the best $s$, and show that then the virial theorem holds, although $\psi$ may be quite wrong.
+? How do $\langle T\rangle$ and $\langle V\rangle$ change with $s$?
+> $\langle T\rangle_s = s^2T_1,\quad\langle V\rangle_s = s^{-n}V_1$ :: $T_1,V_1$ are the values at $s = 1$; substitute $u = sx$.
+> $\dfrac{dE}{ds} = 2sT_1-ns^{-n-1}V_1 = 0$ :: minimum.
+> $2\langle T\rangle_s = n\langle V\rangle_s$ :: multiply by $s$: the virial theorem.
+> $s = \left(\dfrac{nV_1}{2T_1}\right)^{1/(n+2)}$ :: the best scale.
+> :: So the virial theorem tests only the *size* of a function, not its shape. If a program for molecules violates it, the scale is not yet optimal. Never take it as a proof that a result is right.
+~ T1=quad(lambda x:4*x*x*(1),-1,1)[0]/2; f=lambda x:(1-x*x); N=quad(lambda x:f(x)**2,-1,1)[0]; T1/=N; V1=quad(lambda x:x**4*f(x)**2,-1,1)[0]/N; s=(4*V1/2/T1)**(1/6); near(minimize_scalar(lambda s:s*s*T1+V1/s**4,bounds=(.1,5),method='bounded').x,s,1e-4)

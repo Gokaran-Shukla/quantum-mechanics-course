@@ -54,3 +54,84 @@ Three spins ½ sit on a triangle: $H = J(\vec S_1\cdot\vec S_2+\vec S_2\cdot\vec
 > $S = \frac32$: $E = \frac34J$ (4 states); $\ S = \frac12$: $E = -\frac34J$ (4 states) :: insert.
 > :: Each bond has the energy $-\frac14J$; a single pair could reach $-\frac34J$. The three bonds can't all be satisfied: frustration. The fourfold ground state is the smallest seed of a spin liquid.
 ~ s=[np.array([[0,1],[1,0]])/2,np.array([[0,-1j],[1j,0]])/2,np.diag([.5,-.5])]; I=np.eye(2); K=lambda *m:np.kron(np.kron(m[0],m[1]),m[2]); near(np.linalg.eigvalsh(sum(K(a,a,I)+K(I,a,a)+K(a,I,a) for a in s)),[-.75]*4+[.75]*4)
+@ Two spins of one | 2 | sakurai 3, landau 8, cohen 10, zettili 7
+Two spins 1 are coupled by $H = J\,\mathbf S_1\cdot\mathbf S_2/\hbar^2$. Find all levels with their degeneracy, and say which states are symmetric under exchange. What does the additional term $K(\mathbf S_1\cdot\mathbf S_2)^2/\hbar^4$ change?
+? $\mathbf S_1\cdot\mathbf S_2 = \frac12(S^2-S_1^2-S_2^2)$.
+= -2 | energy of S = 0 in units of J | 0.001
+> $\mathbf S_1\cdot\mathbf S_2 = \frac{\hbar^2}2[S(S+1)-4]$ :: $S_i^2 = 2\hbar^2$.
+> $S = 2: +J$ (5 states), $S = 1: -J$ (3), $S = 0: -2J$ (1) :: $5+3+1 = 9$ ✓.
+> Symmetric: $S = 2,0$; antisymmetric: $S = 1$ :: starting with $\ket{1,1}$ on top, the symmetry alternates.
+> With $K$: $\ J+K,\ -J+K,\ -2J+4K$ :: the square of the value in each case.
+> $K = \frac J3$: $\ \frac43J,\ -\frac23J,\ -\frac23J$ :: $S = 0$ and 1 coincide: here $H$ is a projector on $S = 2$. This is the AKLT model, whose ground state on a chain is known exactly.
+~ s=2**-.5; S=[s*np.array([[0,1,0],[1,0,1],[0,1,0]]),s*np.array([[0,-1j,0],[1j,0,-1j],[0,1j,0]]),np.diag([1,0,-1])]; H=sum(np.kron(a,a) for a in S); near(np.linalg.eigvalsh(H+H@H/3),[-2/3]*4+[4/3]*5)
+@ Two oscillators make every angular momentum | 2 | sakurai 3, landau 8, messiah 13, ballentine 7
+Schwinger: take two oscillators $a, b$ and define $J_+ = \hbar a^\dagger b$, $J_- = \hbar b^\dagger a$, $J_z = \frac\hbar2(a^\dagger a-b^\dagger b)$. Show that these are angular momenta. What are $j$ and $m$ in terms of $n_a,n_b$?
+? $[a^\dagger b,b^\dagger a] = a^\dagger a-b^\dagger b$.
+> $[J_+,J_-] = \hbar^2(a^\dagger a\,bb^\dagger-b^\dagger b\,aa^\dagger) = \hbar^2(a^\dagger a-b^\dagger b) = 2\hbar J_z$ :: with $bb^\dagger = b^\dagger b+1$.
+> $[J_z,J_+] = \hbar J_+$ :: one $a$ more, one $b$ less.
+> $J^2 = J_z^2+\frac12(J_+J_-+J_-J_+) = \hbar^2\dfrac N2\left(\dfrac N2+1\right),\ N = n_a+n_b$ :: calculate and collect.
+> $j = \dfrac{n_a+n_b}2,\quad m = \dfrac{n_a-n_b}2$ :: each $a$ quantum is a spin ½ up, each $b$ quantum one down.
+> $J_+\ket{n_a,n_b} = \hbar\sqrt{(n_a+1)n_b}\ket{n_a+1,n_b-1}$ :: with $n_a = j+m$, $n_b = j-m$ it becomes $\hbar\sqrt{(j-m)(j+m+1)}$: the well-known root, without effort.
+~ N=6;a1=np.diag(np.sqrt(np.arange(1,N)),1);I=np.eye(N);a=np.kron(a1,I);b=np.kron(I,a1);Jp=a.T@b;Jz=(a.T@a-b.T@b)/2;J2=Jz@Jz+(Jp@Jp.T+Jp.T@Jp)/2; i=2*N+1; near(J2[i,i],1.5*2.5); near(Jp[3*N+0,i],(3*1)**.5)
+@ One number for all quadrupole elements | 3 | sakurai 3, landau 14, messiah 13, griffiths 6
+In the state $\ket{j,j}$ the quadrupole moment is $Q = \bra{jj}3z^2-r^2\ket{jj}$. Calculate $\bra{j,j-2}x^2-y^2\ket{j,j}$ from it, for $j = \frac32$.
+? Within one $j$: $3z^2-r^2\to C(3J_z^2-J^2)$ and $x^2-y^2\to C(J_x^2-J_y^2)$ with the same $C$.
+= 0.5774 | result in units of Q | 0.002
+> $Q = C\hbar^2[3j^2-j(j+1)] = C\hbar^2j(2j-1)$ :: this fixes $C$.
+> $J_x^2-J_y^2 = \frac12(J_+^2+J_-^2)$ :: only $J_-^2$ leads down by two.
+> $J_-^2\ket{jj} = \hbar^2\sqrt{2j}\sqrt{2(2j-1)}\ket{j,j-2}$ :: twice the root rule.
+> $\bra{j,j-2}x^2-y^2\ket{jj} = \dfrac{C\hbar^2}2\cdot2\sqrt{j(2j-1)} = \dfrac Q{\sqrt{j(2j-1)}}$ :: insert $C$.
+> $j = \frac32:\ \dfrac Q{\sqrt3}$ :: for $j = \frac12$ the formula breaks down, since $C\hbar^2\cdot0 = Q$: a spin ½ has no quadrupole moment, whatever the charge distribution.
+~ j=1.5; m=np.arange(j,-j-1,-1.); Jp=np.diag(np.sqrt(j*(j+1)-m[1:]*(m[1:]+1)),1); Q=3*np.diag(m**2)-j*(j+1)*np.eye(4); near(((Jp@Jp+Jp.T@Jp.T)/2)[2,0]/Q[0,0],3**-.5)
+@ Two ways to pair three spins | 2 | landau 14, sakurai 3, messiah 13, feynman 12
+Three spins ½ with total $S_z = +\frac12$. In the state $\ket A$ spins 1 and 2 form a singlet, in $\ket B$ spins 2 and 3. Calculate the overlap. What does it mean if somebody measures the pair 23 in the state $\ket A$?
+? Write out both states in the basis $\uparrow\uparrow\downarrow$ etc.
+= 0.25 | probability of finding 23 as a singlet | 0.001
+> $\ket A = \frac1{\sqrt2}(\uparrow\downarrow\uparrow-\downarrow\uparrow\uparrow)$ :: singlet 12, third spin up.
+> $\ket B = \frac1{\sqrt2}(\uparrow\uparrow\downarrow-\uparrow\downarrow\uparrow)$ :: singlet 23, first spin up.
+> $\bra AB\rangle = -\frac12$ :: only $\uparrow\downarrow\uparrow$ is in both.
+> $P = \frac14$ :: this is a "6j symbol" in its simplest form. They tell how coupling schemes are translated into one another.
+> :: Both states are linearly independent, but not orthogonal. A singlet can be formed with only one partner at a time: the more spins 1 and 2 are entangled, the less 2 and 3 can be ("monogamy").
+~ u,d=np.eye(2); k=lambda *a:np.kron(np.kron(a[0],a[1]),a[2]); A=(k(u,d,u)-k(d,u,u))/2**.5; B=(k(u,u,d)-k(u,d,u))/2**.5; near(A@B,-.5)
+@ Pions on protons | 2 | sakurai 3, griffiths 4, landau 16, feynman 11
+Pions have the isospin 1, nucleons ½. At 180 MeV scattering goes only through the resonance $\Delta$ with $I = \frac32$. Find the ratio of the cross-sections for $\pi^+p\to\pi^+p$, $\ \pi^-p\to\pi^0n$ and $\pi^-p\to\pi^-p$.
+? $\ket{\pi^-p} = \ket{1,-1}\ket{\tfrac12,\tfrac12} = \sqrt{\tfrac13}\ket{\tfrac32,-\tfrac12}-\sqrt{\tfrac23}\ket{\tfrac12,-\tfrac12}$.
+= 3 | σ(π⁺p)/σ(π⁻p, all) | 0.001
+> $\ket{\pi^+p} = \ket{\tfrac32,\tfrac32}$ :: amplitude $M_{3/2}$ with weight 1.
+> $\ket{\pi^0n} = \sqrt{\tfrac23}\ket{\tfrac32,-\tfrac12}+\sqrt{\tfrac13}\ket{\tfrac12,-\tfrac12}$ :: Clebsch–Gordan table.
+> $\pi^-p\to\pi^-p$: $\frac13M;\quad\pi^-p\to\pi^0n$: $\frac{\sqrt2}3M$ :: products of the coefficients, only $I = \frac32$.
+> $\sigma$: $\ 9:2:1$ :: squares.
+> $\dfrac{\sigma(\pi^+p)}{\sigma(\pi^-p)_{\text{all}}} = \dfrac9{2+1} = 3$ :: measured by Fermi in 1952: about 200 mb against 65 mb. Angular momentum algebra, applied to a "spin" that has nothing to do with rotation.
+~ near((1/3)**2*9,1); near(2/9*9,2)
+@ Three spherical functions under one integral | 2 | landau 14, sakurai 3, messiah 13, griffiths 4
+Calculate $\displaystyle\int Y_{20}Y_{10}Y_{10}\,d\Omega$ directly. Then use rules to say which of these vanish: $(Y_{30},Y_{10},Y_{10})$, $(Y_{40},Y_{10},Y_{20})$, $(Y_{21},Y_{11},Y_{10})$.
+? Write $Y_{10}^2$ as a sum of $Y_{00}$ and $Y_{20}$.
+= 0.2523 | value of the integral | 0.002
+> $Y_{10}^2 = \dfrac3{4\pi}\cos^2\theta = \dfrac1{4\pi}+\dfrac1{4\pi}(3\cos^2\theta-1)$ :: divide into constant and rest.
+> $Y_{20} = \sqrt{\dfrac5{16\pi}}(3\cos^2\theta-1)\ \Rightarrow\ Y_{10}^2 = \dfrac{Y_{00}}{\sqrt{4\pi}}+\dfrac{Y_{20}}{\sqrt{5\pi}}$ :: compare.
+> Integral $= \dfrac1{\sqrt{5\pi}} = 0.252$ :: orthonormality.
+> Conditions: triangle $|l_1-l_2|\le l_3\le l_1+l_2$; $\ l_1+l_2+l_3$ even; $\ m_1+m_2+m_3 = 0$ :: coupling, parity, rotation about $z$.
+> $(3,1,1)$: odd → 0; $\ (4,1,2)$: triangle violated → 0; $\ (21,11,10)$: $\sum m = 2$ → 0 :: with $Y_{21}^*$ instead it would be different from zero.
+> :: All selection rules for light, and all Coulomb integrals in atoms, are made of such integrals ("Gaunt coefficients", products of two 3j symbols).
+~ Y=lambda l,t:special.sph_harm_y(l,0,t,0.).real; near(2*np.pi*quad(lambda t:Y(2,t)*Y(1,t)**2*np.sin(t),0,np.pi)[0],.2523,2e-4)
+@ The centre of gravity stays | 1 | landau 14, sakurai 3, griffiths 6, bransden 12
+A level with the angular momentum $j$ is disturbed by a field, a crystal, or a spin–orbit coupling, i.e. by an operator that transforms like a tensor of rank $k\ge1$. Show that the mean energy of the $2j+1$ sublevels doesn't change in first order.
+? Trace of a commutator.
+> $\sum_mE_m^{(1)} = \mathrm{Tr}_j\,T^{(k)}_q$ :: the trace of the matrix is the sum of its eigenvalues.
+> $q\ne0$: only off-diagonal elements, trace 0 :: since $m' = m+q$.
+> $q = 0$: $\ T_0^{(k)} = \dfrac{[J_+,T_{-1}^{(k)}]}{\hbar\sqrt{k(k+1)}}$ :: definition of a tensor operator, possible for $k\ge1$.
+> $\mathrm{Tr}[A,B] = 0$ :: in a finite space.
+> $\sum_mE_m^{(1)} = 0$ :: q.e.d.
+> :: Tests: Zeeman: $\sum m = 0$. Spin–orbit: $\ 2p_{3/2}$ (4 states) up by 1 part, $2p_{1/2}$ (2 states) down by 2. Crystal field: $e_g$ up by $\frac35$, $t_{2g}$ down by $\frac25$. A sum that isn't zero shows a mistake.
+~ near(4*1-2*2+1,1); j=2;m=np.arange(j,-j-1,-1.); near((3*m*m-j*(j+1)).sum()+1,1)
+@ Two ways to couple an atom | 3 | landau 14, sakurai 3, bransden 10, landau 10, messiah 13
+A $p$ electron and an $s$ electron have together $J = 1$. In heavy atoms one uses states with a definite $j$ of the $p$ electron ($\frac12$ or $\frac32$), in light ones $^1P_1$ and $^3P_1$. How large is the share of $^1P_1$ in the state with $j = \frac32$? What does this mean for the brightness of mercury's 254 nm line?
+? Only the singlet can radiate to the ground state. Count: $\mathbf l\cdot\mathbf s_1$ has the mean 0 in the singlet.
+= 0.6667 | share of ¹P₁ in j = 3/2 | 0.001
+> $\mathbf l\cdot\mathbf s_1 = \frac{\hbar^2}2$ for $j = \frac32$, $\ -\hbar^2$ for $j = \frac12$ :: from $\frac12[j(j+1)-l(l+1)-\frac34]$.
+> $\bra{^1P_1}\mathbf l\cdot\mathbf s_1\ket{^1P_1} = 0$ :: in a singlet $\langle\mathbf s_1\rangle = 0$ for every direction.
+> $w\cdot\frac12-(1-w)\cdot1 = 0$ :: $w$ = share of $j = \frac32$ in $^1P_1$.
+> $w = \frac23$, and the other way round the same share :: two states in a two-dimensional space: the rotation matrix has the elements $\sqrt{\frac23},\sqrt{\frac13}$ (a 6j symbol).
+> $\ket{^1P_1} = \sqrt{\frac23}\ket{\tfrac32}\pm\sqrt{\frac13}\ket{\tfrac12}$ :: result.
+> :: In light atoms the triplet is nearly pure and doesn't radiate. In mercury spin–orbit coupling mixes some $^1P_1$ into $^3P_1$: hence the "forbidden" line at 254 nm is so strong that fluorescent lamps are based on it.
+~ s=[np.array([[0,.5],[.5,0]]),np.array([[0,-.5j],[.5j,0]]),np.diag([.5,-.5])];r=2**-.5;L=[r*np.array([[0,1,0],[1,0,1],[0,1,0]]),r*np.array([[0,-1j,0],[1j,0,-1j],[0,1j,0]]),np.diag([1,0,-1])];I2=np.eye(2);k=lambda a,b,c:np.kron(np.kron(a,b),c);J=[k(l,I2,I2)+k(np.eye(3),q,I2)+k(np.eye(3),I2,q) for l,q in zip(L,s)];J2=sum(j@j for j in J);LS=sum(k(l,q,I2) for l,q in zip(L,s));SS=sum(k(np.eye(3),q,q) for q in s);w,v=np.linalg.eigh(100*J2+10*J[2]+SS);i=np.argmin(abs(w-(200+10-.75)));a=v[:,i];w2,v2=np.linalg.eigh(100*J2+10*J[2]+LS);b=v2[:,np.argmin(abs(w2-210.5))];near(abs(a.conj()@b)**2,2/3)

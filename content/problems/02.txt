@@ -53,3 +53,32 @@ Calculate (a) $\int_{-\infty}^\infty(x^3+2)\,\delta(3x-6)\,dx$, (b) $\delta(x^2-
 > $\delta(x^2-a^2) = \dfrac{\delta(x-a)+\delta(x+a)}{2|a|}$ :: used all the time for energies $E = p^2/2m$.
 > (c) $-f'(1)$ :: the boundary terms vanish, and the derivative moves to $f$ with a minus sign.
 ~ g=lambda x,s:np.exp(-x*x/2/s/s)/s/(2*np.pi)**.5; near(quad(lambda x:(x**3+2)*g(3*x-6,.01),1.9,2.1)[0],10/3,1e-3)
+@ Building Legendre's polynomials | 1 | griffiths 3, sakurai 1, cohen 2
+On the interval $[-1,1]$ start with the functions $1, x, x^2$ and make them orthonormal, one after the other (Gram–Schmidt).
+? Subtract from each function its components along the earlier ones, then normalise.
+= 0.7906 | the factor in front of 3x² − 1 | 0.002
+> $e_0 = \dfrac1{\sqrt2}$ :: since $\int_{-1}^1 1\,dx = 2$.
+> $\bra{e_0}x\rangle = 0,\quad e_1 = \sqrt{\tfrac32}\,x$ :: $x$ is odd, so it's already orthogonal; $\int x^2dx = \frac23$.
+> $\bra{e_0}x^2\rangle = \dfrac1{\sqrt2}\cdot\dfrac23,\quad \bra{e_1}x^2\rangle = 0$ :: components of the third function.
+> $x^2-\dfrac13$ :: what remains after subtracting $\frac1{\sqrt2}\cdot\frac{\sqrt2}3$.
+> $\displaystyle\int_{-1}^1\left(x^2-\tfrac13\right)^2dx = \tfrac25-\tfrac49+\tfrac29 = \tfrac8{45}$ :: its length squared.
+> $e_2 = \sqrt{\tfrac{45}8}\left(x^2-\tfrac13\right) = \sqrt{\tfrac58}\,(3x^2-1)$ :: up to the factor these are the Legendre polynomials, which return as the angular functions of hydrogen.
+~ near(quad(lambda x:5/8*(3*x*x-1)**2,-1,1)[0],1); near(quad(lambda x:(3*x*x-1),-1,1)[0]+1,1); near((5/8)**.5,.7906,1e-3)
+@ The exponential of a projector | 1 | sakurai 1, griffiths 3, dirac 2
+$P = \ket a\bra a$ with $\bra aa\rangle = 1$. Calculate $e^{\lambda P}$, and from it the time evolution under $H = \epsilon P$.
+? What's $P^2$?
+> $P^2 = \ket a\bra aa\rangle\bra a = P$, so $P^n = P$ for $n\ge1$ :: projecting twice changes nothing more.
+> $e^{\lambda P} = 1+\sum_{n\ge1}\dfrac{\lambda^n}{n!}P$ :: the series, with the unit operator as the first term.
+> $e^{\lambda P} = 1+(e^\lambda-1)P$ :: the sum is $e^\lambda-1$.
+> $U(t) = 1+(e^{-i\epsilon t/\hbar}-1)\ket a\bra a$ :: only the component along $\ket a$ gets a phase.
+~ v=np.array([1,2j,-1])/6**.5; P=np.outer(v,v.conj()); near(expm(.7*P),np.eye(3)+(np.exp(.7)-1)*P)
+@ An angle breaks the uncertainty relation | 3 | griffiths 4, landau 4, sakurai 1, ballentine 8
+On a circle $L_z = -i\hbar\,\partial_\phi$ and $[\phi,L_z] = i\hbar$. So one would expect $\sigma_\phi\sigma_{L_z}\ge\hbar/2$. But in the state $e^{im\phi}/\sqrt{2\pi}$ we have $\sigma_{L_z} = 0$ and $\sigma_\phi$ is finite. Where's the mistake?
+? Is $L_z$ still Hermitian when it acts on $\phi\,\psi$?
+= 1.8138 | σ_φ in this state | 0.002
+> $\sigma_\phi^2 = \dfrac{(2\pi)^2}{12} = \dfrac{\pi^2}3$ :: an equal distribution over $2\pi$: $\sigma_\phi = \pi/\sqrt3$. The left side is zero.
+> $\bra\psi\phi L_z\psi\rangle-\bra{L_z\psi}\phi\psi\rangle = -i\hbar\displaystyle\int_0^{2\pi}\phi\,\partial_\phi|\psi|^2d\phi$ :: this is what really stands in the proof.
+> $= -i\hbar\left(2\pi|\psi(2\pi)|^2-1\right)$ :: integration by parts. The boundary term is there because $\phi\psi$ isn't periodic, i.e. isn't in the domain of $L_z$.
+> $\sigma_\phi\sigma_{L_z}\ge\dfrac\hbar2\left|1-2\pi|\psi(2\pi)|^2\right|$ :: the correct relation.
+> For $|\psi|^2 = \frac1{2\pi}$ the right side is 0 :: no contradiction. Commutators alone aren't enough; the domain of an operator belongs to its definition.
+~ near(quad(lambda p:(p-np.pi)**2/2/np.pi,0,2*np.pi)[0]**.5,1.8138,1e-4)

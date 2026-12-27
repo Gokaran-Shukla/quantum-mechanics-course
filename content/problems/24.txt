@@ -41,3 +41,42 @@ X-ray $K_\alpha$ lines come from 2p → 1s in a heavy atom, with a hole in the 1
 > $= 10.2\,(41)^2$ eV $= 17.2$ keV :: measured 17.4 keV.
 > $\sqrt\nu\propto Z-1$ :: a straight line. In 1913 Moseley found gaps in it: elements 43, 61, 72 and 75 were unknown. Z became a number that one can measure.
 ~ near(.75*13.6057*41**2/1e3,17.15,.002)
+@ Inside the hydrogen cloud | 1 | landau 5, griffiths 4, bransden 10, sakurai 6
+Calculate the electric potential of a hydrogen atom in the ground state (nucleus + electron cloud) at the distance $r$. How does it behave near to the nucleus and far away?
+? The charge within $r$ acts from the centre; shells outside give $\int\frac{dq}{r'}$. Atomic units.
+= 0.2707 | potential at r = a₀ in units of e/4πε₀a₀ | 0.002
+> $q(r) = -\displaystyle\int_0^r4r'^2e^{-2r'}dr' = -1+e^{-2r}(1+2r+2r^2)$ :: charge of the cloud within $r$.
+> Outer shells: $-\displaystyle\int_r^\infty4r'e^{-2r'}dr' = -e^{-2r}(1+2r)$ :: constant potential inside each shell.
+> $\varphi = \dfrac1r+\dfrac{q(r)}r-e^{-2r}(1+2r)$ :: sum of nucleus, inner and outer cloud.
+> $\varphi = \left(1+\dfrac1r\right)e^{-2r}$ :: result.
+> $r\to0$: $\dfrac1r-1$; $\ r\gg1$: exponentially small :: close to the nucleus one sees its full charge, outside nothing. A foreign electron passing through "feels" just this potential.
+~ r=1.; near(1/r-quad(lambda x:4*x*x*np.exp(-2*x),0,r)[0]/r-quad(lambda x:4*x*np.exp(-2*x),r,60)[0],2*np.exp(-2)); near(2*np.exp(-2),.2707,1e-3)
+@ Two kinds of helium | 3 | sakurai 7, griffiths 5, landau 10, bransden 10, gottfried 11
+Helium with one electron in 1s and one in 2s: calculate the energies of singlet and triplet in first order from $J = \frac{17}{81}Z$ and $K = \frac{16}{729}Z$ (atomic units). Which lies lower, and why isn't it a magnetic effect?
+? $E = E_{1s}+E_{2s}+J\pm K$.
+= 2.39 | splitting in eV | 0.005
+> $E_0 = -\dfrac{Z^2}2\left(1+\dfrac14\right) = -2.5$ :: without repulsion.
+> $J = \displaystyle\iint\frac{|\psi_{1s}(1)|^2|\psi_{2s}(2)|^2}{r_{12}} = 0.420$ :: the repulsion of two clouds.
+> $K = \displaystyle\iint\frac{\psi_{1s}^*(1)\psi_{2s}^*(2)\psi_{2s}(1)\psi_{1s}(2)}{r_{12}} = 0.0439$ :: exchange.
+> Singlet: $-2.036$, triplet: $-2.124$ :: the antisymmetric spatial function keeps the electrons apart, and so saves repulsion.
+> $2K = 0.0878$ Ha $= 2.39$ eV :: measured: 0.80 eV, since the 2s electron in reality sees a screened nucleus and stays further out. The magnetic interaction of the spins would be $10^{-4}$ eV: the splitting is electrostatic. The triplet can't fall into the ground state by emitting light, and lives for two hours.
+~ a=lambda r:2*np.exp(-r); b=lambda r:2**-.5*(1-r/2)*np.exp(-r/2); S=lambda f:quad(lambda r:f(r)*r*quad(lambda s:f(s)*s*s,0,r)[0],0,50,limit=200)[0]*2; near(S(lambda r:a(r)*b(r)),16/729,1e-5); near(quad(lambda r:b(r)**2*r*r*(quad(lambda s:a(s)**2*s*s,0,r)[0]/r+quad(lambda s:a(s)**2*s,r,60)[0]),0,60,limit=200)[0],17/81,1e-5); near(2*32/729*2*Ry,2.39,2e-3)
+@ Rules for a magnet | 1 | landau 10, griffiths 5, bransden 10, ashcroft 31, zettili 8
+Find the ground term of Dy³⁺ ($4f^9$) with Hund's rules, its Landé factor and the effective moment $g\sqrt{J(J+1)}$.
+? Seven places $m = 3\dots-3$: first all spins up, then from above again.
+= 10.65 | effective moment in μ_B | 0.003
+> Seven up, two down: $S = \frac72-\frac22 = \frac52$ :: first rule: largest $S$.
+> $L = 0+3+2 = 5$ :: the seven up spins give 0; the two others take the largest $m$. Second rule.
+> More than half full: $J = L+S = \frac{15}2$ :: third rule. Term $^6H_{15/2}$.
+> $g = 1+\dfrac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)} = \dfrac43$ :: Landé.
+> $\mu = \frac43\sqrt{\frac{255}4} = 10.65\,\mu_B$ :: measured 10.6. The $4f$ shell lies deep inside the atom, so the neighbours hardly disturb it. Dysprosium has the largest moment of all elements, with holmium: that's why it's in the magnets of electric motors.
+~ J=7.5;S=2.5;L=5; g=1+(J*(J+1)+S*(S+1)-L*(L+1))/2/J/(J+1); near(g,4/3); near(g*(J*(J+1))**.5,10.65,1e-3)
+@ Reading quantum numbers from distances | 1 | landau 10, bransden 10, griffiths 7, sakurai 3
+The lowest levels of iron lie at 0, 416, 704, 888 and 978 cm⁻¹. Show that they form a multiplet with $J = 4,3,2,1,0$, and find $L = S$.
+? $H = A\,\mathbf L\cdot\mathbf S$: what's $E_J-E_{J-1}$?
+> $E_J = \dfrac A2[J(J+1)-L(L+1)-S(S+1)]$ :: spin–orbit coupling within one term.
+> $E_J-E_{J-1} = AJ$ :: Landé's interval rule: each distance is proportional to the larger $J$.
+> Distances: $416:288:184:90 \approx 4:2.8:1.8:0.9$ :: so $J = 4,3,2,1$ for the upper partner; divided by $J$: 104, 96, 92, 90 cm⁻¹, nearly constant.
+> $J = L+S\dots|L-S|$: $\ L+S = 4,\ L-S = 0\ \Rightarrow\ L = S = 2$ :: term $^5D$, five levels ✓.
+> $A<0$: largest $J$ lowest :: a shell more than half full: $3d^6$. The small deviations come from second-order perturbation theory.
+~ d=np.diff([0,416,704,888,978])/np.array([4,3,2,1]); assert abs(d/d.mean()-1).max()<.1

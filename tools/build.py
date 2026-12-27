@@ -1059,7 +1059,7 @@ Wrong answers go into your <b>review deck</b>.</p>
         by_book.append(f'<details class="pr-book" id="pb-{key}"><summary><b>{esc(BOOKS[key]["title"])}</b> <span class="muted">{esc(BOOKS[key]["by"])} · {cnt} problems</span></summary>{"".join(rows)}</details>')
     pbody = f"""<h1>Problems</h1>
 <p class="lede">{len(allp)} problems with full solutions, line by line. The solution stays hidden in its own tab until you open it, and you can uncover it one line at a time.</p>
-<p>Every problem is written for this course, and marked with the chapters of the standard books that treat the same physics. So you can prepare for the problems in Griffiths, Sakurai or Landau, or use these instead. The texts of the books' own problems aren't reproduced here.</p>
+<p>Every problem is written for this course, and marked with the chapters of the standard books that treat the same physics. <b>Every chapter of Griffiths, Sakurai and Landau–Lifshitz is covered</b>: choose <i>By book</i> to see them chapter by chapter. So you can prepare for the problems in Griffiths, Sakurai or Landau, or use these instead. The texts of the books' own problems aren't reproduced here.</p>
 <div class="pr-status" id="pr-status"></div>
 <nav class="lesson-tabs" id="pr-view" role="tablist"><button type="button" data-v="topic" aria-selected="true">By topic</button><button type="button" data-v="book" aria-selected="false">By book</button></nav>
 <div class="pr-filter"><label>Level <select id="pr-level"><option value="">all</option><option value="1">★ warm-up</option><option value="2">★★ standard</option><option value="3">★★★ hard</option></select></label>

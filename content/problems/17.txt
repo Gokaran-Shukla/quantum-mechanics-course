@@ -45,3 +45,33 @@ Treat the proton as a homogeneously charged ball with radius $R$ and calculate t
 > Electron, $2s$: $5.7\times10^{-10}$ eV; muon: $\times185.8^3 = 6.4\times10^6$: $3.7$ meV :: $a$ shrinks by the factor 186.
 > :: Muonic hydrogen measures the proton's radius ten times more precisely. In 2010 it gave 0.84 instead of 0.88 fm and started the "proton radius puzzle".
 ~ R=1.084e-15; E=2*e*e/4/np.pi/eps0*R*R/5/8/a0**3/e; near([E,E*185.8**3*1e3],[5.7e-10,3.66],.05)
+@ The clock state | 3 | griffiths 7, sakurai 5, landau 15, bransden 12, cohen 12
+The ground state of hydrogen in a field $B\parallel z$: $H = A\,\dfrac{\mathbf S\cdot\mathbf I}{\hbar^2}+\dfrac{2\mu_BB}\hbar S_z$ (the proton's moment neglected), $A/h = 1420.4$ MHz. Find all four levels. Which transition is best for a clock?
+? $\ket{\uparrow\Uparrow}$ and $\ket{\downarrow\Downarrow}$ are eigenstates.
+= 0.0507 | field in tesla with 2μ_B B = A | 0.01
+> $E(\uparrow\Uparrow) = \dfrac A4+\mu_BB,\quad E(\downarrow\Downarrow) = \dfrac A4-\mu_BB$ :: linear.
+> Space $\{\uparrow\Downarrow,\downarrow\Uparrow\}$: $\begin{pmatrix}-\frac A4+\mu_BB&\frac A2\\\frac A2&-\frac A4-\mu_BB\end{pmatrix}$ :: $S_+I_-+S_-I_+$ connects both.
+> $E = -\dfrac A4\pm\dfrac12\sqrt{A^2+(2\mu_BB)^2}$ :: Breit–Rabi formula.
+> $\nu = \dfrac{\sqrt{A^2+(2\mu_BB)^2}}h\approx\dfrac Ah\left(1+\dfrac{(2\mu_BB)^2}{2A^2}\right)$ :: between the two $m=0$ states: no linear term.
+> :: At $10^{-7}$ T the linear lines shift by 1400 Hz, this one by 0.003 Hz. All atomic clocks use such a transition. For $B\gg0.05$ T spin and nucleus go separate ways.
+~ near(1420.4e6*h/2/muB,.0507,2e-3); near((2*muB*1e-7/h)**2/2/1420.4e6,.00276,2e-2); sz=np.diag([.5,-.5]);sx=np.array([[0,.5],[.5,0]]);sy=np.array([[0,-.5j],[.5j,0]]); H=sum(np.kron(s,s) for s in(sx,sy,sz))+.7*np.kron(sz,np.eye(2)); near(np.linalg.eigvalsh(H),sorted([.25+.35,.25-.35,-.25+.5*(1+.49)**.5,-.25-.5*(1+.49)**.5]))
+@ Nine states in an electric field | 3 | griffiths 7, landau 10, merzbacher 18, bransden 8
+Hydrogen, $n = 3$, in the field $F$ along $z$. Into which levels does it split (fine structure neglected)? Radial integrals: $\bra{30}r\ket{31} = -9\sqrt2\,a$, $\bra{31}r\ket{32} = -\frac{9\sqrt5}2a$; angles: $\bra{00}\cos\theta\ket{10} = \frac1{\sqrt3}$, $\bra{10}\cos\theta\ket{20} = \frac2{\sqrt{15}}$, $\bra{11}\cos\theta\ket{21} = \frac1{\sqrt5}$.
+? $m$ is conserved: blocks of the sizes 3, 2, 2, 1, 1.
+= 9 | highest level in units of eFa | 0.001
+> $m = 0$: $\ \bra{30}z\ket{31} = -3\sqrt6,\ \bra{31}z\ket{32} = -3\sqrt3$ :: products of the given numbers.
+> Matrix $\begin{pmatrix}0&u&0\\u&0&v\\0&v&0\end{pmatrix}$: $0,\pm\sqrt{u^2+v^2} = 0,\pm\sqrt{54+27} = 0,\pm9$ :: eigenvalues.
+> $|m| = 1$: $\ \bra{311}z\ket{321} = -\frac92$: $\ \pm\frac92$, twice :: for $m = \pm1$.
+> $|m| = 2$: $0$, twice :: no partner.
+> Levels: $\pm9$ (1 each), $\pm\frac92$ (2 each), $0$ (3) :: nine states ✓. General: $E = \frac32n(n_1-n_2)eFa$: always equal distances, thanks to hydrogen's hidden symmetry.
+~ R=lambda f,g:quad(lambda r:f(r)*g(r)*r**3,0,120,limit=300)[0]; n=lambda f:(lambda c:(lambda r:f(r)/c))(quad(lambda r:f(r)**2*r*r,0,120,limit=300)[0]**.5); a=n(lambda r:(1-2*r/3+2*r*r/27)*np.exp(-r/3)); b=n(lambda r:r*(1-r/6)*np.exp(-r/3)); d=n(lambda r:r*r*np.exp(-r/3)); near(abs(R(a,b)),9*2**.5); near(abs(R(b,d)),4.5*5**.5); near((R(a,b)**2/3+R(b,d)**2*4/15)**.5,9)
+@ The vacuum shakes the electron | 3 | landau 17, weinberg 11, sakurai 8, gottfried 13, bransden 8
+Fluctuations of the electromagnetic vacuum make the electron tremble by $\langle\delta r^2\rangle = \dfrac{2\alpha}\pi\left(\dfrac\hbar{mc}\right)^2\ln\dfrac{mc^2}{\bar k}$. Estimate from this the shift of the 2s level of hydrogen, with $\bar k = 16.6$ Ry (Bethe's mean excitation energy). Why not 2p?
+? $V(\mathbf r+\delta\mathbf r)$, averaged: $\frac16\langle\delta r^2\rangle\nabla^2V$, and $\nabla^2\frac1r = -4\pi\delta^3$.
+= 1.05e9 | shift in Hz | 0.03
+> $\Delta E = \frac16\langle\delta r^2\rangle\left\langle\nabla^2V\right\rangle = \dfrac{2\pi}3\alpha\hbar c\,|\psi(0)|^2\langle\delta r^2\rangle$ :: the trembling electron sees a smeared nucleus.
+> $|\psi_{2s}(0)|^2 = \dfrac1{8\pi a^3},\quad\psi_{2p}(0) = 0$ :: so practically only $s$ states are shifted.
+> $\Delta E = \dfrac{\alpha^5mc^2}{6\pi}\ln\dfrac{mc^2}{\bar k}$ :: with $\frac{\hbar}{mc} = \alpha a$ and $\frac{\hbar c}a = \alpha mc^2$.
+> $\ln\dfrac{511\,000}{226} = 7.72\ \Rightarrow\ \Delta E = 4.3\times10^{-6}$ eV, $\ 1.05$ GHz :: measured (Lamb and Retherford, 1947): 1058 MHz between 2s½ and 2p½, which Dirac's equation has at exactly the same height.
+> :: Such an exact agreement is partly luck, but the picture is right: empty space isn't quiet.
+~ L=np.log(510999/16.64/Ry); near(alpha**5*510999*L/6/np.pi*e/h,1.05e9,5e-3)

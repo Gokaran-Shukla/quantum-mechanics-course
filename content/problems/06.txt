@@ -80,3 +80,83 @@ Prove for one dimension: (a) every energy is larger than the minimum of $V$; (b)
 > The expression is constant, and zero at infinity $\Rightarrow\psi_1'/\psi_1 = \psi_2'/\psi_2$ :: so $\psi_1\propto\psi_2$.
 > (c) $\psi^*$ solves the same equation :: by (b) $\psi^* = c\psi$; choose the phase so that $c = 1$.
 > (d) $\psi(-x)$ solves the same equation, so $\psi(-x) = c\psi(x)$ with $c^2 = 1$ :: apply twice. In three dimensions (b) fails, and with it (d).
+@ Three waves in a box | 1 | griffiths 2, zettili 4, cohen 1, bransden 3
+In a box $0<x<a$ a particle starts with $\psi = N\sin^3\dfrac{\pi x}a$. Which energies can be measured, with which probabilities? What's $\langle E\rangle$? When is $|\psi|^2$ back at its initial form for the first time?
+? $\sin^3u = \frac14(3\sin u-\sin3u)$.
+= 1.8 | ⟨E⟩ in units of E₁ | 0.001
+> $\psi\propto3\psi_1-\psi_3$ :: from the hint. No integral is needed.
+> $\psi = \dfrac1{\sqrt{10}}(3\psi_1-\psi_3)$ :: normalised, as $9+1 = 10$.
+> $P(E_1) = 0.9,\quad P(9E_1) = 0.1$ :: squares of the coefficients.
+> $\langle E\rangle = 0.9E_1+0.9E_1 = 1.8E_1$ :: the rare result contributes as much as the frequent one.
+> $T = \dfrac{2\pi\hbar}{E_3-E_1} = \dfrac{2\pi\hbar}{8E_1} = \dfrac{ma^2}{2\pi\hbar}$ :: only the relative phase counts.
+~ N=1/quad(lambda x:np.sin(np.pi*x)**6,0,1)[0]; near((N**.5*2**.5*quad(lambda x:np.sin(np.pi*x)**4,0,1)[0])**2,.9)
+@ How fast is the electron in a delta well? | 2 | griffiths 3, cohen 1, zettili 3
+The bound state of $V = -\alpha\delta(x)$ is $\psi = \sqrt\kappa e^{-\kappa|x|}$, $\kappa = m\alpha/\hbar^2$. Find the momentum distribution, the probability for $|p|<\hbar\kappa$, and $\langle T\rangle$, $\langle V\rangle$.
+? Fourier transform: $\int_0^\infty e^{-\kappa x}\cos kx\,dx = \dfrac\kappa{\kappa^2+k^2}$.
+= 0.8183 | probability | 0.002
+> $\phi(k) = \dfrac1{\sqrt{2\pi}}\cdot\sqrt\kappa\cdot\dfrac{2\kappa}{\kappa^2+k^2}$ :: even function, twice the half integral.
+> $|\phi|^2 = \dfrac2\pi\dfrac{\kappa^3}{(\kappa^2+k^2)^2}$ :: long tails $\propto k^{-4}$, due to the kink at $x=0$.
+> $P = \dfrac4\pi\displaystyle\int_0^1\frac{du}{(1+u^2)^2} = \dfrac2\pi\left[\frac u{1+u^2}+\arctan u\right]_0^1 = \dfrac1\pi+\dfrac12 = 0.818$ :: with $u = k/\kappa$.
+> $\langle T\rangle = \dfrac{\hbar^2}{2m}\int|\psi'|^2 = \dfrac{\hbar^2\kappa^2}{2m},\quad\langle V\rangle = -\alpha\kappa = -\dfrac{\hbar^2\kappa^2}m$ :: sum $E = -\dfrac{\hbar^2\kappa^2}{2m}$. ✓
+~ near(4/np.pi*quad(lambda u:1/(1+u*u)**2,0,1)[0],1/np.pi+.5); near(1/np.pi+.5,.8183,1e-4)
+@ Reflected at a downhill step | 1 | griffiths 2, landau 3, cohen 1, feynman 3
+A particle with the energy $E$ comes to a place where the potential suddenly falls by $V_0 = 8E$. With what probability does it turn round? What would a car do?
+? Continuity of $\psi$ and $\psi'$: $r = \dfrac{k_1-k_2}{k_1+k_2}$.
+= 0.25 | R | 0.001
+> $k_1\propto\sqrt E,\quad k_2\propto\sqrt{E+V_0} = 3\sqrt E$ :: wave numbers before and after.
+> $1+r = t,\quad k_1(1-r) = k_2t$ :: conditions at the step.
+> $r = \dfrac{k_1-k_2}{k_1+k_2} = \dfrac{1-3}{1+3} = -\dfrac12$ :: solve.
+> $R = \dfrac14,\quad T = \dfrac{k_2}{k_1}|t|^2 = 3\cdot\dfrac14 = \dfrac34$ :: with the ratio of the speeds in $T$; the sum is 1.
+> :: A car always drives down. The wave is reflected because the change happens within less than a wavelength. If the slope is gentle, $R$ becomes exponentially small (see "A smooth step").
+~ k1,k2=1,3; r=(k1-k2)/(k1+k2); near(r*r+k2/k1*(1+r)**2,1)
+@ Passing a delta | 1 | griffiths 2, landau 3, sakurai 6, merzbacher 6
+A particle with the energy $E$ hits $V = \pm\alpha\delta(x)$. Calculate $T$. Does the sign matter?
+? $\psi'$ jumps by $\dfrac{2m}{\hbar^2}(\pm\alpha)\psi(0)$.
+= 0.5 | T at E = mα²/2ħ² | 0.001
+> $e^{ikx}+re^{-ikx}$ on the left, $te^{ikx}$ on the right :: ansatz.
+> $1+r = t$ :: $\psi$ is continuous.
+> $ikt-ik(1-r) = \pm\dfrac{2m\alpha}{\hbar^2}t$ :: jump of the derivative.
+> $t = \dfrac1{1\pm i\beta},\quad\beta = \dfrac{m\alpha}{\hbar^2k}$ :: use $r = t-1$.
+> $T = \dfrac1{1+\beta^2} = \dfrac1{1+\dfrac{m\alpha^2}{2\hbar^2E}}$ :: the sign drops out: a hole reflects as much as a wall. Only the phase of $t$ tells them apart.
+> Pole at $k = i\kappa,\ \kappa = \dfrac{m\alpha}{\hbar^2}$ for the attractive case :: the bound state is already contained in the scattering amplitude.
+~ near(1/(1+.5/.5),.5)
+@ A bead on a ring | 1 | griffiths 2, landau 4, zettili 5, cohen 6
+A bead of mass $m$ slides on a ring of radius $R$. Find energies and states. Why is there, unlike in a box, a state with zero energy, and why doesn't this violate the uncertainty relation?
+? $\psi(\phi+2\pi) = \psi(\phi)$.
+= 38.1 | E₁ − E₀ for an electron with R = 1 nm in meV | 0.01
+> $H = -\dfrac{\hbar^2}{2mR^2}\dfrac{d^2}{d\phi^2}$ :: with $x = R\phi$.
+> $\psi_n = \dfrac{e^{in\phi}}{\sqrt{2\pi}},\ n = 0,\pm1,\dots$ :: only whole numbers close up.
+> $E_n = \dfrac{n^2\hbar^2}{2mR^2}$ :: each level except $n=0$ twice: clockwise and anticlockwise.
+> $E_0 = 0$: $\psi$ constant :: no wall forces a node. The momentum is exactly zero, the position completely undetermined on the ring.
+> $\dfrac{\hbar^2}{2m_eR^2} = 38.1$ meV :: molecules such as benzene are such rings, with larger numbers because $R$ is smaller.
+~ near(hbar**2/2/me/1e-18/e*1e3,38.1,1e-3)
+@ The well that reflects nothing | 3 | griffiths 2, landau 3, merzbacher 6, weinberg 7
+$V = -\dfrac{\hbar^2a^2}m\,\dfrac1{\cosh^2ax}$. Show that $\psi_0 = N/\cosh ax$ is a bound state, and that $\psi_k = \left(\dfrac{ik-a\tanh ax}{ik+a}\right)e^{ikx}$ solves the equation for each $E>0$. What's strange about it?
+? $(\tanh u)' = 1/\cosh^2u$; calculate $\psi''$.
+> $\psi_0''= a^2\left(1-\dfrac2{\cosh^2ax}\right)\psi_0$ :: differentiate twice.
+> $-\dfrac{\hbar^2}{2m}\psi_0''+V\psi_0 = -\dfrac{\hbar^2a^2}{2m}\psi_0$ :: the potential cancels the second part: $E_0 = -\dfrac{\hbar^2a^2}{2m}$.
+> $\psi_k''= \left(-k^2-\dfrac{2a^2}{\cosh^2ax}\right)\psi_k$ :: insert; the terms with $\tanh$ cancel.
+> $x\to-\infty:\ \psi_k\to\dfrac{ik+a}{ik+a}e^{ikx} = e^{ikx}$ :: only a wave to the right: **no reflected wave**, at any energy.
+> $x\to+\infty:\ \psi_k\to\dfrac{ik-a}{ik+a}e^{ikx}$ :: the factor has absolute value 1: $T = 1$, only a phase.
+> :: The particle hurries through and is a little ahead afterwards. The same function describes solitons in water channels and optical fibres.
+~ k=.8; f=lambda x:(1j*k-np.tanh(x))/(1j*k+1)*np.exp(1j*k*x); d=1e-3; x=.4; near((f(x+d)+f(x-d)-2*f(x))/d**2,(-k*k-2/np.cosh(x)**2)*f(x),1e-5)
+@ A smooth step | 3 | landau 3, merzbacher 7, messiah 3
+$V(x) = \dfrac{V_0}{1+e^{-x/b}}$ rises smoothly within the width $b$. For $E>V_0$ the exact result is $R = \dfrac{\sinh^2\pi b(k_1-k_2)}{\sinh^2\pi b(k_1+k_2)}$. Discuss both limits, and calculate $R$ for $k_1 = 2k_2 = 1/b$.
+? Small $b$: $\sinh u\approx u$. Large $b$: $\sinh u\approx\frac12e^u$.
+= 0.00171 | R for k₁b = 1, k₂b = ½ | 0.02
+> $b\to0:\ R\to\left(\dfrac{k_1-k_2}{k_1+k_2}\right)^2$ :: the sharp step.
+> $b\to\infty:\ R\to e^{-4\pi bk_2}$ :: exponentially small, with the *smaller* wave number: classical behaviour.
+> $\hbar$ is in $k = p/\hbar$ :: so $R\sim e^{-4\pi bp_2/\hbar}$ has no expansion in powers of $\hbar$. No order of the WKB series finds this reflection.
+> $k_1b = 1,\ k_2b = \frac12:\ R = \dfrac{\sinh^2(\pi/2)}{\sinh^2(3\pi/2)} = \dfrac{5.296}{3098} = 0.0017$ :: a sharp step would reflect $\frac19 = 11$ %.
+> :: Anti-reflection coatings with a gradual refractive index, and the eyes of moths, work in just this way.
+~ near(np.sinh(np.pi/2)**2/np.sinh(1.5*np.pi)**2,.00171,2e-3); k1=1.;V=.375; s=solve_ivp(lambda x,y:[y[1],2*(V/(1+np.exp(-x))-.5)*y[0]],[30,-30],[1,.5j],rtol=1e-10,atol=1e-12); y=s.y[:,-1]; x=-30; A=(y[0]+y[1]/1j)/2; B=(y[0]-y[1]/1j)/2; near(abs(B/A)**2,.00171,5e-3)
+@ A needle in the middle of the box | 2 | griffiths 2, landau 3, zettili 4, messiah 3
+In a box of width $a$ there's $V = \alpha\,\delta(x-a/2)$ with $\alpha>0$. Which levels move? Find the condition for the others, and the limit $\alpha\to\infty$.
+? Half of the functions have a node in the middle.
+= 0.8447 | k₁a/2π for mαa/ħ² = 10 (box alone: 0.5) | 0.02
+> $n$ even: $\psi(a/2) = 0$ :: these states don't notice the delta: $k = n\pi/a$ unchanged.
+> $n$ odd: $\psi = A\sin kx$ on the left, mirrored on the right :: symmetric about the middle.
+> $-2k\cos\dfrac{ka}2 = \dfrac{2m\alpha}{\hbar^2}\sin\dfrac{ka}2$ :: jump of the slope.
+> $\tan\dfrac{ka}2 = -\dfrac{\hbar^2k}{m\alpha}$ :: solve graphically or numerically: $\frac{ka}2$ lies between $\frac\pi2$ and $\pi$.
+> $\alpha\to\infty:\ \dfrac{ka}2\to\pi$ :: the first level rises up to the second one. Both together belong to a box cut into two halves: the particle is in the left or the right one.
+~ z=brentq(lambda z:np.tan(z)+2*z/10,np.pi/2+1e-6,np.pi); near(2*z/2/np.pi,z/np.pi); near(z/np.pi,.8447,2e-3)

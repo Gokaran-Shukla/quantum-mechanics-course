@@ -65,3 +65,44 @@ $H = \hbar\omega\,\mathrm{diag}(1,2,2)$ and $B = b\begin{pmatrix}1&0&0\\0&0&1\\0
 > $H$ alone: $2\hbar\omega$ occurs twice; $B$ alone: $b$ occurs twice :: neither is complete.
 > $\{H,B\}$: all three pairs are different :: complete. The two numbers label each state uniquely.
 ~ B=np.array([[1,0,0],[0,0,1],[0,1,0]]); H=np.diag([1,2,2]); near(H@B,B@H); near(np.sort(np.linalg.eigvalsh(H+10*B)),[-8,11,12])
+@ Three levels and an observable | 1 | griffiths 3, sakurai 1, zettili 3, cohen 3
+$H = E\begin{pmatrix}1&0&0\\0&2&0\\0&0&2\end{pmatrix}$, $A = a\begin{pmatrix}0&1&0\\1&0&0\\0&0&2\end{pmatrix}$, and at $t=0$ the state is $\frac1{\sqrt3}(1,1,1)$. Find $\langle H\rangle$, the possible results of $A$ with their probabilities, and $\langle A\rangle(t)$.
+? The upper-left block of $A$ is $\sigma_x$.
+= 1.6667 | ⟨H⟩ in units of E | 0.001
+> $\langle H\rangle = \frac13(1+2+2)E = \frac53E$ :: each level with the probability $\frac13$.
+> $A$: eigenvalues $a, -a, 2a$ with $\frac1{\sqrt2}(1,\pm1,0)$ and $(0,0,1)$ :: diagonalise the block.
+> $P(a) = \left(\dfrac2{\sqrt6}\right)^2 = \frac23,\quad P(-a) = 0,\quad P(2a) = \frac13$ :: squares of the overlaps; the sum is 1.
+> $\psi(t) = \frac1{\sqrt3}(e^{-iEt/\hbar},e^{-2iEt/\hbar},e^{-2iEt/\hbar})$ :: each component turns with its own energy.
+> $\langle A\rangle = \frac a3\left(2\cos\dfrac{Et}\hbar+2\right)$ :: the interference of levels 1 and 2 oscillates with their energy difference; the third term is constant.
+~ s=np.ones(3)/3**.5; H=np.diag([1,2,2.]); A=np.array([[0,1,0],[1,0,0],[0,0,2.]]); near(s@H@s,5/3); f=np.exp(-1j*np.diag(H)*.9)*s; near((f.conj()@A@f).real,(2*np.cos(.9)+2)/3)
+@ The virial theorem | 2 | griffiths 3, sakurai 2, landau 2, messiah 5, weinberg 3
+Show for stationary states that $2\langle T\rangle = \left\langle x\dfrac{dV}{dx}\right\rangle$. What does it say for $V\propto x^n$, and for the Coulomb potential in three dimensions?
+? Look at $\frac d{dt}\langle xp\rangle$.
+= 0.3333 | potential share ⟨V⟩/E for V ∝ x⁴ | 0.001
+> $\dfrac d{dt}\langle xp\rangle = \dfrac i\hbar\langle[H,xp]\rangle = 0$ :: in a stationary state no mean value changes.
+> $[H,xp] = [H,x]p+x[H,p] = -\dfrac{i\hbar}mp^2+i\hbar xV'$ :: $[p^2,x] = -2i\hbar p$, $[V,p] = i\hbar V'$.
+> $2\langle T\rangle = \langle xV'\rangle$ :: insert.
+> $V\propto x^n:\ xV' = nV\ \Rightarrow\ \langle T\rangle = \frac n2\langle V\rangle$ :: the oscillator ($n=2$): equal shares.
+> $n = 4:\ \langle V\rangle = \frac E3$; Coulomb ($n=-1$, with $\mathbf r\cdot\nabla V$): $\langle T\rangle = -E,\ \langle V\rangle = 2E$ :: a bound state has negative energy, and if it gets lower the electron becomes faster.
+~ N=80; a=np.diag(np.sqrt(np.arange(1,N)),1); X=(a+a.T)/2**.5; P=(a-a.T)/2**.5; H=-P@P/2+np.linalg.matrix_power(X,4); w,v=np.linalg.eigh(H[:60,:60]); f=v[:,0]; near(f@np.linalg.matrix_power(X,4)[:60,:60]@f/w[0],1/3,1e-3)
+@ How hard does an electron push? | 2 | landau 2, griffiths 7, zettili 4, feynman 2
+An electron is in the ground state of a box of width $a = 1$ nm. Calculate the force on a wall, (a) from the energy, (b) from the matrix element of $\partial H/\partial a$, i.e. from the slope of $\psi$ at the wall.
+? Work done by the wall when it moves: $dE = -F\,da$.
+= 1.205e-10 | force in newtons | 0.01
+> $E_n = \dfrac{n^2\pi^2\hbar^2}{2ma^2}$ :: energy.
+> $F = -\dfrac{dE_n}{da} = \dfrac{2E_n}a$ :: (a), with slow movement the electron stays in its state.
+> $E_1 = 0.376$ eV, $\ F = 1.20\times10^{-10}$ N :: about a tenth of the force in a chemical bond.
+> Finite wall $V_0$ at $x=a$: $F = V_0|\psi(a)|^2$ :: (b) the mean of $-\partial H/\partial a$: the force acts only where the wall begins.
+> $\psi(a) = -\dfrac{\psi'(a)}\kappa,\ \kappa^2 = \dfrac{2mV_0}{\hbar^2}\ \Rightarrow\ F = \dfrac{\hbar^2}{2m}|\psi'(a)|^2$ :: inside the wall $\psi\propto e^{-\kappa x}$; $V_0$ cancels.
+> $\psi'(a)^2 = \dfrac2a\cdot\dfrac{n^2\pi^2}{a^2}\ \Rightarrow\ F = \dfrac{n^2\pi^2\hbar^2}{ma^3} = \dfrac{2E_n}a$ :: the same.
+~ E=(np.pi*hbar/1e-9)**2/2/me; near(2*E/1e-9,1.205e-10,2e-3); near(E/e,.376,1e-3)
+@ The quantum speed limit | 2 | griffiths 3, landau 5, messiah 8, ballentine 12
+How long does a system need at least to get into an orthogonal state? Calculate this time for an equal superposition of two levels, and compare it with $\tau\ge\dfrac{\pi\hbar}{2\sigma_E}$.
+? $\bra{\psi(0)}\psi(t)\rangle = \frac12(e^{-iE_1t/\hbar}+e^{-iE_2t/\hbar})$.
+= 2.068e-15 | shortest time for levels 1 eV apart, in seconds | 0.01
+> $\left|\bra{\psi(0)}\psi(t)\rangle\right|^2 = \cos^2\dfrac{(E_2-E_1)t}{2\hbar}$ :: from the hint.
+> $\tau = \dfrac{\pi\hbar}{E_2-E_1}$ :: first zero.
+> $\sigma_E = \dfrac{E_2-E_1}2$ :: two values with equal probability.
+> $\tau = \dfrac{\pi\hbar}{2\sigma_E}$ :: exactly the limit. Two equal levels are the fastest system there is with a given $\sigma_E$.
+> :: Every logic gate that flips a qubit is subject to this limit. With 1 eV it's 2 femtoseconds.
+~ near(np.pi*hbar/e,2.068e-15,1e-3)

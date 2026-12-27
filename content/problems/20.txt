@@ -55,3 +55,72 @@ Near an energy $E_r$ a phase shift passes through $\pi/2$ as $\tan\delta = \dfra
 > $\Delta t = 2\hbar\dfrac{d\delta}{dE} = \dfrac{4\hbar}\Gamma$ at the centre :: the particle stays for a while.
 > Pole of $e^{2i\delta}$ at $E = E_r-i\Gamma/2$ :: $|e^{-iEt/\hbar}|^2 = e^{-\Gamma t/\hbar}$: a state that decays with the lifetime $\hbar/\Gamma$.
 ~ G=.3; d=lambda E:np.arctan2(G/2,1-E); near(2*(d(1+1e-5)-d(1-1e-5))/2e-5,4/G,1e-5)
+@ Balls and billiards | 1 | griffiths 10, landau 17, bransden 13
+Classically: calculate $d\sigma/d\Omega$ for a hard ball of radius $R$. Compare the total cross-section with the quantum mechanical result for very low energy.
+? $b = R\cos\frac\theta2$ and $\dfrac{d\sigma}{d\Omega} = \dfrac b{\sin\theta}\left|\dfrac{db}{d\theta}\right|$.
+= 4 | ratio quantum/classical at low energy | 0.001
+> $\theta = \pi-2\beta,\ b = R\sin\beta = R\cos\dfrac\theta2$ :: angle of incidence = angle of reflection.
+> $\left|\dfrac{db}{d\theta}\right| = \dfrac R2\sin\dfrac\theta2$ :: derivative.
+> $\dfrac{d\sigma}{d\Omega} = \dfrac{R^2}{4}$ :: the same in all directions, as $\sin\theta = 2\sin\frac\theta2\cos\frac\theta2$.
+> $\sigma = \pi R^2$ :: the area of the shadow, of course.
+> Quantum, $kR\ll1$: $\sigma = 4\pi R^2$ :: also the same in all directions, but four times as large: a long wave feels the whole surface of the ball. At high energy it becomes $2\pi R^2$: half of it is the wave that forms the shadow.
+~ near(quad(lambda t:np.cos(t/2)*np.sin(t/2)/2/np.sin(t)*2*np.pi*np.sin(t),0,np.pi)[0],np.pi)
+@ A plane wave made of spheres | 2 | griffiths 10, landau 5, sakurai 6, merzbacher 13, cohen 8
+Find the coefficients in $e^{ikz} = \sum_lc_l\,j_l(kr)P_l(\cos\theta)$.
+? Multiply by $P_l$, integrate, and compare the lowest power of $kr$: $j_l(x)\approx\dfrac{x^l}{(2l+1)!!}$, $\displaystyle\int_{-1}^1u^lP_l\,du = \dfrac{2\,l!}{(2l+1)!!}$.
+= 7 | |c₃| | 0.001
+> $c_lj_l(x)\dfrac2{2l+1} = \displaystyle\int_{-1}^1e^{ixu}P_l(u)du$ :: orthogonality of the Legendre polynomials, $x = kr$.
+> Right side: $\dfrac{(ix)^l}{l!}\cdot\dfrac{2\,l!}{(2l+1)!!}$ :: all lower powers of $u$ are orthogonal to $P_l$.
+> $c_l\dfrac{x^l}{(2l+1)!!}\cdot\dfrac2{2l+1} = \dfrac{2i^lx^l}{(2l+1)!!}$ :: compare.
+> $c_l = i^l(2l+1)$ :: result (Rayleigh).
+> :: A beam contains all angular momenta. But a target of radius $R$ feels only $l\lesssim kR$, since $j_l$ is tiny for $kr<l$. So at low energy the $s$ wave alone is enough.
+~ x,u=2.3,.4; near(sum(1j**l*(2*l+1)*special.spherical_jn(l,x)*special.eval_legendre(l,u) for l in range(30)),np.exp(1j*x*u))
+@ A thin shell | 2 | griffiths 10, landau 17, sakurai 6, zettili 11
+$V = \alpha\,\delta(r-a)$. Calculate the $s$-wave scattering length and $\sigma$ at $k\to0$. When does the shell become a hard ball?
+? At zero energy $u$ is a straight line inside and outside.
+= 0.6944 | σ/4πa² for β = 2mαa/ħ² = 5 | 0.002
+> Inside: $u = r$; outside: $u = C(r-a_s)$ :: $u'' = 0$, and $u(0) = 0$.
+> $a = C(a-a_s),\quad C-1 = \dfrac{2m\alpha}{\hbar^2}a = \beta$ :: continuity, and the jump of the slope with $u(a) = a$.
+> $a_s = a\left(1-\dfrac1{1+\beta}\right) = \dfrac{\beta a}{1+\beta}$ :: solve.
+> $\sigma = 4\pi a_s^2 = 4\pi a^2\left(\dfrac\beta{1+\beta}\right)^2$ :: at $k\to0$.
+> $\beta\to\infty$: hard ball; $\ \beta\to-1$: $a_s\to\infty$ :: an attractive shell with exactly this strength just binds a particle, and the cross-section becomes gigantic. Born's approximation ($a_s = \beta a$) knows nothing of it.
+~ near((5/6)**2,.6944,1e-4)
+@ Electrons on hydrogen | 3 | sakurai 6, landau 18, gottfried 8, merzbacher 13, bransden 13
+Fast electrons scatter elastically from a hydrogen atom in the ground state. Calculate Born's amplitude and the total elastic cross-section (atomic units).
+? Charge density: $\delta^3(\mathbf r)-\dfrac{e^{-2r}}\pi$, with the Fourier transform $1-\dfrac{16}{(4+q^2)^2}$.
+= 7.330 | k²σ in atomic units | 0.002
+> $f = \dfrac2{q^2}\left[1-\dfrac{16}{(4+q^2)^2}\right] = \dfrac{2(q^2+8)}{(q^2+4)^2}$ :: Rutherford's amplitude times what the nucleus and the cloud contribute.
+> $f(0) = 1$ :: finite! The neutral atom has no Coulomb tail. Large $q$: $f\to2/q^2$: close to the nucleus the cloud doesn't help.
+> $\sigma = \dfrac{2\pi}{k^2}\displaystyle\int_0^{2k}f^2q\,dq$ :: with $q = 2k\sin\frac\theta2$, $d\Omega = \frac{2\pi}{k^2}q\,dq$.
+> $k\gg1$: $\displaystyle\int_0^\infty\frac{4(q^2+8)^2}{(q^2+4)^4}q\,dq = 2\int_4^\infty\frac{(v+4)^2}{v^4}dv = 2\left(\frac14+\frac14+\frac1{12}\right) = \frac76$ :: $v = q^2+4$.
+> $\sigma = \dfrac{7\pi}{3k^2}$ :: the faster, the more transparent. From measured $f(q)$ one obtains charge densities: of atoms, nuclei, and (Hofstadter) of the proton.
+~ near(2*np.pi*quad(lambda q:4*(q*q+8)**2/(q*q+4)**4*q,0,np.inf)[0],7*np.pi/3); q=1.7; near(quad(lambda r:4*r*np.exp(-2*r)*np.sin(q*r)/q,0,40)[0],16/(4+q*q)**2)
+@ Scattering by a molecule | 2 | sakurai 6, landau 18, griffiths 10, ashcroft 6
+Two equal atoms with the amplitude $f_0(q)$ sit at the distance $d$. Calculate the cross-section for a fixed axis, and averaged over all directions of the axis (a gas). How does one measure $d$?
+? The second atom adds the phase $e^{i\mathbf q\cdot\mathbf d}$.
+= 7.725 | qd at the first maximum after 0 | 0.002
+> $f = f_0\left(1+e^{i\mathbf q\cdot\mathbf d}\right)$ :: weak scattering: the amplitudes add up.
+> $|f|^2 = 2|f_0|^2(1+\cos\mathbf q\cdot\mathbf d)$ :: Young's double slit.
+> $\overline{\cos\mathbf q\cdot\mathbf d} = \dfrac12\displaystyle\int_{-1}^1\cos(qdu)du = \dfrac{\sin qd}{qd}$ :: mean over all directions.
+> $\overline{\dfrac{d\sigma}{d\Omega}} = 2|f_0|^2\left(1+\dfrac{\sin qd}{qd}\right)$ :: waves remain visible, although the molecules lie in all directions.
+> $\tan x = x:\ x = 4.493$ (minimum), $7.725$ (maximum) :: from the angle of the rings follows $d$. Many bond lengths have been measured in this way. For a crystal, the waves become sharp points.
+~ near(brentq(lambda x:np.sin(x)-x*np.cos(x),7,8),7.725,1e-4)
+@ Which one was it? | 2 | sakurai 7, landau 17, griffiths 10, feynman 4, bransden 13
+Two equal particles collide. Compare the number of particles counted at 90° (centre of mass) for (a) distinguishable particles with the same forces, (b) spin-0 bosons, (c) unpolarised spin-½ fermions.
+? At 90° $f(\theta) = f(\pi-\theta)$. Spin ½: one quarter singlet, three quarters triplet.
+> (a) $|f(\theta)|^2+|f(\pi-\theta)|^2 = 2|f|^2$ :: a detector counts either of the two; probabilities add.
+> (b) $|f(\theta)+f(\pi-\theta)|^2 = 4|f|^2$ :: amplitudes add: twice as many.
+> (c) singlet: $4|f|^2$, triplet: $|f-f|^2 = 0$ :: the spatial part is symmetric or antisymmetric.
+> $\frac14\cdot4+\frac34\cdot0 = 1\ \Rightarrow\ |f|^2$ :: half as many as in (a).
+> :: Ratios $1:2:\frac12$. Seen with ¹²C on ¹²C and with ¹³C on ¹³C: the same charge, the same forces, but one neutron more in each nucleus, and the pattern turns upside down.
+~ near(.25*4+0,1)
+@ Coulomb's gate | 2 | landau 17, merzbacher 13, messiah 11, bransden 13
+For two charges the exact solution gives $|\psi(0)|^2 = \dfrac{2\pi\eta}{e^{2\pi\eta}-1}$ with $\eta = \dfrac{Z_1Z_2e^2}{4\pi\epsilon_0\hbar v}$. Discuss attraction and repulsion at low speed. Evaluate it for two protons at 1 keV (centre of mass).
+? Reduced mass $m_p/2$.
+= 5.0e-9 | |ψ(0)|² for protons at 1 keV | 0.1
+> $\eta = Z_1Z_2\alpha\dfrac cv$ :: Coulomb energy compared with the speed.
+> Repulsion, $\eta\gg1$: $\ 2\pi\eta\,e^{-2\pi\eta}$ :: Gamow's factor: tunnelling to the point of contact.
+> Attraction, $\eta<0$: $\ 2\pi|\eta|\propto\dfrac1v$ :: slow particles are drawn together: cross-sections with $\frac1v$ become $\frac1{v^2}$.
+> $\dfrac vc = \sqrt{\dfrac{2E}{\mu c^2}} = \sqrt{\dfrac{2}{469\,136}} = 2.06\times10^{-3},\ 2\pi\eta = 22.2$ :: numbers for 1 keV.
+> $22.2\,e^{-22.2} = 5\times10^{-9}$ :: this is the typical temperature in the Sun. Hence it burns for billions of years instead of exploding.
+~ v=(2*1e3/(mp*c**2/2/e))**.5; x=2*np.pi*alpha/v; near(x,22.2,3e-3); near(x/(np.exp(x)-1),5.0e-9,5e-2)

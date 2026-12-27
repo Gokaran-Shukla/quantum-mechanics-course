@@ -41,3 +41,43 @@ Show that a magnetic charge $g$ with $\vec B = \dfrac{\mu_0g}{4\pi r^2}\hat r$ i
 > $\psi^N = e^{iq\chi/\hbar}\psi^S$ :: both must be single-valued.
 > $\dfrac{q\mu_0g}{2\pi\hbar}\cdot2\pi = 2\pi n\Rightarrow\mu_0qg = nh$ :: Dirac, 1931.
 > :: A single monopole anywhere in the universe would explain why all electric charges are multiples of $e$. Nobody has found one.
+@ Crossed fields | 2 | landau 15, sakurai 2, griffiths 4, ballentine 11
+An electron moves in the $xy$ plane with $B\parallel z$ and an electric field $F\parallel x$, so that $V = eFx$. Find energies and drift velocity in the gauge $\mathbf A = (0,Bx,0)$.
+? Try $e^{iky}\varphi(x)$ and complete the square.
+= 1e5 | drift velocity for F = 10⁶ V/m, B = 10 T in m/s | 0.001
+> $H = \dfrac{p_x^2}{2m}+\frac12m\omega_c^2(x+k\ell^2)^2+eFx$ :: $\omega_c = \frac{eB}m$, $\ell^2 = \frac\hbar{eB}$; the electron has the charge $-e$.
+> $x_0 = -k\ell^2-\dfrac{eF}{m\omega_c^2}$ :: the centre of the oscillator is shifted.
+> $E = \left(n+\tfrac12\right)\hbar\omega_c-eFk\ell^2-\dfrac{m}2\left(\dfrac FB\right)^2$ :: remainder after completing the square.
+> $v_y = \dfrac1\hbar\dfrac{\partial E}{\partial k} = -\dfrac{eF\ell^2}\hbar = -\dfrac FB$ :: across *both* fields, the same for all $n$ and $k$.
+> Current with $\nu$ full levels: $\sigma_{xy} = \dfrac{ne}B = \nu\dfrac{e^2}h$ :: with $n = \nu\frac{eB}h$: the quantum Hall effect.
+~ n=1500; x=np.linspace(-9,9,n); d=x[1]-x[0]; E=lambda k:eigh_tridiagonal(1/d**2+.5*(x+k)**2+.3*x,-.5/d**2*np.ones(n-1),select='i',select_range=(0,0))[0][0]; near(E(.5),.5-.15-.045,1e-4)
+@ An artificial atom | 2 | landau 15, sakurai 2, ballentine 11, merzbacher 15
+A quantum dot: $V = \frac12m\omega_0^2(x^2+y^2)$ in a field $B\parallel z$. Find all energies (without spin). What do they become without field, and for a very strong field?
+? In the symmetric gauge $H = \dfrac{p^2}{2m}+\frac12m\Omega^2r^2+\frac12\omega_cL_z$.
+= 2.236 | ground state energy in ħω₀ for ω_c = 4ω₀ | 0.001
+> $\dfrac1{2m}\left(\mathbf p+\dfrac e2\mathbf B\times\mathbf r\right)^2 = \dfrac{p^2}{2m}+\dfrac{eB}{2m}L_z+\dfrac{e^2B^2}{8m}r^2$ :: expand.
+> $\Omega^2 = \omega_0^2+\dfrac{\omega_c^2}4$ :: a round oscillator with a stronger spring,
+> $E = \hbar\Omega(2n_r+|m|+1)+\frac12\hbar\omega_cm$ :: because $L_z$ commutes with it (Fock 1928, Darwin 1930).
+> $B = 0$: $\hbar\omega_0(N+1)$, degenerate $N+1$ times :: "magic" electron numbers 2, 6, 12.
+> $\omega_c\gg\omega_0$: $\hbar\omega_c\left(n_r+\dfrac{|m|+m}2+\dfrac12\right)$ :: Landau levels: all $m\le0$ have the same energy.
+~ near((1+4)**.5,2.236,1e-3); N=14;a1=np.diag(np.sqrt(np.arange(1,N)),1);I=np.eye(N);O=5**.5; X=np.kron((a1+a1.T),I)/(2*O)**.5;Y=np.kron(I,a1+a1.T)/(2*O)**.5;P=np.kron(a1-a1.T,I)*(O/2)**.5/1j;Q=np.kron(I,a1-a1.T)*(O/2)**.5/1j; T=np.kron(np.diag(np.arange(N)+.5),I)+np.kron(I,np.diag(np.arange(N)+.5)); near(np.linalg.eigvalsh(O*T+2*(X@Q-Y@P))[:3],[O,2*O-2,3*O-4],1e-6)
+@ Turned once, and yet different | 2 | sakurai 3, feynman 6, ballentine 7, weinberg 4
+A neutron beam ($\lambda = 1.82$ Å) is split. One part passes 2.5 cm of a magnetic field; then both are united. By how much must $B$ be changed to get from one maximum to the next? ($\mu_n = 1.913\,\mu_N$)
+? A spinor needs a rotation by $4\pi$ to come back to itself.
+= 5.96e-3 | ΔB in tesla | 0.02
+> $U = e^{-i\omega T\sigma_z/2},\quad\omega = \dfrac{2\mu_nB}\hbar$ :: the spin rotates by the angle $\omega T$.
+> $\frac12|1+U|^2$ averaged over spins: $\ 1+\cos\dfrac{\omega T}2$ :: *half* the angle of rotation.
+> Period: $\omega T = 4\pi$ :: after a rotation by $2\pi$ the interference is just at its minimum: $\ket\psi\to-\ket\psi$ is visible.
+> $T = \dfrac Lv,\ v = \dfrac h{m_n\lambda} = 2174$ m/s, $\ T = 11.5$ µs :: time in the field.
+> $\Delta B = \dfrac{2\pi\hbar}{\mu_nT} = 5.96$ mT :: measured in 1975: $6.2\pm0.2$ mT. A rotation by 360° isn't "nothing" for matter.
+~ mn=1.674927e-27;T=.025/(h/mn/1.82e-10); near(4*np.pi/T*hbar/(2*1.913*5.0507837e-27),5.96e-3,3e-3)
+@ A muon looks back | 2 | landau 15, sakurai 8, weinberg 10, gottfried 13
+In a magnetic field the momentum of a slow particle turns with $\omega_c = \dfrac{eB}m$, its spin with $\omega_s = g\dfrac{eB}{2m}$. What follows for $g = 2$? The muon has $\dfrac{g-2}2 = 0.0011659$. How often per second does its spin overtake the momentum in 1.45 T? (This result is also valid for fast muons.)
+? Subtract the frequencies. $m_\mu = 206.77\,m_e$.
+= 2.29e5 | frequency in Hz | 0.01
+> $g = 2$: $\omega_s = \omega_c$ :: the spin keeps its angle to the direction of flight for ever. Dirac's theory predicts just this.
+> $\omega_a = \omega_s-\omega_c = \dfrac{g-2}2\cdot\dfrac{eB}m$ :: directly proportional to the deviation.
+> $\dfrac{eB}{2\pi m_\mu} = 1.963\times10^8$ Hz :: one circle in 5 ns.
+> $\nu_a = 0.0011659\cdot1.963\times10^8 = 229$ kHz :: every 4.4 µs the spin has gained one turn; the decay electrons show it.
+> :: Measuring the *difference* instead of $g$ gains a factor of 1000 in precision. That's how the best test of quantum field theory works.
+~ near(.0011659*e*1.45/2/np.pi/206.768/me,2.29e5,3e-3)

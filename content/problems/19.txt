@@ -54,3 +54,43 @@ A spin ½ follows a field whose direction moves slowly round a cone with the ang
 > $= -\frac12\Omega$, $\ \Omega = 2\pi(1-\cos\theta)$ :: half the solid angle of the cone. Neither speed nor strength of the field matters.
 > $\theta = 90°$: $\gamma = -\pi$ :: a sign change, as for a rotation by 360°. Electrons in graphene have this phase.
 ~ t=.9; n=4000; p=np.linspace(0,2*np.pi,n+1); v=np.array([np.full(n+1,np.cos(t/2))+0j,np.exp(1j*p)*np.sin(t/2)]); near(-np.angle(np.prod((v[:,:-1].conj()*v[:,1:]).sum(0)))%(2*np.pi),(-np.pi*(1-np.cos(t)))%(2*np.pi),1e-4)
+@ Neither slow nor sudden | 2 | landau 6, sakurai 5, griffiths 11, messiah 17
+A weak constant disturbance is switched on smoothly: $V(t) = \dfrac V{1+e^{-t/\tau}}$. Calculate the probability for the transition to a level at the distance $\hbar\omega$, and discuss $\tau\to0$ and $\tau\to\infty$.
+? Integrate by parts; $\displaystyle\int_{-\infty}^\infty\frac{e^{i\omega t}}{4\tau\cosh^2(t/2\tau)}dt = \frac{\pi\omega\tau}{\sinh\pi\omega\tau}$.
+= 0.0740 | suppression factor for ωτ = 1 | 0.01
+> $c = -\dfrac i\hbar\displaystyle\int V(t)e^{i\omega t}dt\ \to\ \dfrac1{\hbar\omega}\int\dot V\,e^{i\omega t}dt$ :: by parts. The other term is only the changed (mixed) stationary state, not a real transition.
+> $\dot V = \dfrac V{4\tau\cosh^2(t/2\tau)}$ :: a bell curve of the width $\tau$.
+> $P = \left(\dfrac V{\hbar\omega}\right)^2\left(\dfrac{\pi\omega\tau}{\sinh\pi\omega\tau}\right)^2$ :: Fourier transform of the bell.
+> $\tau\to0:\ P = \left(\dfrac V{\hbar\omega}\right)^2$ :: sudden switching.
+> $\tau\to\infty:\ P\sim e^{-2\pi\omega\tau}$ :: adiabatic: exponentially small. "Slow" means slow compared with $1/\omega$, and at $\omega\tau = 1$ only 7 % of the sudden value is left.
+~ g=lambda w:quad(lambda t:np.cos(w*t)/4/np.cosh(t/2)**2,-60,60,limit=300)[0]; near(g(1.),np.pi/np.sinh(np.pi)); near(g(1.)**2,.0740,3e-3)
+@ Hydrogen in a fading field | 2 | sakurai 5, griffiths 11, zettili 10, bransden 9
+Between two plates the field is $F(t) = F_0e^{-t/\tau}$ for $t>0$. A hydrogen atom starts in the ground state. Calculate the probability to find it in 2p after a long time. Why not in 2s?
+? $\bra{210}z\ket{100} = \dfrac{128\sqrt2}{243}a = 0.745\,a$.
+= 1.49e-7 | P for F₀ = 10⁸ V/m and ωτ ≫ 1 | 0.03
+> $c = -\dfrac i\hbar eF_0\bra{210}z\ket{100}\displaystyle\int_0^\infty e^{(i\omega-1/\tau)t}dt$ :: first order.
+> $|c|^2 = \dfrac{(0.745\,eF_0a)^2}{\hbar^2}\cdot\dfrac1{\omega^2+1/\tau^2}$ :: absolute square of $1/(1/\tau-i\omega)$.
+> $\hbar\omega = 10.2$ eV :: distance of the levels.
+> 2s: $\bra{200}z\ket{100} = 0$ :: the same parity; also $2p$ with $m = \pm1$ isn't reached, since $z$ conserves $m$.
+> $F_0 = 10^8$ V/m, $\omega\tau\gg1$: $\ P = \left(\dfrac{0.745\cdot5.29\times10^{-3}\text{ eV}}{10.2\text{ eV}}\right)^2 = 1.5\times10^{-7}$ :: even an enormous field hardly excites the atom: only frequencies near $\omega$ could do that, and an exponential switch-on contains few of them.
+~ near((128*2**.5/243*1e8*a0/10.2043)**2,1.49e-7,1e-2)
+@ Knocking an electron out with light | 3 | sakurai 5, landau 18, gottfried 10, merzbacher 19, bransden 9
+Calculate the photoelectric cross-section of hydrogen for $\hbar\omega\gg13.6$ eV with a plane wave as the final state.
+? $\sigma = \dfrac{4\pi^2\alpha\hbar}{m^2\omega}\sum_f|\bra f\boldsymbol\epsilon\cdot\mathbf p\ket i|^2\delta(E_f-E_i-\hbar\omega)$; for a plane wave $\boldsymbol\epsilon\cdot\mathbf p\to\hbar\boldsymbol\epsilon\cdot\mathbf k$.
+= 5.48e-28 | σ in m² at ħω = 100 Ry (1.36 keV) | 0.03
+> $\bra f\psi_i\rangle = \dfrac1{L^{3/2}}\cdot\dfrac{8\sqrt{\pi a^3}}{(1+k^2a^2)^2}\approx\dfrac{8\sqrt\pi}{L^{3/2}a^{5/2}k^4}$ :: Fourier transform of the ground state for $ka\gg1$; the wavelength of light is much longer than the atom.
+> $\sum_f\to\dfrac{L^3}{8\pi^3}\cdot\dfrac{mk}{\hbar^2}d\Omega$ :: density of the final states.
+> $\dfrac{d\sigma}{d\Omega} = 32\,\alpha\hbar\dfrac{(\boldsymbol\epsilon\cdot\mathbf k)^2}{m\omega\,a^5k^7}$ :: collect the factors. The electrons fly mainly along the *electric field*, not along the light.
+> $\displaystyle\int(\boldsymbol\epsilon\cdot\hat{\mathbf k})^2d\Omega = \frac{4\pi}3,\quad\hbar\omega\approx\frac{\hbar^2k^2}{2m} = k^2a^2\,\text{Ry}$ :: integrate and eliminate $k$.
+> $\sigma = \dfrac{256\pi}3\alpha a^2\left(\dfrac{\text{Ry}}{\hbar\omega}\right)^{7/2}$ :: falls steeply with energy; for heavier atoms $\propto Z^5$. That's why bones absorb X-rays and lead protects.
+~ x=100.; ka=x**.5; s=32*alpha*(4*np.pi/3)*2/(x*ka**5); near(s*a0**2,256*np.pi/3*alpha*a0**2*x**-3.5,1e-6); near(s*a0**2,5.48e-28,2e-3)
+@ A charged oscillator loses its energy | 2 | griffiths 11, sakurai 5, landau 6, cohen 20
+An electron oscillates harmonically with $\omega$. Calculate the rate of spontaneous emission from the level $n$, the lifetime of $n=1$ at $\nu = 500$ THz, and compare the radiated power with the classical formula $P = \dfrac{e^2\langle\ddot x^2\rangle}{6\pi\epsilon_0c^3}$.
+? $A = \dfrac{\omega^3e^2|\bra fx\ket i|^2}{3\pi\epsilon_0\hbar c^3}$.
+= 1.62e-8 | lifetime in seconds | 0.02
+> $|\bra{n-1}x\ket n|^2 = \dfrac{n\hbar}{2m\omega}$ :: light can only be emitted one step at a time.
+> $A_n = \dfrac{ne^2\omega^2}{6\pi\epsilon_0mc^3}$ :: proportional to $n$.
+> $\tau_1 = \dfrac{6\pi\epsilon_0mc^3}{e^2\omega^2} = 16$ ns :: the typical lifetime of excited atoms with visible light.
+> $P = \hbar\omega A_n = \dfrac{e^2\omega^2}{6\pi\epsilon_0mc^3}\,n\hbar\omega$ :: quantum mechanical power.
+> Classical: $\langle\ddot x^2\rangle = \omega^4\langle x^2\rangle = \dfrac{\omega^2E}m\ \Rightarrow\ P = \dfrac{e^2\omega^2}{6\pi\epsilon_0mc^3}E$ :: the same with $E = n\hbar\omega$. The zero-point energy $\frac12\hbar\omega$ isn't radiated: there's no lower level.
+~ w=2*np.pi*5e14; near(6*np.pi*eps0*me*c**3/e**2/w**2,1.62e-8,5e-3)

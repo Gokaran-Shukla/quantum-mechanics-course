@@ -43,3 +43,42 @@ A massless Dirac particle in one dimension, $H = c\sigma_xp+V(x)$, meets a step 
 > Eigenstate $\sigma_x = +1$: $E-V = cp$ :: it always moves to the right with the speed c.
 > Reflection would need $\sigma_x = -1$ :: impossible: $R = 0$, $T = 1$ for every V.
 > :: Schrödinger's particle would be reflected almost completely by a high step. In graphene this has been seen: electric barriers can't stop electrons that arrive perpendicularly. Behind a high step the particle runs as a hole.
+@ A pion instead of an electron | 2 | sakurai 8, landau 5, weinberg 4, merzbacher 24
+A pion has no spin and obeys the Klein–Gordon equation $(E-V)^2\psi = (\hbar^2c^2(-\nabla^2)+m^2c^4)\psi$. Find its exact levels in the Coulomb field by comparing with the Schrödinger equation of hydrogen. Up to which $Z$ does the ground state exist?
+? The equation differs only by replacements: $l(l+1)\to l(l+1)-Z^2\alpha^2$, etc.
+= 68.5 | largest Z | 0.005
+> $-\hbar^2c^2\nabla^2\psi-\dfrac{2EZ\alpha\hbar c}r\psi-\dfrac{Z^2\alpha^2\hbar^2c^2}{r^2}\psi = (E^2-m^2c^4)\psi$ :: expand the square with $V = -Z\alpha\hbar c/r$.
+> $l'(l'+1) = l(l+1)-Z^2\alpha^2\ \Rightarrow\ l' = -\frac12+\sqrt{(l+\frac12)^2-Z^2\alpha^2}$ :: the $1/r^2$ term changes the centrifugal barrier.
+> $E^2-m^2c^4 = -\dfrac{E^2Z^2\alpha^2}{(n_r+l'+1)^2}$ :: Bohr's formula with the replaced quantities.
+> $E = \dfrac{mc^2}{\sqrt{1+\left(\dfrac{Z\alpha}{n-l-\frac12+\sqrt{(l+\frac12)^2-Z^2\alpha^2}}\right)^2}}$ :: solve for $E$.
+> $Z\alpha<\frac12$: $\ Z\le68$ :: beyond that the root becomes imaginary: falling into the centre. With spin ½ (Dirac) the limit is 137. The formula gave the wrong fine structure for hydrogen; so Schrödinger put it aside in 1925. For pions it's right.
+~ near(1/2/alpha,68.5,1e-3); x=(alpha/(.5+(.25-alpha**2)**.5))**2; near((1/(1+x)**.5-1)*2/alpha**2,-1,2e-4)
+@ The trembling electron | 2 | sakurai 8, dirac 11, merzbacher 24, messiah 20
+$H = c\boldsymbol\alpha\cdot\mathbf p+\beta mc^2$. Calculate the velocity $\dot{\mathbf x}$ in the Heisenberg picture. Its eigenvalues are $\pm c$, though electrons are slower. Explain this.
+? $\dot x = \frac i\hbar[H,x]$; then solve the equation for $\alpha_x(t)$.
+= 1.55e21 | frequency 2mc²/ħ in rad/s | 0.005
+> $\dot x = c\alpha_x$ :: since $[p_x,x] = -i\hbar$; $\alpha_x^2 = 1$, so the eigenvalues are $\pm c$.
+> $i\hbar\dot\alpha_x = [\alpha_x,H] = 2(\alpha_xH-cp_x)$ :: with $\{\alpha_x,H\} = 2cp_x$.
+> $\alpha_x(t) = \dfrac{cp_x}H+\left(\alpha_x(0)-\dfrac{cp_x}H\right)e^{-2iHt/\hbar}$ :: solution, as $H$ and $p$ are constant.
+> $\overline{\dot x} = \dfrac{c^2p_x}H$ :: the mean is the usual relativistic velocity.
+> Trembling with $\omega\ge\dfrac{2mc^2}\hbar = 1.55\times10^{21}$/s and amplitude $\sim\dfrac\hbar{2mc} = 0.2$ pm :: it's an interference between positive and negative energies, and vanishes for a state with positive energy alone. A single position measurement sharper than 0.4 pm would create electron–positron pairs.
+~ near(2*me*c*c/hbar,1.55e21,3e-3); sx=np.array([[0,1],[1,0]]);sz=np.diag([1,-1]);Z=np.zeros((2,2));A=np.block([[Z,sx],[sx,Z]]);B=np.diag([1,1,-1,-1]);H=.6*A+.8*B; U=expm(-1j*H*.9);Hi=np.linalg.inv(H); near(U.conj().T@A@U,.6*Hi+(A-.6*Hi)@expm(-1.8j*H))
+@ What a free Dirac electron conserves | 2 | sakurai 8, landau 17, dirac 11, merzbacher 24, messiah 20
+Show that for $H = c\boldsymbol\alpha\cdot\mathbf p+\beta mc^2$ neither $\mathbf L$ nor $\mathbf S = \frac\hbar2\boldsymbol\Sigma$ is conserved, but $\mathbf J = \mathbf L+\mathbf S$ is, and also the helicity $\boldsymbol\Sigma\cdot\hat{\mathbf p}$.
+? $[\Sigma_z,\alpha_x] = 2i\alpha_y$, $[\Sigma_z,\alpha_y] = -2i\alpha_x$.
+> $[H,L_z] = c\alpha_x[p_x,L_z]+c\alpha_y[p_y,L_z] = -i\hbar c(\alpha_xp_y-\alpha_yp_x)$ :: $[p_x,L_z] = -i\hbar p_y$, $[p_y,L_z] = i\hbar p_x$.
+> $[H,S_z] = \dfrac{\hbar c}2\left(-2i\alpha_yp_x+2i\alpha_xp_y\right) = +i\hbar c(\alpha_xp_y-\alpha_yp_x)$ :: from the hint.
+> $[H,J_z] = 0$ :: the sum vanishes. Spin wasn't put into Dirac's equation; it's *demanded* by the conservation of angular momentum.
+> $[H,\boldsymbol\Sigma\cdot\mathbf p] = 0$ :: $\boldsymbol\alpha = \gamma_5\boldsymbol\Sigma$, and $\gamma_5$ and $\beta$ commute with $\boldsymbol\Sigma$.
+> :: So a fast electron keeps its screw sense. For a particle with mass it depends on the observer (one can overtake it); without mass it's a fixed property.
+~ s=[np.array([[0,1],[1,0]]),np.array([[0,-1j],[1j,0]]),np.diag([1,-1])];Z=np.zeros((2,2));al=[np.block([[Z,q],[q,Z]]) for q in s];Sg=[np.block([[q,Z],[Z,q]]) for q in s];p=[.3,-.7,.4];H=sum(a*b for a,b in zip(al,p))+np.diag([1,1,-1,-1]);C=lambda a,b:a@b-b@a; near(C(H,Sg[2])/2,1j*(al[0]*p[1]-al[1]*p[0])); near(C(H,sum(a*b for a,b in zip(Sg,p)))+np.eye(4),np.eye(4))
+@ Relativistic Landau levels | 3 | sakurai 8, landau 15, gottfried 13, ashcroft 14
+Solve Dirac's equation in a magnetic field $B$ for motion in the plane. Apply the result to graphene, where $m = 0$ and $c$ is replaced by $v = 10^6$ m/s.
+? Square the equation: $E^2 = m^2c^4+c^2(\boldsymbol\sigma\cdot\boldsymbol\pi)^2$.
+= 114.7 | first level of graphene at 10 T in meV | 0.005
+> $(\boldsymbol\sigma\cdot\boldsymbol\pi)^2 = \pi^2+e\hbar B\sigma_z$ :: from $\sigma_i\sigma_j = \delta_{ij}+i\epsilon_{ijk}\sigma_k$ and $[\pi_x,\pi_y] = -ie\hbar B$.
+> $\pi^2 = 2e\hbar B\left(n'+\frac12\right)$ :: an oscillator, as in Landau's problem.
+> $E^2 = m^2c^4+2e\hbar c^2B\,n,\ \ n = n'+\frac12\pm\frac12 = 0,1,2\dots$ :: orbit and spin add up to whole numbers.
+> Graphene: $E_n = \pm v\sqrt{2e\hbar Bn}$ :: $\propto\sqrt{Bn}$ instead of $B\left(n+\frac12\right)$, and there's a level at exactly zero.
+> $B = 10$ T: $E_1 = 115$ meV :: ordinary electrons would have 1.2 meV. That's why the quantum Hall effect in graphene is visible even at room temperature.
+~ near(1e6*(2*e*hbar*10)**.5/e*1e3,114.7,1e-3); N=30;a=np.diag(np.sqrt(np.arange(1,N)),1);Z=np.zeros((N,N));w=np.linalg.eigvalsh(np.block([[Z,a.T],[a,Z]])); near(sorted(w[w>1e-6])[:3],[1,2**.5,3**.5])

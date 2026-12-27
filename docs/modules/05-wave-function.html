@@ -7,9 +7,9 @@
 <meta name="description" content="Learn quantum mechanics from the first experiment to atoms, solids, light and quantum information, with sixteen standard books merged into one path and every idea computed in running code">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f5fa8'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>ψ</text></svg>">
 <script>try{var t=localStorage.getItem('qmech-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
-<link rel="stylesheet" href="../assets/katex/katex.min.css?v=500dc3af3a">
-<link rel="stylesheet" href="../assets/style.css?v=500dc3af3a">
-<link rel="stylesheet" href="../assets/pygments.css?v=500dc3af3a">
+<link rel="stylesheet" href="../assets/katex/katex.min.css?v=004bfbef50">
+<link rel="stylesheet" href="../assets/style.css?v=004bfbef50">
+<link rel="stylesheet" href="../assets/pygments.css?v=004bfbef50">
 
 </head>
 <body data-page="module" data-root="../">
@@ -41,7 +41,7 @@
     <h1>The Wave Function and Schrödinger&#x27;s Equation</h1>
     <p class="lede">A complex function that spreads like a wave, and whose square tells where the particle may be found.</p><details class="covers"><summary>Everything this module covers</summary><p>Quantum mechanics of a moving particle. The wave function and its normalisation; Schrödinger&#x27;s equation and why it has this form; conservation of probability and the current; free particles, wave packets, phase and group velocity, spreading; momentum space; Ehrenfest&#x27;s theorem; and separation into stationary states. Project - send wave packets at anything with your own time-evolution code.</p></details>
     <div class="mod-score" data-mod="05-wave-function"></div>
-    <nav class="lesson-tabs" aria-label="Lesson or problems"><span aria-current="page">Lesson</span><a href="../problems/05-wave-function.html">Problems (6)</a></nav>
+    <nav class="lesson-tabs" aria-label="Lesson or problems"><span aria-current="page">Lesson</span><a href="../problems/05-wave-function.html">Problems (10)</a></nav>
   </div>
   <details class="toc"><summary>In this module: 10 sections</summary><div class="pathbar" role="group" aria-label="How much to show"><button type="button" data-path="all">Everything</button><button type="button" data-path="first">First reading only</button></div><p class="small muted">New to quantum mechanics? Choose <b>First reading only</b>: the more advanced sections fold away until you want them.</p><ul class="toclist"><li class=""><a href="#5-1-the-equation">5.1 The equation</a> <span class="muted small">2 min</span></li><li class=""><a href="#5-2-probability-flows">5.2 Probability flows</a> <span class="muted small">15 min</span></li><li class=""><a href="#5-3-wave-packets">5.3 Wave packets</a> <span class="muted small">1 min</span></li><li class="t2"><a href="#5-4-momentum-space">5.4 Momentum space</a> <span class="muted small">1 min</span></li><li class=""><a href="#5-5-averages-and-stationary-states">5.5 Averages and stationary states</a> <span class="muted small">18 min</span></li><li class=""><a href="#this-module-on-one-page">This module on one page</a> <span class="muted small">1 min</span></li><li class=""><a href="#challenge-questions">Challenge questions</a> <span class="muted small">1 min</span></li><li class=""><a href="#plan-your-project-a-wave-packet-simulator">Plan your project: a wave-packet simulator</a> <span class="muted small">7 min</span></li><li class=""><a href="#the-research-frontier">The research frontier</a> <span class="muted small">1 min</span></li><li class=""><a href="#sixteen-books-one-chapter">Sixteen books, one chapter</a> <span class="muted small">1 min</span></li></ul></details>
   <p>Take the position basis of module 2 and let the state be a function <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">⟨</mo><mi>x</mi><mo fence="true" lspace="0.05em" rspace="0.05em">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo fence="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\psi(x,t)=\braket x{\psi(t)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">⟨</span><span class="mord mathnormal">x</span><span class="delimcenter" style="top:0em;">∣</span><span class="mord mathnormal" style="margin-right:0.0359em;">ψ</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">⟩</span></span></span></span></span>. The rules of module 3 then become a wave equation, found by Schrödinger during the Christmas holidays of 1925.</p>
@@ -341,10 +341,10 @@ for name, V0, a in ((&quot;barrier 1.5 E&quot;, 0.75, 1.6), (&quot;barrier 0.8 E
 </div>
 <div id="toast" class="toast" hidden></div>
 <div id="glpop" class="glpop" role="tooltip" hidden></div>
-<script src="../assets/glossary.js?v=500dc3af3a" defer></script>
-<script src="../assets/search-index.js?v=500dc3af3a" defer></script>
-<script src="../assets/widgets.js?v=500dc3af3a" defer></script>
-<script src="../assets/app.js?v=500dc3af3a" defer></script>
-<script src="../assets/problems.js?v=500dc3af3a" defer></script>
+<script src="../assets/glossary.js?v=004bfbef50" defer></script>
+<script src="../assets/search-index.js?v=004bfbef50" defer></script>
+<script src="../assets/widgets.js?v=004bfbef50" defer></script>
+<script src="../assets/app.js?v=004bfbef50" defer></script>
+<script src="../assets/problems.js?v=004bfbef50" defer></script>
 </body>
 </html>

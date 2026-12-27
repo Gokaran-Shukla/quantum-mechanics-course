@@ -55,3 +55,73 @@ How does a wave function with angular momentum $l$ behave for $r\to0$? Compare t
 > $1s$: $P = \dfrac43\left(\dfrac{r_p}a\right)^3 = 5.3\times10^{-15}$ :: $|\psi|^2 = 1/\pi a^3$ times the volume $\frac43\pi r_p^3$.
 > $2p$: $R_{21} = \dfrac{r}{\sqrt{24}a^{5/2}}$, $P = \dfrac{1}{120}\left(\dfrac{r_p}a\right)^5\approx8\times10^{-27}$ :: smaller by a factor of $10^{12}$. Only $s$ electrons know the nucleus.
 ~ x=.84e-15/a0; near(4/3*x**3,5.33e-15,.01); near(x**5/120,8.4e-27,.05)
+@ An oscillator in three dimensions | 2 | griffiths 4, landau 5, sakurai 3, zettili 6, cohen 7
+$V = \frac12m\omega^2r^2$. Find energies and degeneracies in Cartesian coordinates. Which $l$ belong to the level $N$?
+? Count the ways of writing $N = n_x+n_y+n_z$; parity is $(-1)^N$.
+= 15 | degeneracy of N = 4 | 0.001
+> $E_N = \left(N+\frac32\right)\hbar\omega$ :: sum of three oscillators.
+> $g_N = \dfrac{(N+1)(N+2)}2$ :: choose $n_x$, then $N-n_x+1$ possibilities for $n_y$: $\sum_{k=1}^{N+1}k$.
+> Radial: $E = \left(2n_r+l+\frac32\right)\hbar\omega$ :: from the equation for $u(r)$.
+> $l = N,N-2,\dots$ down to 1 or 0 :: only one parity in each level.
+> $N = 4:\ l = 4,2,0:\ 9+5+1 = 15$ ✓. :: The same degeneracy counted twice. It's larger than rotation demands: the oscillator has a hidden symmetry, SU(3), as hydrogen has SO(4).
+~ near(sum(1 for i in range(5) for j in range(5) for k in range(5) if i+j+k==4),15)
+@ Circular orbits | 2 | griffiths 4, landau 5, zettili 6, bransden 7
+For $l = n-1$ the radial function is $R\propto r^{n-1}e^{-r/na}$. Find the most likely distance, $\langle r\rangle$ and $\sigma_r/\langle r\rangle$. What happens for large $n$?
+? $\int_0^\infty r^ke^{-br}dr = k!/b^{k+1}$.
+= 0.0705 | σ_r/⟨r⟩ for n = 100 | 0.01
+> $P(r) = r^2R^2\propto r^{2n}e^{-2r/na}$ :: probability per $dr$.
+> $P' = 0:\ \dfrac{2n}r = \dfrac2{na}\ \Rightarrow\ r = n^2a$ :: exactly Bohr's orbit.
+> $\langle r\rangle = \dfrac{(2n+1)!}{(2n)!}\cdot\dfrac{na}2 = n\left(n+\tfrac12\right)a$ :: quotient of two integrals.
+> $\langle r^2\rangle = (2n+2)(2n+1)\dfrac{n^2a^2}4$ :: one power more.
+> $\dfrac{\sigma_r}{\langle r\rangle} = \dfrac1{\sqrt{2n+1}}$ :: becomes small: a thin ring. In atoms with $n = 100$ the electron really runs on something like an orbit.
+~ n=5; f=lambda k:quad(lambda r:r**(2*n+k)*np.exp(-2*r/n),0,400,limit=200)[0]; m=f(1)/f(0); near((f(2)/f(0)-m*m)**.5/m,1/11**.5,1e-5); near(1/201**.5,.0705,1e-3)
+@ A swinging atom | 2 | griffiths 4, zettili 6, cohen 7, bransden 9
+A hydrogen atom is in $\frac1{\sqrt2}(\psi_{100}+\psi_{210})$. Calculate $\langle E\rangle$ and $\langle z\rangle(t)$. With which frequency does its dipole moment oscillate?
+? $\bra{100}z\ket{210} = \dfrac{128\sqrt2}{243}a$.
+= 2.47e15 | frequency in Hz | 0.01
+> $\langle E\rangle = -\frac12\text{Ry}\left(1+\frac14\right) = -\frac58\text{Ry} = -8.50$ eV :: mean of both.
+> $\langle z\rangle = \mathrm{Re}\left(\bra{100}z\ket{210}e^{-i(E_2-E_1)t/\hbar}\right)$ :: the diagonal elements vanish by parity; twice $\frac12$.
+> $\langle z\rangle = 0.745\,a\cos\omega t$ :: nearly one Bohr radius up and down.
+> $\hbar\omega = \frac34\text{Ry} = 10.2$ eV, $\nu = 2.47\times10^{15}$ Hz :: exactly the frequency of the emitted light (121.6 nm).
+> :: Each of the two states alone is at rest and doesn't radiate classically. Only their mixture is a little antenna.
+~ near(quad(lambda r:2*np.exp(-r)*r/24**.5*np.exp(-r/2)*r**3,0,80)[0]/3**.5,128*2**.5/243,1e-6); near(.75*Ry*e/h,2.47e15,2e-3)
+@ How fast is the hydrogen electron? | 2 | griffiths 4, landau 5, bransden 7, zettili 6
+Calculate the momentum distribution of the ground state and the probability that the electron is faster than $\alpha c$ (the "Bohr speed").
+? $\displaystyle\int e^{-i\mathbf k\cdot\mathbf r}e^{-r/a}d^3r = \dfrac{8\pi a^3}{(1+k^2a^2)^2}$.
+= 0.2878 | probability for v > αc | 0.01
+> $\phi(k) = \dfrac1{(2\pi)^{3/2}}\cdot\dfrac1{\sqrt{\pi a^3}}\cdot\dfrac{8\pi a^3}{(1+k^2a^2)^2}$ :: Fourier transform.
+> $4\pi k^2|\phi|^2dk = \dfrac{32}\pi\dfrac{u^2du}{(1+u^2)^4},\quad u = ka$ :: distribution of the absolute value; $u = 1$ is the speed $\alpha c$.
+> $P = \dfrac{32}\pi\displaystyle\int_1^\infty\frac{u^2du}{(1+u^2)^4}$ :: put $u = \tan\vartheta$:
+> $= \dfrac{32}\pi\displaystyle\int_{\pi/4}^{\pi/2}\sin^2\vartheta\cos^4\vartheta\,d\vartheta = \dfrac12-\dfrac2{3\pi} = 0.288$ :: write $\sin^2\vartheta\cos^4\vartheta$ with double angles.
+> $\langle u^2\rangle = 1$ :: the mean square is exactly the Bohr speed, but the distribution is broad. Measured by knocking electrons out of hydrogen: one of the most direct pictures of a wave function.
+~ f=lambda u:32/np.pi*u*u/(1+u*u)**4; near(quad(f,0,np.inf)[0],1); near(quad(lambda u:u*u*f(u),0,np.inf)[0],1); near(quad(f,1,np.inf)[0],.2878,1e-3)
+@ Hydrogen in a plane | 3 | landau 5, griffiths 4, zettili 6, ashcroft 28
+An electron can move only in a plane, with $V = -k/r$. Find the ground state with $\psi\propto e^{-\beta r}$, and all energies from the known three-dimensional formula.
+? In 2D: $\nabla^2 = \partial_r^2+\frac1r\partial_r-\frac{m^2}{r^2}$. Set $\psi = u/\sqrt r$.
+= 4 | binding energy of the ground state in Ry | 0.001
+> $\beta^2-\dfrac\beta r+\dfrac{2mk}{\hbar^2r}+\dfrac{2mE}{\hbar^2} = 0$ :: insert $e^{-\beta r}$.
+> $\beta = \dfrac{2mk}{\hbar^2} = \dfrac2{a_0},\quad E = -\dfrac{\hbar^2\beta^2}{2m} = -4$ Ry :: the terms with $1/r$ must cancel each other.
+> $u''-\dfrac{m^2-\frac14}{r^2}u+\dots = 0$ :: with $\psi = u/\sqrt r$.
+> $m^2-\frac14 = l(l+1)$ with $l = |m|-\frac12$ :: so take over the 3D result with this $l$.
+> $E = -\dfrac{\text{Ry}}{\left(n_r+|m|+\frac12\right)^2} = -\dfrac{\text{Ry}}{(n-\frac12)^2}$ :: 4, $\frac49$, $\frac4{25}$ Ry.
+> :: In thin semiconductor layers electrons and holes (excitons) are indeed bound up to four times as strongly as in the bulk: therefore they survive at room temperature, which laser diodes use.
+~ f=lambda r:-(2*np.exp(-2*r)*(2-1/r))/2-np.exp(-2*r)/r; near(f(.7)/np.exp(-1.4),-2)
+@ Falling into the centre | 3 | landau 5, griffiths 4, gottfried 5
+$V = -\dfrac{\beta}{r^2}$. With $\gamma = \dfrac{2m\beta}{\hbar^2}$ and $l=0$: how do the solutions behave at $r\to0$? Show that something dramatic happens at $\gamma = \frac14$.
+? $u = r^s$ in $u''+\dfrac\gamma{r^2}u = 0$.
+= 0.25 | critical γ | 0.001
+> $s(s-1)+\gamma = 0\ \Rightarrow\ s = \dfrac12\pm\sqrt{\dfrac14-\gamma}$ :: for small $r$ the energy doesn't matter.
+> $\gamma<\frac14$: two real powers, $u\to0$ :: no nodes, no bound state from this region.
+> $\gamma>\frac14$: $\ u\propto\sqrt r\cos(\nu\ln r+\delta),\ \nu = \sqrt{\gamma-\frac14}$ :: infinitely many oscillations on the way to zero.
+> Infinitely many nodes = infinitely many lower states :: there's no ground state: the particle "falls into the centre". The kinetic energy $\sim\hbar^2/2mr^2$ grows just as fast as $V$, and loses.
+> With a cut-off at small $r_0$: $\dfrac{E_{n+1}}{E_n} = e^{-2\pi/\nu}$ :: the equation has no length of its own; the levels form a geometric series. For three cold atoms (Efimov effect, $\nu = 1.006$) this has been observed: factor 515 in energy.
+~ near(np.exp(2*np.pi/1.00624),515,3e-3); nu=1.3; f=lambda r:r**.5*np.cos(nu*np.log(r)); d=1e-4;r=.5; near((f(r+d)+f(r-d)-2*f(r))/d**2,-(nu*nu+.25)/r**2*f(r),1e-5)
+@ An atom held together by gravity | 1 | griffiths 4, sakurai 2, landau 5
+Two neutrons attract each other only by gravity. How large would their "atom" be? What's its binding energy?
+? Replace $\dfrac{e^2}{4\pi\epsilon_0}\to Gm^2$, reduced mass $m/2$.
+= 7.1e22 | radius in metres | 0.02
+> $a = \dfrac{\hbar^2}{\mu k} = \dfrac{2\hbar^2}{Gm_n^3}$ :: Bohr's formula.
+> $a = 7.1\times10^{22}$ m :: 7.5 million light years: more than twice the way to the Andromeda galaxy.
+> $E = \dfrac{\mu k^2}{2\hbar^2} = \dfrac{G^2m_n^5}{4\hbar^2}\approx8\times10^{-69}$ eV :: for comparison: a photon with the wavelength of the visible universe has some $10^{-33}$ eV.
+> :: Gravity is weaker by $10^{36}$ than the electric force. It only rules the world because masses, unlike charges, all have the same sign.
+~ mn=1.674927e-27;G=6.6743e-11; near(2*hbar**2/G/mn**3,7.1e22,5e-3); near(G**2*mn**5/4/hbar**2/e,8.24e-69,1e-2)

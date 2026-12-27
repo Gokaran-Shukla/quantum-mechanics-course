@@ -53,3 +53,42 @@ Write $\psi = \sqrt\rho\,e^{iS/\hbar}$. Show that $j = \rho\,\nabla S/m$, and fi
 > Imaginary part: $\partial_t\rho+\nabla\cdot(\rho\nabla S/m) = 0$ :: the continuity equation.
 > Real part: $\partial_tS+\dfrac{(\nabla S)^2}{2m}+V-\dfrac{\hbar^2}{2m}\dfrac{\nabla^2\sqrt\rho}{\sqrt\rho} = 0$ :: Hamilton and Jacobi's equation with one additional term.
 > $\hbar\to0$ :: the last term disappears, and $S$ becomes the classical action. Classical orbits are the rays of the wave.
+@ A pendulum photographed at random | 1 | griffiths 1, landau 7, bransden 2
+A pendulum $x = A\cos\omega t$ is photographed at random moments. Find the distribution $\rho(x)$ of the positions, $\langle x^2\rangle$, and the probability of finding it beyond $0.9A$ on either side.
+? $\rho\,dx$ is the share of time spent in $dx$, and the interval is passed twice per period.
+= 0.2871 | probability | 0.005
+> $\rho(x) = \dfrac2T\cdot\dfrac1{|v|}$ :: twice per period, for the time $dx/|v|$.
+> $|v| = \omega\sqrt{A^2-x^2},\ T = \dfrac{2\pi}\omega\ \Rightarrow\ \rho = \dfrac1{\pi\sqrt{A^2-x^2}}$ :: largest at the turning points, where it's slow.
+> $\langle x^2\rangle = A^2\langle\cos^2\rangle = \dfrac{A^2}2$ :: faster than the integral.
+> $P = 2\displaystyle\int_{0.9A}^A\rho\,dx = \dfrac2\pi\arccos0.9 = 0.287$ :: 29 % of the time in the outer tenth.
+> :: The quantum oscillator with large $n$ shows the same curve, with fast oscillations on top. In the ground state it's just the opposite: most likely in the middle.
+~ near(2/np.pi*np.arccos(.9),.2871,1e-3)
+@ A triangular wave function | 1 | griffiths 1, zettili 3, bransden 2
+$\psi(x) = N\left(1-\dfrac{|x|}a\right)$ for $|x|<a$, otherwise 0. Normalise it, and calculate $\sigma_x$, $\sigma_p$ and their product.
+? $\langle p^2\rangle = \hbar^2\int|\psi'|^2dx$ avoids the second derivative at the kinks.
+= 0.5477 | σₓσₚ/ħ | 0.002
+> $N^2\cdot2\displaystyle\int_0^a\left(1-\tfrac xa\right)^2dx = \tfrac{2a}3N^2 = 1\ \Rightarrow\ N^2 = \dfrac3{2a}$ :: normalisation.
+> $\langle x^2\rangle = \dfrac3{2a}\cdot2\cdot\dfrac{a^3}{30} = \dfrac{a^2}{10}$ :: $\int_0^1u^2(1-u)^2du = \frac1{30}$; $\langle x\rangle = 0$.
+> $\langle p^2\rangle = \hbar^2\cdot2a\cdot\dfrac{N^2}{a^2} = \dfrac{3\hbar^2}{a^2}$ :: the slope is $\pm N/a$ everywhere.
+> $\sigma_x\sigma_p = \sqrt{\tfrac3{10}}\,\hbar = 0.548\,\hbar$ :: only 10 % above the limit $\hbar/2$, which only the Gaussian reaches.
+> :: With $\psi''$ one would get zero between the kinks and delta functions at them. These contain the entire kinetic energy: forgetting them is a well-known trap.
+~ near((3*quad(lambda u:u*u*(1-u)**2*3,0,1)[0])**.5,.5477,1e-3); near(quad(lambda u:u*u*(1-u)**2,0,1)[0]*3,.1)
+@ A potential that swallows particles | 2 | griffiths 1, landau 18, weinberg 8, gottfried 9
+Unstable particles are described by $V = V_0-i\Gamma/2$ with a constant $\Gamma>0$. How does the total probability change? Calculate $\Gamma$ in eV for a lifetime of 1 ns.
+? Repeat the derivation of the continuity equation, but with $V\ne V^*$.
+= 6.58e-7 | Γ in eV | 0.01
+> $\dfrac{\partial|\psi|^2}{\partial t} = -\dfrac{\partial j}{\partial x}+\dfrac{i}{\hbar}(V^*-V)|\psi|^2$ :: the potential no longer drops out.
+> $V^*-V = i\Gamma\ \Rightarrow$ last term $-\dfrac\Gamma\hbar|\psi|^2$ :: a sink.
+> $\dfrac{dP}{dt} = -\dfrac\Gamma\hbar P$ :: integrate over all space; the current vanishes at infinity.
+> $P = e^{-t/\tau},\ \tau = \dfrac\hbar\Gamma$ :: exponential decay.
+> $\Gamma = \dfrac{\hbar}{1\text{ ns}} = 6.6\times10^{-7}$ eV :: this is at the same time the width of the energy level.
+~ near(hbar/1e-9/e,6.58e-7,1e-3)
+@ Two solutions never change their angle | 1 | griffiths 1, sakurai 2, landau 1, ballentine 3
+Let $\psi_1$ and $\psi_2$ be two solutions of the same Schrödinger equation. Show that $\int\psi_1^*\psi_2\,dx$ is constant. What follows for a "copying machine" for unknown states?
+? Differentiate under the integral.
+> $\dfrac d{dt}\displaystyle\int\psi_1^*\psi_2dx = \int\left(\dot\psi_1^*\psi_2+\psi_1^*\dot\psi_2\right)dx$ :: product rule.
+> $= \dfrac i\hbar\displaystyle\int\left[(H\psi_1)^*\psi_2-\psi_1^*H\psi_2\right]dx = 0$ :: because $H$ is Hermitian.
+> Copying: $\ket\psi\ket0\to\ket\psi\ket\psi$ for all $\psi$ :: suppose there were an $H$ that does this.
+> Overlap before: $\bra{\psi_1}\psi_2\rangle$, after: $\bra{\psi_1}\psi_2\rangle^2$ :: these must be equal,
+> $z = z^2\ \Rightarrow\ z = 0$ or $1$ :: only identical or orthogonal states can be copied by one machine. A machine for *unknown* states is impossible (no-cloning theorem).
+~ r=np.random.default_rng(0); A=r.normal(size=(4,4))+1j*r.normal(size=(4,4)); U=expm(-1j*(A+A.conj().T)); a,b=r.normal(size=(2,4)); near((U@a).conj()@(U@b),a@b)
